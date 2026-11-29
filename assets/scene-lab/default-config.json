@@ -2,19 +2,19 @@
   "version": 1,
   "camera": {
     "view": "perspective",
-    "position": [9.8, 8.6, 14.2],
-    "target": [0, 1.15, -0.14],
-    "fov": 38
+    "position": [6.92, 6.75, 11.32],
+    "target": [0, 0.87, -0.13],
+    "fov": 39
   },
-  "lighting": { "ambient": 1.65, "key": 2.15, "fill": 0.85, "shadows": true, "shadowOpacity": 0.25 },
+  "lighting": { "ambient": 1.86, "key": 2.30, "fill": 0.78, "shadows": true, "shadowOpacity": 0.28 },
   "assets": [
-    { "id": "author_tripo", "visible": true, "position": [-0.72, 0, -1.22], "rotation": [0, 18, 0], "scale": 1 },
-    { "id": "commenter_a_tripo", "visible": true, "position": [-2.24, 0, 0.13], "rotation": [0, 67, 0], "scale": 1 },
-    { "id": "commenter_b_tripo", "visible": true, "position": [1.07, 0, -0.27], "rotation": [0, -50, 0], "scale": 1 },
-    { "id": "discussion_table_tripo", "visible": true, "position": [-0.51, 0, 0.66], "rotation": [0, 0, 0], "scale": 1 },
-    { "id": "chair_tripo", "visible": true, "position": [-2.82, 0, 1.91], "rotation": [0, 118, 0], "scale": 1 },
-    { "id": "commenter_stool_tripo", "visible": true, "position": [1.14, 0, 1.79], "rotation": [0, -18, 0], "scale": 1 },
-    { "id": "plant_tripo", "visible": true, "position": [-4.45, 0, -1.61], "rotation": [0, 12, 0], "scale": 1 },
-    { "id": "cervical_spine_demo", "visible": true, "position": [4.15, 0, -0.92], "rotation": [0, 15, 0], "scale": 1 }
+    { "id": "author_tripo", "visible": true, "position": [-0.77, 0, -1.24], "rotation": [0, 7, 0], "scale": 1 },
+    { "id": "commenter_a_tripo", "visible": true, "position": [-2.08, 0, 0.39], "rotation": [0, 105, 0], "scale": 1 },
+    { "id": "commenter_b_tripo", "visible": true, "position": [1.36, 0, 0.94], "rotation": [0, -116, 0], "scale": 1 },
+    { "id": "discussion_table_tripo", "visible": true, "position": [-0.55, 0, 0.02], "rotation": [0, 0, 0], "scale": 1 },
+    { "id": "chair_tripo", "visible": true, "position": [-2.55, 0, 1.64], "rotation": [0, 128, 0], "scale": 1 },
+    { "id": "commenter_stool_tripo", "visible": true, "position": [1.54, 0, 2.04], "rotation": [0, -29, 0], "scale": 1 },
+    { "id": "plant_tripo", "visible": true, "position": [-3.99, 0, -1.32], "rotation": [0, 12, 0], "scale": 1 },
+    { "id": "cervical_spine_demo", "visible": true, "position": [3.56, 0, -0.52], "rotation": [0, 19, 0], "scale": 1 }
   ]
 }

@@ -45,8 +45,8 @@ export function createCamera(viewport, renderer, defaults, onView) {
   });
   const presets={
     perspective:defaults,
-    front:{...defaults,view:'front',position:[0,4.1,18.1]},
-    top:{...defaults,view:'top',position:[0,18.9,.02]}
+    front:{...defaults,view:'front',position:[0,4.6,14.8]},
+    top:{...defaults,view:'top',position:[0,15.9,.02]}
   };
   const observer=new ResizeObserver(resize);
   observer.observe(viewport);

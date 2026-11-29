@@ -1,8 +1,8 @@
 import * as THREE from 'three';
 import {createBook} from './book.js';
 import {createRoom} from './room.js';
-import {assetSpecs,loadModels,setTransform} from './models.js';
-import {createLighting} from './lighting.js';
+import {assetSpecs,loadModels,setTransform,surfaceHeight} from './models.js';
+import {createLighting,createContactShadows} from './lighting.js';
 import {createCamera} from './camera.js';
 import {validateConfig} from './config.js';
 import {bindPanel} from './panel.js';
@@ -29,7 +29,7 @@ export async function startLab(){
 
   createBook(scene);
   createRoom(scene);
-  const applyLight=createLighting(scene,renderer);
+  const updateLights=createLighting(scene,renderer);
   let config=defaults;
   const slots=new Map(config.assets.map(entry=>{
     const group=new THREE.Group();
@@ -38,6 +38,11 @@ export async function startLab(){
     setTransform(group,entry);
     return [entry.id,{id:entry.id,group,status:'queued',progress:0,error:''}];
   }));
+  const contacts=createContactShadows(scene,slots,surfaceHeight);
+  const applyLight=settings=>{
+    updateLights(settings);
+    contacts.configure(settings);
+  };
   const syncView=(view,fov)=>{
     for(const button of document.querySelectorAll('button[data-view]')) button.setAttribute('aria-pressed',String(button.dataset.view===view));
     const input=q('camera-fov');
@@ -45,7 +50,9 @@ export async function startLab(){
   };
   const camera=createCamera(q('viewport'),renderer,defaults.camera,syncView);
   const setAsset=entry=>{
-    setTransform(slots.get(entry.id).group,entry);
+    const slot=slots.get(entry.id);
+    setTransform(slot.group,entry);
+    contacts.update(slot);
     renderer.shadowMap.needsUpdate=true;
   };
   const panel=bindPanel({
@@ -101,6 +108,7 @@ export async function startLab(){
   function updateProgress(slot,status,progress,error=''){
     Object.assign(slot,{status,progress,error});
     panel.updateStatus(slot);
+    contacts.update(slot);
     const loaded=[...slots.values()].filter(s=>s.status==='loaded').length;
     const failed=[...slots.values()].filter(s=>s.status==='failed').length;
     const done=loaded+failed;

@@ -1,22 +1,23 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { paperTop } from './book.js';
+import { paperTop, discussionTop, exhibitTop } from './book.js';
 
 export const assetSpecs = {
-  author_tripo: { label:'答主', height:1.94, onRug:true },
-  commenter_a_tripo: { label:'评论者 A', height:1.83, onRug:true },
-  commenter_b_tripo: { label:'评论者 B', height:1.87, onRug:true },
-  discussion_table_tripo: { label:'讨论桌', height:1.03, onRug:true },
-  chair_tripo: { label:'靠背椅', height:1.14, onRug:true },
-  commenter_stool_tripo: { label:'评论者凳', height:.60, onRug:true },
+  author_tripo: { label:'答主', height:2.08, surface:discussionTop },
+  commenter_a_tripo: { label:'评论者 A', height:1.98, surface:discussionTop },
+  commenter_b_tripo: { label:'评论者 B', height:1.99, surface:discussionTop },
+  discussion_table_tripo: { label:'讨论桌', height:.97, surface:discussionTop },
+  chair_tripo: { label:'靠背椅', height:1.10, surface:discussionTop },
+  commenter_stool_tripo: { label:'评论者凳', height:.55, surface:discussionTop },
   plant_tripo: { label:'窗边绿植', height:1.54 },
-  cervical_spine_demo: { label:'颈椎教学模型', height:2.21 }
+  cervical_spine_demo: { label:'颈椎教学模型', height:2.37, surface:exhibitTop }
 };
+
+export const surfaceHeight = id => assetSpecs[id].surface ?? paperTop;
 
 export function setTransform(group, settings) {
   const [x,y,z]=settings.position;
-  const spec=assetSpecs[settings.id];
-  group.position.set(x,paperTop+(spec.onRug?.042:0)+y,z);
+  group.position.set(x,surfaceHeight(settings.id)+y,z);
   group.rotation.fromArray(settings.rotation.map(THREE.MathUtils.degToRad));
   group.scale.setScalar(settings.scale);
   group.visible=settings.visible;
@@ -32,6 +33,7 @@ function seatModel(model, height) {
   centered.add(model);
   model.position.sub(new THREE.Vector3(center.x,world.min.y,center.z));
   centered.scale.setScalar(height/size.y);
+  centered.userData.footprint=[size.x*height/size.y,size.z*height/size.y];
   model.traverse(node=>{
     if(!node.isMesh) return;
     node.castShadow=true;
@@ -76,7 +78,9 @@ export async function loadModels({slots,catalogURL,onChange,concurrency=3}) {
         const {scene}=await loader.loadAsync(new URL(entry.path,catalogURL).href,event=>{
           if(event.lengthComputable) onChange(slot,'loading',Math.min(99,Math.round(99*event.loaded/event.total)));
         });
-        slot.group.add(seatModel(scene,assetSpecs[slot.id].height));
+        const fitted=seatModel(scene,assetSpecs[slot.id].height);
+        slot.footprint=fitted.userData.footprint;
+        slot.group.add(fitted);
         onChange(slot,'loaded',100);
       }catch(error){
         slot.group.add(placeholder(assetSpecs[slot.id].height));

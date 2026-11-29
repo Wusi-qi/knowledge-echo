@@ -1,40 +1,48 @@
 import * as THREE from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 
-export const paperTop = 0.48;
-export const clay = color => new THREE.MeshStandardMaterial({color, roughness:0.88});
+export const paperTop = .48;
+export const discussionTop = .526;
+export const exhibitTop = .502;
+export const clay = color => new THREE.MeshStandardMaterial({color,roughness:.89});
 
-export function box(parent, material, size, position, radius=0.06) {
-  const shape = new RoundedBoxGeometry(...size, 3, Math.min(radius, ...size.map(n=>n/2)));
-  const mesh = new THREE.Mesh(shape,material);
+export function box(parent,material,size,position,radius=.06){
+  const geometry=new RoundedBoxGeometry(...size,3,Math.min(radius,...size.map(value=>value/2)));
+  const mesh=new THREE.Mesh(geometry,material);
   mesh.position.set(...position);
-  mesh.castShadow = true;
-  mesh.receiveShadow = true;
+  mesh.castShadow=true;
+  mesh.receiveShadow=true;
   parent.add(mesh);
   return mesh;
 }
 
-export function createBook(scene) {
+export function createBook(scene){
   const book=new THREE.Group();
   book.name='Open book';
   scene.add(book);
-  const cover=clay('#9173bc');
-  const binding=clay('#785ba2');
-  const paper=clay('#fff3dd');
-  const paperEdge=clay('#e4cfaa');
-  const lines=clay('#f3e4cd');
-  box(book,cover,[13.1,.24,8.75],[0,.14,0],.14);
-  box(book,binding,[.63,.31,8.91],[0,.157,0],.15);
+  const linen=clay('#9b80bd');
+  const cover=clay('#b6a0d0');
+  const binding=clay('#82659f');
+  const ivory=clay('#fff3dd');
+  const edge=clay('#e6cfac');
+  const leaves=[clay('#f5e5c8'),clay('#fbedcf'),clay('#f3dfbd')];
+
+  box(book,linen,[11.46,.19,6.99],[0,.125,.05],.17);
+  box(book,binding,[.72,.28,7.08],[0,.142,.05],.14);
   for(const side of [-1,1]){
-    const x=side*3.09;
-    box(book,paperEdge,[6.16,.21,8.36],[x,.332,0],.10);
-    for(let i=0;i<4;i++){
-      box(book,lines,[6.17,.018,8.37],[x,.27+i*.042,0],.008).castShadow=false;
+    const x=side*2.77;
+    box(book,cover,[5.65,.093,6.85],[x,.210,.05],.095);
+    box(book,edge,[5.36,.19,6.52],[side*2.70,.332,.04],.105);
+    for(let i=0;i<6;i++){
+      const material=leaves[i%leaves.length];
+      const width=5.37-(i%3)*.015;
+      box(book,material,[width,.015,6.54-(i%2)*.018],[side*2.70,.263+i*.028,.041],.007).castShadow=false;
     }
-    box(book,paper,[6.16,.11,8.36],[x,paperTop-.055,0],.055);
+    box(book,ivory,[5.36,.082,6.51],[side*2.70,paperTop-.041,.038],.041);
   }
-  box(book,clay('#ebd8bc'),[.04,.012,8.3],[0,paperTop+.001,0],.006).castShadow=false;
-  const ribbon=box(book,clay('#b48ac8'),[.24,.035,.74],[.31,.28,4.44],.017);
-  ribbon.rotation.x=-.12;
+  box(book,clay('#dbc3a7'),[.051,.012,6.33],[0,paperTop+.001,.08],.006).castShadow=false;
+  const ribbon=box(book,clay('#ae82bc'),[.23,.027,.61],[.29,.30,3.53],.013);
+  ribbon.rotation.x=-.14;
+  box(book,clay('#d3b6e0'),[.18,.019,.30],[.29,.236,3.88],.009).rotation.x=-.24;
   return book;
 }
