@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "caseId": "cervical-structure",
+  "statusLabel": "示例内容",
+  "defaultSpeaker": "author_tripo",
+  "sources": [
+    {"id":"case","label":"颈椎结构案例 · 项目教学示例","description":"用于演示答主、评论和知识节点的编排。当前没有关联已核验的知乎原答或评论。","url":null}
+  ],
+  "exhibit": {
+    "asset":"cervical_spine_demo",
+    "label":"观察颈椎结构",
+    "pinLabel":"观察颈椎",
+    "notice":"模型为未经医学解剖核验的教学演示素材。",
+    "views":[
+      {"id":"segment","label":"局部观察","asset":"cervical_segment_demo","description":"观察椎骨、椎间盘和神经在局部组合中的相对位置。"},
+      {"id":"exploded","label":"拆解展示","asset":"cervical_exploded_demo","description":"分别显示或高亮椎骨、椎间盘与神经。"}
+    ],
+    "parts":[
+      {"id":"bone","label":"椎骨","nodes":["bone_upper","bone_lower"],"accent":"#a779db"},
+      {"id":"disc","label":"椎间盘","nodes":["disc"],"accent":"#58a49a"},
+      {"id":"nerve","label":"神经","nodes":["nerve"],"accent":"#d39143"}
+    ]
+  },
+  "speakers": [
+    {"asset":"author_tripo","label":"答主","topic":"overview","role":"讲解","text":"先在局部模型上区分椎骨、椎间盘与神经。看清它们的相对位置，再拆开观察各部分。"},
+    {"asset":"commenter_a_tripo","label":"评论者 A","topic":"disc","role":"提问","text":"夹在两块椎骨中间的是哪一层？拆开后，能单独看它的位置吗？"},
+    {"asset":"commenter_b_tripo","label":"评论者 B","topic":"nerve","role":"提问","text":"从侧面伸出来的细结构是什么？隐藏其他部件后，我想看清它从哪里经过。"}
+  ],
+  "topics": {
+    "overview": {
+      "title":"颈椎局部的三种结构",
+      "text":"先找椎骨和椎间盘，再从侧面辨认神经。",
+      "diagram":{"type":"structure-stack","highlight":null,"labels":["椎骨","椎间盘","神经"]},
+      "nodes":["椎骨","椎间盘","神经"],
+      "sources":["case"]
+    },
+    "disc": {
+      "title":"椎间盘在哪里？",
+      "text":"从上下两块椎骨之间，观察椎间盘的位置。",
+      "diagram":{"type":"structure-stack","highlight":"disc","labels":["上方椎骨","椎间盘","下方椎骨"]},
+      "nodes":["椎间盘的位置","相邻椎骨"],
+      "sources":["case"]
+    },
+    "nerve": {
+      "title":"从侧面观察神经",
+      "text":"切换到拆解展示，单独显示神经部件。",
+      "diagram":{"type":"structure-stack","highlight":"nerve","labels":["椎骨","神经走向","侧面观察"]},
+      "nodes":["神经走向","结构显隐"],
+      "sources":["case"]
+    }
+  }
+}

@@ -7,6 +7,8 @@ import {createCamera} from './camera.js';
 import {validateConfig} from './config.js';
 import {bindPanel} from './panel.js';
 import {createOpening,DURATION} from './opening.js';
+import {createDiscussion} from './discussion.js';
+import {createStructure} from './structure.js';
 
 export async function startLab(){
   const q=id=>document.getElementById(id);
@@ -89,6 +91,22 @@ export async function startLab(){
     for(const slot of slots.values()) contacts.update(slot);
     renderer.shadowMap.needsUpdate=true;
   };
+  const catalogURL=new URL('../catalog.json',import.meta.url);
+  const discussionURL=new URL('./cervical-discussion.json',import.meta.url);
+  const dialog=q('structure-dialog');
+  const hover=q('exhibit-hover');
+  let discussion,exhibit;
+  void fetch(discussionURL).then(async response=>{
+    if(!response.ok) throw new Error('配置读取失败');
+    const content=await response.json();
+    if(content.version!==1||!content.topics||!content.speakers?.some(s=>s.asset===content.defaultSpeaker)) throw new Error('配置版本或人物无效');
+    exhibit=content.exhibit;
+    const openExhibit=createStructure({dialog,exhibit,catalogURL});
+    discussion=createDiscussion({
+      config:content,configURL:discussionURL,layer:q('discussion'),board:room.board,slots,specs:assetSpecs,room:room.room,openExhibit
+    });
+    hover.textContent=exhibit.label;
+  }).catch(()=>{q('message').textContent='讨论内容配置暂不可用，仍可使用场景调节。';});
   const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
   const opening=createOpening({
     book,room,slots,camera,destination:()=>config.camera,refreshShadows,
@@ -108,31 +126,65 @@ export async function startLab(){
       q('config-input').disabled=!ready||!open||playing;
       q('inspector').inert=!open||playing;
       camera.controls.enabled=!playing;
+      if(!open) hover.hidden=true;
       for(const control of document.querySelectorAll('.viewbar button')) control.disabled=playing;
     }
   });
   opening.initialize();
   const raycaster=new THREE.Raycaster();
   let origin=null;
+  let dragging=false;
   const canvas=renderer.domElement;
   canvas.addEventListener('pointerdown',event=>{
+    dragging=true;
+    hover.hidden=true;
     origin=event.button===0&&event.isPrimary?[event.clientX,event.clientY]:null;
   });
-  canvas.addEventListener('pointerup',event=>{
-    if(!origin||event.button!==0||viewport.dataset.openingState!=='open') return;
-    const drift=Math.hypot(event.clientX-origin[0],event.clientY-origin[1]);
-    origin=null;
-    if(drift>5) return;
+  function hits(event,groups){
     const rect=canvas.getBoundingClientRect();
     raycaster.setFromCamera(new THREE.Vector2(
       (event.clientX-rect.left)/rect.width*2-1,1-(event.clientY-rect.top)/rect.height*2
     ),camera.camera);
+    const hit=raycaster.intersectObjects(groups,true)[0];
+    if(hit&&discussion?.blocks(raycaster,hit.distance)) return null;
+    return hit;
+  }
+  canvas.addEventListener('pointerup',event=>{
+    dragging=false;
+    if(!origin||event.button!==0||viewport.dataset.openingState!=='open') return;
+    const drift=Math.hypot(event.clientX-origin[0],event.clientY-origin[1]);
+    origin=null;
+    if(drift>5) return;
     const candidates=[...slots.values()].filter(slot=>slot.group.visible).map(slot=>slot.group);
-    const hit=raycaster.intersectObjects(candidates,true)[0];
+    const hit=hits(event,candidates);
     for(let mesh=hit?.object;mesh;mesh=mesh.parent){
       if(slots.get(mesh.name)?.group!==mesh) continue;
-      panel.selectAsset(mesh.name);
+      if(discussion&&mesh.name===exhibit.asset&&slots.get(mesh.name).status==='loaded') discussion.showExhibit();
+      else{
+        discussion?.select(mesh.name);
+        panel.selectAsset(mesh.name);
+      }
       break;
+    }
+  });
+  function resetPointer(){
+    dragging=false;
+    origin=null;
+    hover.hidden=true;
+    discussion?.hover(null);
+  }
+  canvas.addEventListener('pointercancel',resetPointer);
+  canvas.addEventListener('pointerleave',resetPointer);
+  canvas.addEventListener('pointermove',event=>{
+    if(dragging||!discussion||viewport.dataset.openingState!=='open'||event.pointerType==='touch') return;
+    const slot=slots.get(exhibit.asset);
+    const over=slot?.status==='loaded'&&slot.group.visible&&!!hits(event,[slot.group]);
+    discussion.hover(over?exhibit.asset:null);
+    hover.hidden=!over;
+    if(over){
+      const rect=viewport.getBoundingClientRect();
+      hover.style.left=Math.max(10,Math.min(rect.width-hover.offsetWidth-10,event.clientX-rect.left+12))+'px';
+      hover.style.top=Math.max(58,event.clientY-rect.top-38)+'px';
     }
   });
   toggle.onclick=()=>opening.toggle();
@@ -147,7 +199,7 @@ export async function startLab(){
   let lastShadowFrame=-Infinity;
   const fmt=new Intl.NumberFormat('zh-CN');
   function draw(now){
-    if(!document.hidden){
+    if(!document.hidden&&!dialog.open){
       const presenting=opening.tick(now);
       if(presenting&&(now-lastShadowFrame>=32||viewport.dataset.openingState==='open'||viewport.dataset.openingState==='closed')){
         refreshShadows();
@@ -156,6 +208,7 @@ export async function startLab(){
       const changed=presenting?false:camera.controls.update();
       if(ready||firstFrame||changed||renderer.shadowMap.needsUpdate){
         renderer.render(scene,camera.camera);
+        discussion?.render(camera.camera,viewport.dataset.openingState==='open');
         firstFrame=false;
         frames++;
         if(ready&&!measured&&viewport.dataset.openingState==='open'){
@@ -165,7 +218,7 @@ export async function startLab(){
       }
     }
     if(now-last>=950){
-      q('fps').textContent=document.hidden||!ready?'—':Math.round(frames*1000/(now-last))+' fps';
+      q('fps').textContent=document.hidden||dialog.open||!ready?'—':Math.round(frames*1000/(now-last))+' fps';
       q('triangles').textContent=fmt.format(renderer.info.render.triangles);
       q('drawcalls').textContent=fmt.format(renderer.info.render.calls);
       last=now;
@@ -199,7 +252,7 @@ export async function startLab(){
     }
   }
   loading.textContent='正在加载模型 0/'+slots.size;
-  await loadModels({slots,catalogURL:new URL('../catalog.json',import.meta.url),onChange:updateProgress});
+  await loadModels({slots,catalogURL,onChange:updateProgress});
   if(!reducedMotion.matches){
     // Draw the full scene into a scratch target to upload textures and warm shadows.
     opening.seek(DURATION,{useCamera:false});

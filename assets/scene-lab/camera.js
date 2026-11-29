@@ -14,7 +14,7 @@ export function createCamera(viewport, renderer, defaults, onView) {
   let initial;
   function resize(){
     const width=viewport.clientWidth;
-    const height=Math.max(1,viewport.clientHeight);
+    const height=Math.max(1,renderer.domElement.clientHeight);
     if(!width) return;
     renderer.setSize(width,height,false);
     camera.aspect=width/height;

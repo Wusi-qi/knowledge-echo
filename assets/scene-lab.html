@@ -32,6 +32,8 @@
           </div>
           <button type="button" id="reset" class="glass">重置视角</button>
         </div>
+        <div class="discussion-layer" id="discussion" hidden></div>
+        <div class="exhibit-hover" id="exhibit-hover" hidden></div>
         <p class="stage-error" id="stage-error" hidden></p>
         <p class="disclaimer">颈椎模型为未经解剖核验的教学演示素材</p>
       </div>
@@ -62,6 +64,23 @@
   <p id="message" class="message" role="status"></p>
   <noscript>启用 JavaScript 后可打开三维场景。</noscript>
 </main>
+<dialog id="structure-dialog" class="structure-dialog" aria-labelledby="structure-title">
+  <div class="structure-header">
+    <div><p class="kicker">颈椎教学演示</p><h2 id="structure-title">结构观察</h2></div>
+    <button type="button" class="action" id="structure-close" autofocus>返回讨论场景</button>
+  </div>
+  <p id="structure-notice" class="structure-notice"></p>
+  <div class="structure-grid">
+    <div id="structure-canvas" class="structure-canvas"><p id="structure-status" role="status"></p></div>
+    <div class="structure-controls">
+      <nav id="structure-modes" aria-label="观察模式"></nav>
+      <p id="structure-description"></p>
+      <div id="structure-parts" aria-label="颈椎部件"></div>
+      <button type="button" class="action" id="structure-reset">复位视角</button>
+      <p class="structure-help">拖动旋转 · 滚轮缩放</p>
+    </div>
+  </div>
+</dialog>
 <script type="module">
   import('./scene-lab/main.js').then(({startLab}) => startLab()).catch(() => {
     document.querySelector('#loading').textContent = '场景初始化失败';
