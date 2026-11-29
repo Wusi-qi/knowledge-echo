@@ -67,6 +67,14 @@ export function createCamera(viewport, renderer, defaults, onView) {
   apply(defaults);
   return {
     camera,controls,apply,preview,
+    dispose(){observer.disconnect();controls.dispose();},
+    suspend(){observer.disconnect();controls.enabled=false;},
+    resume(){controls.enabled=true;observer.observe(viewport);resize();},
+    rotate:angle=>{
+      camera.position.sub(controls.target).applyAxisAngle(camera.up,angle).add(controls.target);
+      controls.update();
+    },
+    zoom:factor=>{camera.position.sub(controls.target).multiplyScalar(factor).add(controls.target);controls.update();},
     preset:key=>apply({...presets[key],fov}),
     reset:()=>apply(defaults),
     setFov:value=>{fov=value;resize();},

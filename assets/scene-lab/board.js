@@ -41,7 +41,7 @@ export function createBoard(panel, configURL){
   }
 
   let generation=0;
-  return (topic,status)=>{
+  const update=(topic,status)=>{
     const token=++generation;
     if(!topic){art.visible=false;return;}
     const diagram=topic.diagram;
@@ -87,4 +87,12 @@ export function createBoard(panel, configURL){
     texture.needsUpdate=true;
     art.visible=true;
   };
+  update.dispose=()=>{
+    generation++;
+    art.removeFromParent();
+    art.geometry.dispose();
+    art.material.dispose();
+    texture.dispose();
+  };
+  return update;
 }

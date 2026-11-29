@@ -1,8 +1,8 @@
 import * as THREE from 'three';
-import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {loadAsset} from './assets.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 
-export function createStructure({dialog,exhibit,catalogURL}){
+export function createStructure({dialog,exhibit,onMode=()=>{}}){
   const q=id=>dialog.querySelector('#'+id);
   const viewport=q('structure-canvas');
   const modes=q('structure-modes');
@@ -10,10 +10,9 @@ export function createStructure({dialog,exhibit,catalogURL}){
   const models=new Map();
   const poses=new Map();
   const selectedParts=new Map(exhibit.parts.map(part=>[part.id,{visible:true,highlight:false}]));
-  const loader=new GLTFLoader();
   let view=exhibit.views[0].id;
   let entry=null;
-  let renderer,scene,camera,controls,sessionCatalog,observer,returnFocus;
+  let renderer,scene,camera,controls,observer,returnFocus;
   let revision=0;
   const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
   const button=(label,cls)=>{
@@ -72,15 +71,7 @@ export function createStructure({dialog,exhibit,catalogURL}){
   }
   async function load(definition){
     if(models.has(definition.id)) return models.get(definition.id);
-    if(!sessionCatalog) sessionCatalog=fetch(catalogURL).then(async response=>{
-      if(!response.ok) throw new Error('读取资产目录失败');
-      const catalog=await response.json();
-      return new Map(catalog.assets.map(value=>[value.id,value]));
-    }).catch(error=>{sessionCatalog=null;throw error;});
-    const assets=await sessionCatalog;
-    const asset=assets.get(definition.asset);
-    if(asset?.format!=='glb'||!asset.path.startsWith('models/imported/anatomy/')) throw new Error('未找到对应教学模型');
-    const {scene:model}=await loader.loadAsync(new URL(asset.path,catalogURL).href);
+    const model=await loadAsset(definition.asset);
     const bounds=new THREE.Box3().setFromObject(model);
     const size=bounds.getSize(new THREE.Vector3());
     if(bounds.isEmpty()||!Number.isFinite(Math.max(size.x,size.y,size.z))) throw new Error('模型几何无法定位');
@@ -190,7 +181,7 @@ export function createStructure({dialog,exhibit,catalogURL}){
   }
   q('structure-close').onclick=()=>dialog.close();
   q('structure-reset').onclick=()=>{if(entry){applyPose();storePose();}};
-  dialog.addEventListener('close',()=>{
+  function release(){
     ++revision;
     storePose();
     entry=null;
@@ -203,12 +194,15 @@ export function createStructure({dialog,exhibit,catalogURL}){
       renderer.domElement.remove();
       renderer=null;
     }
+    onMode(false);
     if(returnFocus?.isConnected) returnFocus.focus({preventScroll:true});
-  });
-  return source=>{
+  }
+  dialog.addEventListener('close',release);
+  const open=source=>{
     if(dialog.open) return;
     returnFocus=source?.focus?source:document.activeElement;
     dialog.showModal();
+    onMode(true);
     try{
       startRenderer();
       choose(view);
@@ -216,4 +210,34 @@ export function createStructure({dialog,exhibit,catalogURL}){
       q('structure-status').textContent='无法初始化结构观察。请返回讨论场景后重试。';
     }
   };
+  open.dispose=()=>{
+    dialog.removeEventListener('close',release);
+    if(dialog.open) dialog.close();
+    if(renderer) release();
+  };
+  return open;
+}
+
+export function createStructureDialog(){
+  const template=document.createElement('template');
+  template.innerHTML=`<dialog id="structure-dialog" class="structure-dialog" aria-labelledby="structure-title">
+  <div class="structure-header">
+    <div><p class="kicker">颈椎教学演示</p><h2 id="structure-title">结构观察</h2></div>
+    <button type="button" class="action" id="structure-close" autofocus>返回讨论场景</button>
+  </div>
+  <p id="structure-notice" class="structure-notice"></p>
+  <div class="structure-grid">
+    <div id="structure-canvas" class="structure-canvas"><p id="structure-status" role="status"></p></div>
+    <div class="structure-controls">
+      <nav id="structure-modes" aria-label="观察模式"></nav>
+      <p id="structure-description"></p>
+      <div id="structure-parts" aria-label="颈椎部件"></div>
+      <button type="button" class="action" id="structure-reset">复位视角</button>
+      <p class="structure-help">拖动旋转 · 滚轮缩放</p>
+    </div>
+  </div>
+</dialog>`;
+  const dialog=template.content.firstElementChild;
+  document.body.append(dialog);
+  return dialog;
 }

@@ -22,9 +22,9 @@
     ]
   },
   "speakers": [
-    {"asset":"author_tripo","label":"答主","topic":"overview","role":"讲解","text":"先在局部模型上区分椎骨、椎间盘与神经。看清它们的相对位置，再拆开观察各部分。"},
-    {"asset":"commenter_a_tripo","label":"评论者 A","topic":"disc","role":"提问","text":"夹在两块椎骨中间的是哪一层？拆开后，能单独看它的位置吗？"},
-    {"asset":"commenter_b_tripo","label":"评论者 B","topic":"nerve","role":"提问","text":"从侧面伸出来的细结构是什么？隐藏其他部件后，我想看清它从哪里经过。"}
+    {"asset":"author_tripo","label":"答主","topic":"overview","role":"讲解","legacyComment":"doctor","commentLikes":138,"text":"先在局部模型上区分椎骨、椎间盘与神经。看清它们的相对位置，再拆开观察各部分。"},
+    {"asset":"commenter_a_tripo","label":"评论者 A","topic":"disc","role":"提问","legacyComment":"comment","commentLikes":216,"text":"夹在两块椎骨中间的是哪一层？拆开后，能单独看它的位置吗？"},
+    {"asset":"commenter_b_tripo","label":"评论者 B","topic":"nerve","role":"提问","legacyComment":"patient","commentLikes":328,"text":"从侧面伸出来的细结构是什么？隐藏其他部件后，我想看清它从哪里经过。"}
   ],
   "topics": {
     "overview": {
