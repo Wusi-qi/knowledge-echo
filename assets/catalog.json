@@ -172,6 +172,280 @@
       "path": null,
       "plannedPath": "models/knowledge/sleep/sleep_clock.glb",
       "requirements": "仅在确有空间展示价值时制作；现有2D曲线优先。"
+    },
+    {
+      "id": "plant_tripo",
+      "title": "绿植（Tripo）",
+      "kind": "prop",
+      "tags": [
+        "Tripo",
+        "用户提供",
+        "候选资产"
+      ],
+      "status": "starter",
+      "format": "glb",
+      "path": "models/imported/props/plant.glb",
+      "source": "用户上传 绿植.glb",
+      "license": "用户确认允许在本仓库公开发布及发布优化版本；未指定通用再分发许可",
+      "review": "保 UV 减面，保留原材质及内嵌纹理；候选资产；通过 Three.js 预览加载。",
+      "triangles": 130000,
+      "bytes": 8514892,
+      "sha256": "6d1ad2bf6a8e05ebbb069a2544ecebd32266f58cea36ef93bb74d5a360bbd3dc",
+      "original": {
+        "triangles": 499702,
+        "bytes": 19131936,
+        "sha256": "1a49e92f576671ed454ee1c20f50f1e9afd9b1f01faada8e48fdfa34cd1e3891"
+      }
+    },
+    {
+      "id": "discussion_table_tripo",
+      "title": "讨论桌（Tripo）",
+      "kind": "prop",
+      "tags": [
+        "Tripo",
+        "用户提供",
+        "候选资产"
+      ],
+      "status": "starter",
+      "format": "glb",
+      "path": "models/imported/props/discussion_table.glb",
+      "source": "用户上传 桌子.glb",
+      "license": "用户确认允许在本仓库公开发布及发布优化版本；未指定通用再分发许可",
+      "review": "保 UV 减面，保留原材质及内嵌纹理；候选资产；通过 Three.js 预览加载。",
+      "triangles": 150000,
+      "bytes": 8981944,
+      "sha256": "831d9f9895c3b3d9042ca89a165b0207f15ddf10a360af2bf132583baa4ce552",
+      "original": {
+        "triangles": 1999198,
+        "bytes": 62254524,
+        "sha256": "e4ddfcaef5594892f05673cb0b65fed485f3efa0490c67d4284b51b2c5f15649"
+      }
+    },
+    {
+      "id": "author_tripo",
+      "title": "答主人物（Tripo）",
+      "kind": "character",
+      "tags": [
+        "Tripo",
+        "用户提供",
+        "候选资产"
+      ],
+      "status": "starter",
+      "format": "glb",
+      "path": "models/imported/characters/author.glb",
+      "source": "用户上传 答主人物模型-01.glb",
+      "license": "用户确认允许在本仓库公开发布及发布优化版本；未指定通用再分发许可",
+      "review": "保 UV 减面，保留原材质及内嵌纹理；候选资产；通过 Three.js 预览加载。",
+      "triangles": 179998,
+      "bytes": 11792332,
+      "sha256": "edee4e69d022df9a51d91e3328a5e0b0a9a4929c7dbb697c890692af653b3648",
+      "original": {
+        "triangles": 1998974,
+        "bytes": 64948996,
+        "sha256": "20f268e8c9fd7808c7a6b19296c1406b39655fcf1ecad815bc5b495a6a1a0e49"
+      }
+    },
+    {
+      "id": "commenter_stool_tripo",
+      "title": "评论者凳子（Tripo）",
+      "kind": "prop",
+      "tags": [
+        "Tripo",
+        "用户提供",
+        "候选资产"
+      ],
+      "status": "starter",
+      "format": "glb",
+      "path": "models/imported/props/commenter_stool.glb",
+      "source": "用户上传 评论者凳子.glb",
+      "license": "用户确认允许在本仓库公开发布及发布优化版本；未指定通用再分发许可",
+      "review": "保 UV 减面，保留原材质及内嵌纹理；候选资产；通过 Three.js 预览加载。",
+      "triangles": 30000,
+      "bytes": 5052796,
+      "sha256": "4d94bf25d385b6b145542830011c18c48c64b7989e4b8a266f8bac05e77d6b1f",
+      "original": {
+        "triangles": 48634,
+        "bytes": 5851808,
+        "sha256": "8cd8a71741ac00bee715a76255629a5ee98533498a815b76b1a589c5af6c8404"
+      }
+    },
+    {
+      "id": "chair_tripo",
+      "title": "靠背椅子（Tripo）",
+      "kind": "prop",
+      "tags": [
+        "Tripo",
+        "用户提供",
+        "候选资产"
+      ],
+      "status": "starter",
+      "format": "glb",
+      "path": "models/imported/props/chair.glb",
+      "source": "用户上传 靠背椅子.glb",
+      "license": "用户确认允许在本仓库公开发布及发布优化版本；未指定通用再分发许可",
+      "review": "保 UV 减面，保留原材质及内嵌纹理；候选资产；通过 Three.js 预览加载。",
+      "triangles": 32000,
+      "bytes": 5018716,
+      "sha256": "115640cc9c566e4b004657e044bab4e31760ecffae0f5a8a7f7e987627b70829",
+      "original": {
+        "triangles": 49536,
+        "bytes": 5744160,
+        "sha256": "117a0f961e659f66233bdb32da5e7521b8f3145019651370802820fbae195e5b"
+      }
+    },
+    {
+      "id": "commenter_a_tripo",
+      "title": "评论者 A（Tripo）",
+      "kind": "character",
+      "tags": [
+        "Tripo",
+        "用户提供",
+        "候选资产"
+      ],
+      "status": "starter",
+      "format": "glb",
+      "path": "models/imported/characters/commenter_a.glb",
+      "source": "用户上传 评论者A.glb",
+      "license": "用户确认允许在本仓库公开发布及发布优化版本；未指定通用再分发许可",
+      "review": "保 UV 减面，保留原材质及内嵌纹理；候选资产；通过 Three.js 预览加载。",
+      "triangles": 110000,
+      "bytes": 9424520,
+      "sha256": "77f3dd137be85e915bdc9f9c2b7a30fa8dd86c79606c9732500160eeb385860c",
+      "original": {
+        "triangles": 999988,
+        "bytes": 35260372,
+        "sha256": "5bc0bc37adbe4fd0444dfc386c2a9b4b15c1a87edf444405b794331b5ce2afa0"
+      }
+    },
+    {
+      "id": "commenter_b_tripo",
+      "title": "评论者 B（Tripo）",
+      "kind": "character",
+      "tags": [
+        "Tripo",
+        "用户提供",
+        "候选资产"
+      ],
+      "status": "starter",
+      "format": "glb",
+      "path": "models/imported/characters/commenter_b.glb",
+      "source": "用户上传 评论者B.glb",
+      "license": "用户确认允许在本仓库公开发布及发布优化版本；未指定通用再分发许可",
+      "review": "保 UV 减面，保留原材质及内嵌纹理；候选资产；通过 Three.js 预览加载。",
+      "triangles": 32000,
+      "bytes": 6572480,
+      "sha256": "552e94e4a936e3c43479dd7738cf236c5ebbf211b66d583edfbcc9414e052b21",
+      "original": {
+        "triangles": 49952,
+        "bytes": 7284844,
+        "sha256": "b608472f19cc488b128d8f14449d88b57bc7dfb7f9e34b11f1042178dd1b9f4e"
+      }
+    },
+    {
+      "id": "cervical_spine_demo",
+      "title": "颈椎展示（含原展台）",
+      "kind": "knowledge",
+      "tags": [
+        "Tripo",
+        "用户提供",
+        "候选资产"
+      ],
+      "status": "starter",
+      "format": "glb",
+      "path": "models/imported/anatomy/cervical_spine_demo.glb",
+      "source": "用户上传 脊椎模型.glb，按连通分量筛选",
+      "license": "用户确认允许在本仓库公开发布及发布优化版本；未指定通用再分发许可",
+      "review": "完整展示模型，保留原展台；其余重复模型不纳入。 AI 生成的教学造型，未经医学解剖核验；通过 Three.js 预览加载。",
+      "triangles": 6618,
+      "bytes": 4278036,
+      "sha256": "fe33789bbc07ac1bc54057cadf338d1130f61a73fdf0e9e7c3b096af24969587",
+      "componentIds": [
+        0
+      ],
+      "nodes": [
+        "spine_with_base"
+      ]
+    },
+    {
+      "id": "cervical_segment_demo",
+      "title": "颈椎局部组合",
+      "kind": "knowledge",
+      "tags": [
+        "Tripo",
+        "用户提供",
+        "候选资产"
+      ],
+      "status": "starter",
+      "format": "glb",
+      "path": "models/imported/anatomy/cervical_segment_demo.glb",
+      "source": "用户上传 脊椎模型.glb，按连通分量筛选",
+      "license": "用户确认允许在本仓库公开发布及发布优化版本；未指定通用再分发许可",
+      "review": "局部椎骨、椎间盘及神经示意组合；网格本身仍为一个整体。 AI 生成的教学造型，未经医学解剖核验；通过 Three.js 预览加载。",
+      "triangles": 4142,
+      "bytes": 4158504,
+      "sha256": "471d212a355daa082a148b9e02615332d175b82b5d26515c59be736385624273",
+      "componentIds": [
+        9
+      ],
+      "nodes": [
+        "segment"
+      ]
+    },
+    {
+      "id": "cervical_exploded_demo",
+      "title": "颈椎拆解部件",
+      "kind": "knowledge",
+      "tags": [
+        "Tripo",
+        "用户提供",
+        "候选资产"
+      ],
+      "status": "starter",
+      "format": "glb",
+      "path": "models/imported/anatomy/cervical_exploded_demo.glb",
+      "source": "用户上传 脊椎模型.glb，按连通分量筛选",
+      "license": "用户确认允许在本仓库公开发布及发布优化版本；未指定通用再分发许可",
+      "review": "四个独立命名节点，保留拆解相对位置，可分别高亮、移动和隐藏。 AI 生成的教学造型，未经医学解剖核验；通过 Three.js 预览加载。四个命名网格均通过独立显隐测试。",
+      "triangles": 2656,
+      "bytes": 4112880,
+      "sha256": "662d3bc3da4455be73fe45f04319819a97fb658f8880affb915691c3d7299c1d",
+      "componentIds": [
+        4,
+        5,
+        6,
+        3
+      ],
+      "nodes": [
+        "bone_upper",
+        "disc",
+        "nerve",
+        "bone_lower"
+      ]
+    },
+    {
+      "id": "cervical_pedestal_demo",
+      "title": "独立展台",
+      "kind": "prop",
+      "tags": [
+        "Tripo",
+        "用户提供",
+        "候选资产"
+      ],
+      "status": "starter",
+      "format": "glb",
+      "path": "models/imported/anatomy/cervical_pedestal_demo.glb",
+      "source": "用户上传 脊椎模型.glb，按连通分量筛选",
+      "license": "用户确认允许在本仓库公开发布及发布优化版本；未指定通用再分发许可",
+      "review": "从同一文件独立提取的展台；完整颈椎已含底座，不应重复叠放。 AI 生成的教学造型，未经医学解剖核验；通过 Three.js 预览加载。",
+      "triangles": 1020,
+      "bytes": 4060996,
+      "sha256": "28ef78bedb0b9a29b3add31bcb89cf7535f7121a899d855294104bd4b250833d",
+      "componentIds": [
+        14
+      ],
+      "nodes": [
+        "pedestal"
+      ]
     }
   ]
 }
