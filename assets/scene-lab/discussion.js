@@ -16,7 +16,7 @@ const element=(tag,cls,text)=>{
 const clamp=(value,min,max)=>Math.min(max,Math.max(min,value));
 const overlap=(a,b)=>a.x<b.x+b.w+6&&a.x+a.w+6>b.x&&a.y<b.y+b.h+6&&a.y+a.h+6>b.y;
 
-export function createDiscussion({config,configURL,layer,board,slots,specs,room,openExhibit}){
+export function createDiscussion({config,configURL,layer,board,slots,specs,room,openExhibit,onSelect=()=>{}}){
   const updateBoard=createBoard(board,configURL);
   const canvas=layer.parentElement.querySelector('canvas');
   const speakers=new Map(config.speakers.map(speaker=>[speaker.asset,speaker]));
@@ -116,6 +116,7 @@ export function createDiscussion({config,configURL,layer,board,slots,specs,room,
     thread.append(citations);
     updateBoard(topic,config.statusLabel);
     layer.dataset.topic=speaker.topic;
+    onSelect(speaker,topic,config);
     for(const button of layer.querySelectorAll('[data-speaker]')){
       button.setAttribute('aria-pressed',String(button.dataset.speaker===active));
     }
@@ -229,6 +230,7 @@ export function createDiscussion({config,configURL,layer,board,slots,specs,room,
   }
   return {
     render,select,
+    dispose(){updateBoard.dispose();layer.replaceChildren();layer.hidden=true;},
     showExhibit:openExhibit,
     blocks(raycaster,distance){
       return blockers.some(mesh=>{

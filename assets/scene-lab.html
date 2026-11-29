@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Scene Lab · 知识回响</title>
 <link rel="stylesheet" href="./scene-lab/lab.css">
+<link rel="stylesheet" href="./scene-lab/interaction.css">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"}}</script>
 </head>
 <body>
@@ -64,23 +65,7 @@
   <p id="message" class="message" role="status"></p>
   <noscript>启用 JavaScript 后可打开三维场景。</noscript>
 </main>
-<dialog id="structure-dialog" class="structure-dialog" aria-labelledby="structure-title">
-  <div class="structure-header">
-    <div><p class="kicker">颈椎教学演示</p><h2 id="structure-title">结构观察</h2></div>
-    <button type="button" class="action" id="structure-close" autofocus>返回讨论场景</button>
-  </div>
-  <p id="structure-notice" class="structure-notice"></p>
-  <div class="structure-grid">
-    <div id="structure-canvas" class="structure-canvas"><p id="structure-status" role="status"></p></div>
-    <div class="structure-controls">
-      <nav id="structure-modes" aria-label="观察模式"></nav>
-      <p id="structure-description"></p>
-      <div id="structure-parts" aria-label="颈椎部件"></div>
-      <button type="button" class="action" id="structure-reset">复位视角</button>
-      <p class="structure-help">拖动旋转 · 滚轮缩放</p>
-    </div>
-  </div>
-</dialog>
+
 <script type="module">
   import('./scene-lab/main.js').then(({startLab}) => startLab()).catch(() => {
     document.querySelector('#loading').textContent = '场景初始化失败';

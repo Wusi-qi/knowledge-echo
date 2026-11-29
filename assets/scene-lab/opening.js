@@ -76,10 +76,10 @@ export function createOpening({book,room,slots,camera,destination,refreshShadows
   }
   return {
     initialize(){seek(reducedMotion.matches?DURATION:0);},
-    ready(){
+    ready(animate=true){
       started=true;
-      seek(reducedMotion.matches?DURATION:0);
-      if(!reducedMotion.matches) begin(1);
+      seek(reducedMotion.matches||!animate?DURATION:0);
+      if(!reducedMotion.matches&&animate) begin(1);
     },
     toggle(){
       if(direction){

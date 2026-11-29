@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import {loadAsset} from './assets.js';
 import { paperTop, discussionTop, exhibitTop } from './book.js';
 
 export const assetSpecs = {
@@ -53,42 +53,23 @@ function placeholder(height) {
   return proxy;
 }
 
-export async function loadModels({slots,catalogURL,onChange,concurrency=3}) {
-  let byID;
-  try{
-    const response=await fetch(catalogURL);
-    if(!response.ok) throw new Error('资产目录 HTTP '+response.status);
-    const {assets}=await response.json();
-    byID=new Map(assets.map(entry=>[entry.id,entry]));
-  }catch(error){
-    for(const slot of slots.values()){
+export async function loadModels({slots,onChange,signal}){
+  await Promise.all([...slots.values()].map(async slot=>{
+    if(signal.aborted) return;
+    onChange(slot,'loading',0);
+    try{
+      const model=await loadAsset(slot.id,progress=>{
+        if(!signal.aborted) onChange(slot,'loading',progress);
+      });
+      if(signal.aborted) return;
+      const fitted=seatModel(model,assetSpecs[slot.id]);
+      slot.footprint=fitted.userData.footprint;
+      slot.presentation.add(fitted);
+      onChange(slot,'loaded',100);
+    }catch(error){
+      if(signal.aborted) return;
       slot.presentation.add(placeholder(assetSpecs[slot.id].height));
       onChange(slot,'failed',0,error.message);
     }
-    return;
-  }
-
-  const loader=new GLTFLoader();
-  const queue=[...slots.values()];
-  async function worker(){
-    while(queue.length){
-      const slot=queue.shift();
-      onChange(slot,'loading',0);
-      try{
-        const entry=byID.get(slot.id);
-        if(entry?.format!=='glb'||!entry.path?.startsWith('models/imported/')) throw new Error('目录缺少入库 GLB');
-        const {scene}=await loader.loadAsync(new URL(entry.path,catalogURL).href,event=>{
-          if(event.lengthComputable) onChange(slot,'loading',Math.min(99,Math.round(99*event.loaded/event.total)));
-        });
-        const fitted=seatModel(scene,assetSpecs[slot.id]);
-        slot.footprint=fitted.userData.footprint;
-        slot.presentation.add(fitted);
-        onChange(slot,'loaded',100);
-      }catch(error){
-        slot.presentation.add(placeholder(assetSpecs[slot.id].height));
-        onChange(slot,'failed',0,error.message);
-      }
-    }
-  }
-  await Promise.all(Array.from({length:concurrency},worker));
+  }));
 }
