@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "camera": {
+    "view": "perspective",
+    "position": [9.8, 8.6, 14.2],
+    "target": [0, 1.15, -0.14],
+    "fov": 38
+  },
+  "lighting": { "ambient": 1.65, "key": 2.15, "fill": 0.85, "shadows": true, "shadowOpacity": 0.25 },
+  "assets": [
+    { "id": "author_tripo", "visible": true, "position": [-0.72, 0, -1.22], "rotation": [0, 18, 0], "scale": 1 },
+    { "id": "commenter_a_tripo", "visible": true, "position": [-2.24, 0, 0.13], "rotation": [0, 67, 0], "scale": 1 },
+    { "id": "commenter_b_tripo", "visible": true, "position": [1.07, 0, -0.27], "rotation": [0, -50, 0], "scale": 1 },
+    { "id": "discussion_table_tripo", "visible": true, "position": [-0.51, 0, 0.66], "rotation": [0, 0, 0], "scale": 1 },
+    { "id": "chair_tripo", "visible": true, "position": [-2.82, 0, 1.91], "rotation": [0, 118, 0], "scale": 1 },
+    { "id": "commenter_stool_tripo", "visible": true, "position": [1.14, 0, 1.79], "rotation": [0, -18, 0], "scale": 1 },
+    { "id": "plant_tripo", "visible": true, "position": [-4.45, 0, -1.61], "rotation": [0, 12, 0], "scale": 1 },
+    { "id": "cervical_spine_demo", "visible": true, "position": [4.15, 0, -0.92], "rotation": [0, 15, 0], "scale": 1 }
+  ]
+}

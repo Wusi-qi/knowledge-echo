@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scene Lab · 知识回响</title>
+<link rel="stylesheet" href="./scene-lab/lab.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"}}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./index.html"><span class="orbit" aria-hidden="true"></span>知识回响</a>
+  <span class="product">Scene Lab</span>
+  <div class="file-actions">
+    <label class="action file" for="config-input">导入配置<input type="file" id="config-input" accept=".json,application/json"></label>
+    <button class="action primary" id="export" disabled>导出 JSON</button>
+  </div>
+</header>
+<main>
+  <div class="heading">
+    <div><p class="kicker">三维场景实验室</p><h1>书页上的知识讨论</h1></div>
+    <p class="build" id="loading" role="status">正在初始化 Three.js…</p>
+  </div>
+  <div class="workspace">
+    <section class="viewer" aria-label="三维讨论空间">
+      <div class="viewport" id="viewport">
+        <div class="viewbar">
+          <div class="views" aria-label="镜头预设">
+            <button type="button" data-view="perspective">透视</button>
+            <button type="button" data-view="front">正视</button>
+            <button type="button" data-view="top">顶视</button>
+          </div>
+          <button type="button" id="reset" class="glass">重置视角</button>
+        </div>
+        <p class="stage-error" id="stage-error" hidden></p>
+        <p class="disclaimer">颈椎模型为未经解剖核验的教学演示素材</p>
+      </div>
+      <div class="telemetry">
+        <span>左键旋转 · 右键平移 · 滚轮缩放</span>
+        <dl><div><dt>帧率</dt><dd id="fps">—</dd></div><div><dt>三角面</dt><dd id="triangles">—</dd></div><div><dt>绘制</dt><dd id="drawcalls">—</dd></div><div><dt>加载</dt><dd id="load-time">—</dd></div></dl>
+      </div>
+    </section>
+    <aside class="inspector" aria-label="场景调节面板">
+      <div class="tabs" role="group" aria-label="调节内容">
+        <button type="button" data-panel="assets" aria-pressed="true">场景资产</button>
+        <button type="button" data-panel="lighting" aria-pressed="false">镜头与光影</button>
+      </div>
+      <section id="assets-panel"><div id="asset-list"></div><div id="transform"></div></section>
+      <section id="lighting-panel" hidden></section>
+    </aside>
+  </div>
+  <p id="message" class="message" role="status"></p>
+  <noscript>启用 JavaScript 后可打开三维场景。</noscript>
+</main>
+<script type="module">
+  import('./scene-lab/main.js').then(({startLab}) => startLab()).catch(() => {
+    document.querySelector('#loading').textContent = '场景初始化失败';
+    const error = document.querySelector('#stage-error');
+    error.hidden = false;
+    error.textContent = '无法初始化 3D 场景。请通过 HTTP 打开此页，检查 Three.js CDN 连接和浏览器 WebGL 支持。';
+  });
+</script>
+</body>
+</html>
