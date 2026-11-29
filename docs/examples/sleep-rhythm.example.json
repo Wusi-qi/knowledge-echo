@@ -1,0 +1,113 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "sleep-timeline-demo",
+  "dataStatus": "demo",
+  "title": "睡眠与清醒 · 动态示例",
+  "answer": {
+    "platform": "zhihu",
+    "title": "为什么有时明明很累，却还是睡不着？",
+    "author": {
+      "name": "睡眠科学笔记（示例）"
+    },
+    "summary": {
+      "text": "用预制的 24 小时定性时间轴观察昼夜节律与睡眠压力。",
+      "origin": {
+        "kind": "demo",
+        "sourceRefs": [
+          "example-note"
+        ]
+      }
+    }
+  },
+  "cover": {
+    "kind": "preset",
+    "id": "sleep_cover",
+    "alt": "日夜交替的山谷插画"
+  },
+  "tags": [
+    "昼夜节律",
+    "睡眠压力"
+  ],
+  "entryNodeId": "rhythm",
+  "nodes": [
+    {
+      "id": "rhythm",
+      "title": "昼夜节律",
+      "blocks": [
+        {
+          "id": "rhythm-intro",
+          "type": "paragraph",
+          "text": "拖动时间轴，观察示意清醒驱动力在一天内的变化。",
+          "origin": {
+            "kind": "demo",
+            "sourceRefs": [
+              "example-note"
+            ]
+          }
+        }
+      ],
+      "presentation": {
+        "type": "interactive_2d",
+        "component": "sleep_timeline_v1",
+        "config": {
+          "mode": "rhythm"
+        }
+      }
+    },
+    {
+      "id": "pressure",
+      "title": "睡眠压力",
+      "blocks": [
+        {
+          "id": "pressure-intro",
+          "type": "paragraph",
+          "text": "观察清醒期间相对睡眠压力的积累，并比较有无午睡的示意。",
+          "origin": {
+            "kind": "demo",
+            "sourceRefs": [
+              "example-note"
+            ]
+          }
+        }
+      ],
+      "presentation": {
+        "type": "interactive_2d",
+        "component": "sleep_timeline_v1",
+        "config": {
+          "mode": "pressure"
+        }
+      }
+    }
+  ],
+  "relations": [
+    {
+      "from": "rhythm",
+      "to": "pressure",
+      "type": "related"
+    }
+  ],
+  "sourceFragments": [
+    {
+      "id": "example-note",
+      "kind": "demo_note",
+      "text": "项目教学示例，尚未关联经核验的知乎回答或评论。"
+    }
+  ],
+  "comments": [
+    {
+      "id": "nap-comment",
+      "kind": "demo",
+      "nodeId": "pressure",
+      "text": "午睡后，示意曲线会怎样变化？",
+      "likes": 16
+    }
+  ],
+  "recommendedQuestions": [
+    {
+      "id": "rhythm-followup",
+      "nodeId": "rhythm",
+      "text": "睡眠压力与昼夜节律如何同时作用？",
+      "origin": "demo"
+    }
+  ]
+}

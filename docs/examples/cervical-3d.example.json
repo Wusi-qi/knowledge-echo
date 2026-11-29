@@ -1,0 +1,331 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "cervical-discussion-demo",
+  "dataStatus": "demo",
+  "title": "认识颈椎 · 3D 探索",
+  "answer": {
+    "platform": "zhihu",
+    "title": "怎样从模型中区分椎骨、椎间盘和神经？",
+    "author": {
+      "name": "运动康复笔记（示例）"
+    },
+    "summary": {
+      "text": "跟随三位角色观察颈椎展品及拆解视图。",
+      "origin": {
+        "kind": "demo",
+        "sourceRefs": [
+          "example-note"
+        ]
+      }
+    }
+  },
+  "cover": {
+    "kind": "preset",
+    "id": "cervical_cover",
+    "alt": "颈椎结构教学示意"
+  },
+  "tags": [
+    "颈椎",
+    "结构观察"
+  ],
+  "entryNodeId": "structure",
+  "nodes": [
+    {
+      "id": "structure",
+      "title": "椎骨与椎间盘",
+      "blocks": [
+        {
+          "id": "structure-intro",
+          "type": "paragraph",
+          "text": "先从展品定位局部结构，再进入局部或拆解观察。模型为未经医学解剖核验的教学演示素材。",
+          "origin": {
+            "kind": "demo",
+            "sourceRefs": [
+              "example-note"
+            ]
+          }
+        }
+      ],
+      "presentation": {
+        "type": "scene_3d",
+        "component": "cervical_discussion_v1",
+        "config": {
+          "defaultSpeaker": "author_tripo",
+          "speakers": [
+            {
+              "assetId": "author_tripo",
+              "label": "答主",
+              "role": "explain",
+              "topicId": "overview",
+              "dialogue": {
+                "text": "先辨认椎骨、椎间盘与神经，再尝试拆开观察。",
+                "origin": {
+                  "kind": "demo",
+                  "sourceRefs": [
+                    "example-note"
+                  ]
+                }
+              }
+            },
+            {
+              "assetId": "commenter_a_tripo",
+              "label": "评论者 A",
+              "role": "ask",
+              "topicId": "disc",
+              "dialogue": {
+                "text": "可以单独看两块椎骨之间的椎间盘吗？",
+                "origin": {
+                  "kind": "demo",
+                  "sourceRefs": [
+                    "example-note"
+                  ]
+                }
+              },
+              "commentId": "disc-comment"
+            },
+            {
+              "assetId": "commenter_b_tripo",
+              "label": "评论者 B",
+              "role": "ask",
+              "topicId": "nerve",
+              "dialogue": {
+                "text": "从侧面可以看到神经从哪里经过吗？",
+                "origin": {
+                  "kind": "demo",
+                  "sourceRefs": [
+                    "example-note"
+                  ]
+                }
+              },
+              "commentId": "nerve-comment"
+            }
+          ],
+          "topics": [
+            {
+              "id": "overview",
+              "nodeIds": [
+                "structure",
+                "disc",
+                "nerve"
+              ],
+              "title": "颈椎局部的三种结构",
+              "explanation": {
+                "text": "先找椎骨与椎间盘，再从侧面辨认神经。",
+                "origin": {
+                  "kind": "demo",
+                  "sourceRefs": [
+                    "example-note"
+                  ]
+                }
+              },
+              "diagram": {
+                "type": "structure-stack",
+                "labels": [
+                  "椎骨",
+                  "椎间盘",
+                  "神经"
+                ],
+                "highlight": null
+              }
+            },
+            {
+              "id": "disc",
+              "nodeIds": [
+                "disc"
+              ],
+              "title": "椎间盘在哪里？",
+              "explanation": {
+                "text": "对照上下两块椎骨，观察中间的椎间盘。",
+                "origin": {
+                  "kind": "demo",
+                  "sourceRefs": [
+                    "example-note"
+                  ]
+                }
+              },
+              "diagram": {
+                "type": "structure-stack",
+                "labels": [
+                  "上方椎骨",
+                  "椎间盘",
+                  "下方椎骨"
+                ],
+                "highlight": "disc"
+              }
+            },
+            {
+              "id": "nerve",
+              "nodeIds": [
+                "nerve"
+              ],
+              "title": "从侧面观察神经",
+              "explanation": {
+                "text": "在拆解展示中单独显示神经。",
+                "origin": {
+                  "kind": "demo",
+                  "sourceRefs": [
+                    "example-note"
+                  ]
+                }
+              },
+              "diagram": {
+                "type": "structure-stack",
+                "labels": [
+                  "椎骨",
+                  "神经走向",
+                  "侧面观察"
+                ],
+                "highlight": "nerve"
+              }
+            }
+          ],
+          "exhibit": {
+            "assetId": "cervical_spine_demo",
+            "label": "观察颈椎结构",
+            "pinLabel": "观察颈椎",
+            "views": [
+              {
+                "id": "segment",
+                "assetId": "cervical_segment_demo",
+                "label": "局部观察",
+                "description": {
+                  "text": "观察局部组合中部件的相对位置。",
+                  "origin": {
+                    "kind": "demo",
+                    "sourceRefs": [
+                      "example-note"
+                    ]
+                  }
+                }
+              },
+              {
+                "id": "exploded",
+                "assetId": "cervical_exploded_demo",
+                "label": "拆解展示",
+                "description": {
+                  "text": "分别显示或高亮椎骨、椎间盘与神经。",
+                  "origin": {
+                    "kind": "demo",
+                    "sourceRefs": [
+                      "example-note"
+                    ]
+                  }
+                }
+              }
+            ],
+            "parts": [
+              {
+                "id": "bone",
+                "label": "椎骨",
+                "nodes": [
+                  "bone_upper",
+                  "bone_lower"
+                ],
+                "accent": "#a779db"
+              },
+              {
+                "id": "disc",
+                "label": "椎间盘",
+                "nodes": [
+                  "disc"
+                ],
+                "accent": "#58a49a"
+              },
+              {
+                "id": "nerve",
+                "label": "神经",
+                "nodes": [
+                  "nerve"
+                ],
+                "accent": "#d39143"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "disc",
+      "title": "椎间盘的位置",
+      "blocks": [
+        {
+          "id": "disc-intro",
+          "type": "paragraph",
+          "text": "对照相邻椎骨之间的层状结构。",
+          "origin": {
+            "kind": "demo",
+            "sourceRefs": [
+              "example-note"
+            ]
+          }
+        }
+      ],
+      "presentation": {
+        "type": "article"
+      }
+    },
+    {
+      "id": "nerve",
+      "title": "从侧面辨认神经",
+      "blocks": [
+        {
+          "id": "nerve-intro",
+          "type": "paragraph",
+          "text": "在拆解视图中，单独显示示意的神经部件。",
+          "origin": {
+            "kind": "demo",
+            "sourceRefs": [
+              "example-note"
+            ]
+          }
+        }
+      ],
+      "presentation": {
+        "type": "article"
+      }
+    }
+  ],
+  "relations": [
+    {
+      "from": "disc",
+      "to": "structure",
+      "type": "part_of"
+    },
+    {
+      "from": "nerve",
+      "to": "structure",
+      "type": "part_of"
+    }
+  ],
+  "sourceFragments": [
+    {
+      "id": "example-note",
+      "kind": "demo_note",
+      "text": "项目教学示例，尚未关联经核验的知乎回答或评论。"
+    }
+  ],
+  "comments": [
+    {
+      "id": "disc-comment",
+      "kind": "demo",
+      "nodeId": "disc",
+      "text": "可以单独看两块椎骨之间的椎间盘吗？",
+      "likes": 216
+    },
+    {
+      "id": "nerve-comment",
+      "kind": "demo",
+      "nodeId": "nerve",
+      "text": "从侧面可以看到神经从哪里经过吗？",
+      "likes": 328
+    }
+  ],
+  "recommendedQuestions": [
+    {
+      "id": "structure-followup",
+      "nodeId": "structure",
+      "text": "怎样利用显隐观察部件的相对位置？",
+      "origin": "demo"
+    }
+  ]
+}

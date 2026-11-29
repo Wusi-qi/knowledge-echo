@@ -1,0 +1,1250 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "知识回响 · 知识案例数据契约 v1",
+  "description": "联调发布契约。跨字段引用及来源真实性需要应用层校验。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "dataStatus",
+    "title",
+    "answer",
+    "entryNodeId",
+    "nodes",
+    "relations",
+    "sourceFragments",
+    "comments",
+    "recommendedQuestions"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "id": {
+      "$ref": "#/$defs/id"
+    },
+    "dataStatus": {
+      "enum": [
+        "demo",
+        "published"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "pattern": "\\S"
+    },
+    "answer": {
+      "$ref": "#/$defs/answer"
+    },
+    "cover": {
+      "$ref": "#/$defs/media"
+    },
+    "tags": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 8,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 24,
+        "pattern": "\\S"
+      },
+      "uniqueItems": true
+    },
+    "entryNodeId": {
+      "$ref": "#/$defs/id"
+    },
+    "nodes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "items": {
+        "$ref": "#/$defs/node"
+      }
+    },
+    "relations": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 256,
+      "items": {
+        "$ref": "#/$defs/relation"
+      }
+    },
+    "sourceFragments": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 256,
+      "items": {
+        "$ref": "#/$defs/sourceFragment"
+      }
+    },
+    "comments": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 128,
+      "items": {
+        "$ref": "#/$defs/comment"
+      }
+    },
+    "recommendedQuestions": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 128,
+      "items": {
+        "$ref": "#/$defs/question"
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "dataStatus": {
+            "const": "published"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "answer": {
+            "required": [
+              "questionId",
+              "answerId",
+              "url"
+            ]
+          },
+          "comments": {
+            "items": {
+              "properties": {
+                "kind": {
+                  "const": "zhihu_comment"
+                }
+              }
+            }
+          },
+          "sourceFragments": {
+            "items": {
+              "properties": {
+                "kind": {
+                  "const": "zhihu_quote"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "dataStatus": {
+            "const": "demo"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "answer": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "questionId"
+                  ]
+                },
+                {
+                  "required": [
+                    "answerId"
+                  ]
+                },
+                {
+                  "required": [
+                    "url"
+                  ]
+                }
+              ]
+            }
+          },
+          "comments": {
+            "items": {
+              "properties": {
+                "kind": {
+                  "const": "demo"
+                }
+              }
+            }
+          },
+          "sourceFragments": {
+            "items": {
+              "properties": {
+                "kind": {
+                  "const": "demo_note"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$"
+    },
+    "zhihuId": {
+      "type": "string",
+      "pattern": "^[0-9]{1,24}$"
+    },
+    "dateTime": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "zhihuURL": {
+      "type": "string",
+      "format": "uri",
+      "maxLength": 2048,
+      "pattern": "^https://(www\\.)?zhihu\\.com/question/[0-9]+/answer/[0-9]+/?$"
+    },
+    "person": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "zhihuUserId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "\\S"
+        },
+        "bio": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "pattern": "\\S"
+        }
+      }
+    },
+    "provenance": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "sourceRefs"
+          ],
+          "properties": {
+            "kind": {
+              "const": "zhihu_quote"
+            },
+            "sourceRefs": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 1,
+              "items": {
+                "$ref": "#/$defs/id"
+              },
+              "uniqueItems": true
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "ai_supplement",
+                "editorial",
+                "demo"
+              ]
+            },
+            "sourceRefs": {
+              "type": "array",
+              "minItems": 0,
+              "maxItems": 64,
+              "items": {
+                "$ref": "#/$defs/id"
+              },
+              "uniqueItems": true
+            }
+          }
+        }
+      ]
+    },
+    "textWithOrigin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text",
+        "origin"
+      ],
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2500,
+          "pattern": "\\S"
+        },
+        "origin": {
+          "$ref": "#/$defs/provenance"
+        }
+      }
+    },
+    "answer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "platform",
+        "title",
+        "author",
+        "summary"
+      ],
+      "properties": {
+        "platform": {
+          "const": "zhihu"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "author": {
+          "$ref": "#/$defs/person"
+        },
+        "summary": {
+          "$ref": "#/$defs/textWithOrigin"
+        },
+        "questionId": {
+          "$ref": "#/$defs/zhihuId"
+        },
+        "answerId": {
+          "$ref": "#/$defs/zhihuId"
+        },
+        "url": {
+          "$ref": "#/$defs/zhihuURL"
+        },
+        "publishedAt": {
+          "$ref": "#/$defs/dateTime"
+        },
+        "stats": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [],
+          "properties": {
+            "upvotes": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000000
+            },
+            "favorites": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000000
+            },
+            "comments": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000000
+            },
+            "wordCount": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000000
+            }
+          }
+        }
+      }
+    },
+    "media": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "id",
+        "alt"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "preset",
+            "managed"
+          ]
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "alt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        }
+      }
+    },
+    "sourceFragment": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "kind",
+            "quote",
+            "locator"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/id"
+            },
+            "kind": {
+              "const": "zhihu_quote"
+            },
+            "quote": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2500,
+              "pattern": "\\S"
+            },
+            "locator": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "snapshotId",
+                "paragraphIndex",
+                "startOffset",
+                "endOffset"
+              ],
+              "properties": {
+                "snapshotId": {
+                  "$ref": "#/$defs/id"
+                },
+                "paragraphIndex": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000
+                },
+                "startOffset": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000000
+                },
+                "endOffset": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000000
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "kind",
+            "text"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/id"
+            },
+            "kind": {
+              "const": "demo_note"
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500,
+              "pattern": "\\S"
+            }
+          }
+        }
+      ]
+    },
+    "block": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "type",
+            "text",
+            "origin"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/id"
+            },
+            "type": {
+              "enum": [
+                "heading",
+                "paragraph"
+              ]
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2500,
+              "pattern": "\\S"
+            },
+            "origin": {
+              "$ref": "#/$defs/provenance"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "type",
+            "media",
+            "origin"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/id"
+            },
+            "type": {
+              "const": "image"
+            },
+            "media": {
+              "$ref": "#/$defs/media"
+            },
+            "caption": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 250,
+              "pattern": "\\S"
+            },
+            "origin": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind"
+              ],
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "ai_supplement",
+                    "editorial",
+                    "demo"
+                  ]
+                },
+                "sourceRefs": {
+                  "type": "array",
+                  "minItems": 0,
+                  "maxItems": 64,
+                  "items": {
+                    "$ref": "#/$defs/id"
+                  },
+                  "uniqueItems": true
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "relation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "from",
+        "to",
+        "type"
+      ],
+      "properties": {
+        "from": {
+          "$ref": "#/$defs/id"
+        },
+        "to": {
+          "$ref": "#/$defs/id"
+        },
+        "type": {
+          "enum": [
+            "related",
+            "prerequisite",
+            "part_of"
+          ]
+        }
+      }
+    },
+    "comment": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "kind",
+            "text",
+            "nodeId",
+            "platformCommentId"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/id"
+            },
+            "kind": {
+              "const": "zhihu_comment"
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1000,
+              "pattern": "\\S"
+            },
+            "nodeId": {
+              "$ref": "#/$defs/id"
+            },
+            "platformCommentId": {
+              "$ref": "#/$defs/zhihuId"
+            },
+            "author": {
+              "$ref": "#/$defs/person"
+            },
+            "likes": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000000
+            },
+            "createdAt": {
+              "$ref": "#/$defs/dateTime"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "kind",
+            "text",
+            "nodeId"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/id"
+            },
+            "kind": {
+              "const": "demo"
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1000,
+              "pattern": "\\S"
+            },
+            "nodeId": {
+              "$ref": "#/$defs/id"
+            },
+            "likes": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000000
+            }
+          }
+        }
+      ]
+    },
+    "question": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "nodeId",
+        "text",
+        "origin"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "nodeId": {
+          "$ref": "#/$defs/id"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "origin": {
+          "enum": [
+            "ai_supplement",
+            "editorial",
+            "demo"
+          ]
+        }
+      }
+    },
+    "topic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "nodeIds",
+        "title",
+        "explanation"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "nodeIds": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 6,
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 48,
+          "pattern": "\\S"
+        },
+        "explanation": {
+          "$ref": "#/$defs/textWithOrigin"
+        },
+        "diagram": {
+          "$ref": "#/$defs/boardDiagram"
+        }
+      }
+    },
+    "boardDiagram": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "labels",
+            "highlight"
+          ],
+          "properties": {
+            "type": {
+              "const": "structure-stack"
+            },
+            "labels": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 3,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 12,
+                "pattern": "\\S"
+              }
+            },
+            "highlight": {
+              "enum": [
+                null,
+                "bone",
+                "disc",
+                "nerve"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "media"
+          ],
+          "properties": {
+            "type": {
+              "const": "image"
+            },
+            "media": {
+              "$ref": "#/$defs/media"
+            }
+          }
+        }
+      ]
+    },
+    "speaker": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "assetId",
+        "label",
+        "role",
+        "topicId",
+        "dialogue"
+      ],
+      "properties": {
+        "assetId": {
+          "enum": [
+            "author_tripo",
+            "commenter_a_tripo",
+            "commenter_b_tripo"
+          ]
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24,
+          "pattern": "\\S"
+        },
+        "role": {
+          "enum": [
+            "explain",
+            "ask"
+          ]
+        },
+        "topicId": {
+          "$ref": "#/$defs/id"
+        },
+        "dialogue": {
+          "$ref": "#/$defs/textWithOrigin"
+        },
+        "commentId": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    "exhibit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "assetId",
+        "label",
+        "pinLabel",
+        "views",
+        "parts"
+      ],
+      "properties": {
+        "assetId": {
+          "const": "cervical_spine_demo"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "\\S"
+        },
+        "pinLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16,
+          "pattern": "\\S"
+        },
+        "views": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "prefixItems": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "assetId",
+                "label",
+                "description"
+              ],
+              "properties": {
+                "id": {
+                  "const": "segment"
+                },
+                "assetId": {
+                  "const": "cervical_segment_demo"
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 32,
+                  "pattern": "\\S"
+                },
+                "description": {
+                  "$ref": "#/$defs/textWithOrigin"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "assetId",
+                "label",
+                "description"
+              ],
+              "properties": {
+                "id": {
+                  "const": "exploded"
+                },
+                "assetId": {
+                  "const": "cervical_exploded_demo"
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 32,
+                  "pattern": "\\S"
+                },
+                "description": {
+                  "$ref": "#/$defs/textWithOrigin"
+                }
+              }
+            }
+          ],
+          "items": false
+        },
+        "parts": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "prefixItems": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "label",
+                "nodes",
+                "accent"
+              ],
+              "properties": {
+                "id": {
+                  "const": "bone"
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 16,
+                  "pattern": "\\S"
+                },
+                "nodes": {
+                  "const": [
+                    "bone_upper",
+                    "bone_lower"
+                  ]
+                },
+                "accent": {
+                  "type": "string",
+                  "pattern": "^#[0-9A-Fa-f]{6}$"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "label",
+                "nodes",
+                "accent"
+              ],
+              "properties": {
+                "id": {
+                  "const": "disc"
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 16,
+                  "pattern": "\\S"
+                },
+                "nodes": {
+                  "const": [
+                    "disc"
+                  ]
+                },
+                "accent": {
+                  "type": "string",
+                  "pattern": "^#[0-9A-Fa-f]{6}$"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "label",
+                "nodes",
+                "accent"
+              ],
+              "properties": {
+                "id": {
+                  "const": "nerve"
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 16,
+                  "pattern": "\\S"
+                },
+                "nodes": {
+                  "const": [
+                    "nerve"
+                  ]
+                },
+                "accent": {
+                  "type": "string",
+                  "pattern": "^#[0-9A-Fa-f]{6}$"
+                }
+              }
+            }
+          ],
+          "items": false
+        }
+      }
+    },
+    "node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "blocks",
+        "presentation"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "blocks": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 32,
+          "items": {
+            "$ref": "#/$defs/block"
+          },
+          "contains": {
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "paragraph"
+              }
+            }
+          }
+        },
+        "presentation": {
+          "$ref": "#/$defs/presentation"
+        }
+      }
+    },
+    "presentation": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "const": "article"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "component",
+            "config"
+          ],
+          "properties": {
+            "type": {
+              "const": "interactive_2d"
+            },
+            "component": {
+              "const": "photo_mini_v1"
+            },
+            "config": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "mode"
+              ],
+              "properties": {
+                "mode": {
+                  "enum": [
+                    "aperture",
+                    "shutter",
+                    "iso"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "component",
+            "config"
+          ],
+          "properties": {
+            "type": {
+              "const": "interactive_2d"
+            },
+            "component": {
+              "const": "sleep_timeline_v1"
+            },
+            "config": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "mode"
+              ],
+              "properties": {
+                "mode": {
+                  "enum": [
+                    "pressure",
+                    "rhythm",
+                    "both"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "component",
+            "config"
+          ],
+          "properties": {
+            "type": {
+              "const": "scene_3d"
+            },
+            "component": {
+              "const": "cervical_discussion_v1"
+            },
+            "config": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "defaultSpeaker",
+                "speakers",
+                "topics",
+                "exhibit"
+              ],
+              "properties": {
+                "defaultSpeaker": {
+                  "enum": [
+                    "author_tripo",
+                    "commenter_a_tripo",
+                    "commenter_b_tripo"
+                  ]
+                },
+                "speakers": {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 3,
+                  "items": {
+                    "$ref": "#/$defs/speaker"
+                  },
+                  "allOf": [
+                    {
+                      "contains": {
+                        "required": [
+                          "assetId"
+                        ],
+                        "properties": {
+                          "assetId": {
+                            "const": "author_tripo"
+                          }
+                        }
+                      },
+                      "minContains": 1,
+                      "maxContains": 1
+                    },
+                    {
+                      "contains": {
+                        "required": [
+                          "assetId"
+                        ],
+                        "properties": {
+                          "assetId": {
+                            "const": "commenter_a_tripo"
+                          }
+                        }
+                      },
+                      "minContains": 1,
+                      "maxContains": 1
+                    },
+                    {
+                      "contains": {
+                        "required": [
+                          "assetId"
+                        ],
+                        "properties": {
+                          "assetId": {
+                            "const": "commenter_b_tripo"
+                          }
+                        }
+                      },
+                      "minContains": 1,
+                      "maxContains": 1
+                    }
+                  ]
+                },
+                "topics": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 12,
+                  "items": {
+                    "$ref": "#/$defs/topic"
+                  }
+                },
+                "exhibit": {
+                  "$ref": "#/$defs/exhibit"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
