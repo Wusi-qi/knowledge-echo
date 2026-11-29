@@ -68,6 +68,8 @@ export function createCamera(viewport, renderer, defaults, onView) {
   return {
     camera,controls,apply,preview,
     dispose(){observer.disconnect();controls.dispose();},
+    suspend(){observer.disconnect();controls.enabled=false;},
+    resume(){controls.enabled=true;observer.observe(viewport);resize();},
     rotate:angle=>{
       camera.position.sub(controls.target).applyAxisAngle(camera.up,angle).add(controls.target);
       controls.update();

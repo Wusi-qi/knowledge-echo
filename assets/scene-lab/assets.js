@@ -2,9 +2,10 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 
 const loader=new GLTFLoader();
 const catalogURL=new URL('../catalog.json',import.meta.url);
-let catalog;
+let catalog,variants,decoder;
 const pending=[];
 const records=new Map();
+const rejectedVariants=new Set();
 let active=0;
 function entries(){
   return catalog??=fetch(catalogURL).then(async response=>{
@@ -25,7 +26,20 @@ async function run(record){
   try{
     const asset=(await entries()).get(record.id);
     if(asset?.format!=='glb'||!asset.path?.startsWith('models/imported/')) throw new Error('目录缺少入库 GLB');
-    const url=new URL(asset.path,catalogURL);
+    let path=asset.path;
+    if(record.optimized){
+      variants??=fetch(new URL('./product-assets.json',import.meta.url)).then(r=>r.ok?r.json():null).catch(()=>null);
+      const candidate=(await variants)?.assets?.[record.id]?.path;
+      if(candidate){
+        try{
+          decoder??=import('three/addons/libs/meshopt_decoder.module.js').then(({MeshoptDecoder})=>MeshoptDecoder);
+          loader.setMeshoptDecoder(await decoder);
+          path=candidate;
+          record.usingVariant=true;
+        }catch{decoder=undefined;}
+      }
+    }
+    const url=new URL(path,catalogURL);
     const start=performance.now();
     let transferred;
     const gltf=await loader.loadAsync(url.href,event=>{
@@ -43,7 +57,8 @@ async function run(record){
     record.complete=true;
     record.resolve(gltf.scene);
   }catch(error){
-    records.delete(record.id);
+    if(record.usingVariant) rejectedVariants.add(record.id);
+    records.delete(record.key);
     record.reject(error);
   }finally{
     active--;
@@ -51,12 +66,14 @@ async function run(record){
   }
 }
 
-export async function loadAsset(id,onProgress){
-  let record=records.get(id);
+export async function loadAsset(id,onProgress,optimized=false){
+  if(optimized&&rejectedVariants.has(id)) return loadAsset(id,onProgress,false);
+  const key=(optimized?'web:':'source:')+id;
+  let record=records.get(key);
   if(!record){
-    record={id,complete:false,progress:0,listeners:new Set()};
+    record={id,key,optimized,complete:false,progress:0,listeners:new Set()};
     record.promise=new Promise((resolve,reject)=>Object.assign(record,{resolve,reject}));
-    records.set(id,record);
+    records.set(key,record);
     pending.push(record);
     pump();
   }
@@ -66,11 +83,14 @@ export async function loadAsset(id,onProgress){
   }
   try{
     return (await record.promise).clone(true);
+  }catch(error){
+    if(record.usingVariant) return loadAsset(id,onProgress,false);
+    throw error;
   }finally{
     record.listeners.delete(onProgress);
   }
 }
 
 export function warmAssets(ids){
-  return Promise.allSettled(ids.map(id=>loadAsset(id)));
+  return Promise.allSettled(ids.map(id=>loadAsset(id,undefined,true)));
 }

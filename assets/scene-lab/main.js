@@ -25,7 +25,7 @@ export function startLab(){return mountScene();}
 
 export async function mountScene({
   get=id=>document.getElementById(id),product=false,signal=new AbortController().signal,
-  onSelect=()=>{},onMode=()=>{},onReady=()=>{},animate=true
+  onSelect=()=>{},onMode=()=>{},onReady=()=>{},onOpened=()=>{},animate=true
 }={}){
   const q=get;
   const loading=q('loading');
@@ -145,6 +145,7 @@ export async function mountScene({
       }
       if(product){
         skip.hidden=!ready||open;
+        if(ready&&open&&!playing) onOpened();
         const status=q('stage-animation');
         status.hidden=!ready||open;
         if(!status.hidden) status.textContent='正在展开知识之书…';
@@ -224,6 +225,13 @@ export async function mountScene({
   let last=performance.now();
   let ready=false;
   let measured=false;
+  let firstValid=false;
+  let animationStart;
+  let uploadStart,uploadEnd,uploadCpu=0,uploadCount=0;
+  let uploadFence,uploadFenceDone=false;
+  const gl=renderer.getContext();
+  let parked=false;
+  const measure=(name,start,end=performance.now())=>performance.measure('knowledge-echo:'+name,{start,end});
   let firstFrame=true;
   let lastShadowFrame=-Infinity;
   const fmt=new Intl.NumberFormat('zh-CN');
@@ -240,9 +248,35 @@ export async function mountScene({
       }
     });
   }
+  function uploadNext(){
+    const start=performance.now();
+    uploadStart??=start;
+    renderer.initTexture(uploadQueue.shift());
+    uploadEnd=performance.now();
+    uploadCpu+=uploadEnd-start;
+    uploadCount++;
+  }
   function draw(now){
     if(!document.hidden&&!dialog.open){
-      if(product&&uploadQueue.length) renderer.initTexture(uploadQueue.shift());
+      if(product&&uploadQueue.length) uploadNext();
+      if(product&&ready&&uploadStart!==undefined&&!uploadQueue.length&&!uploadFenceDone&&gl.fenceSync){
+        if(!uploadFence){
+          uploadFence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);
+          gl.flush();
+        }else{
+          const status=gl.clientWaitSync(uploadFence,0,0);
+          if(status===gl.ALREADY_SIGNALED||status===gl.CONDITION_SATISFIED){
+            measure('upload-fence-span',uploadStart);
+            gl.deleteSync(uploadFence);
+            uploadFence=null;
+            uploadFenceDone=true;
+          }else if(status===gl.WAIT_FAILED){
+            gl.deleteSync(uploadFence);
+            uploadFence=null;
+            uploadFenceDone=true;
+          }
+        }
+      }
       const presenting=opening.tick(now);
       if(presenting&&(now-lastShadowFrame>=32||viewport.dataset.openingState==='open'||viewport.dataset.openingState==='closed')){
         refreshShadows();
@@ -251,13 +285,23 @@ export async function mountScene({
       const changed=presenting?false:camera.controls.update();
       if(ready||firstFrame||changed||renderer.shadowMap.needsUpdate){
         renderer.render(scene,camera.camera);
+        if(!firstValid){firstValid=true;if(product)measure('first-frame',started);}
+        if(product&&animationStart===undefined&&viewport.dataset.openingState==='opening') animationStart=performance.now();
         discussion?.render(camera.camera,viewport.dataset.openingState==='open');
         firstFrame=false;
         frames++;
         if(ready&&!measured&&viewport.dataset.openingState==='open'){
           measured=true;
           if(!product) q('load-time').textContent=((performance.now()-started)/1000).toFixed(2)+' s';
-          else performance.measure('knowledge-echo:full-scene',{start:started,end:performance.now()});
+          else{
+            measure('full-scene',started);
+            if(animationStart!==undefined) measure('opening',animationStart);
+            if(uploadStart!==undefined){
+              measure('upload-cpu',0,uploadCpu);
+              measure('upload-span',uploadStart,uploadEnd);
+              performance.mark('knowledge-echo:uploaded-textures',{detail:uploadCount});
+            }
+          }
         }
       }
     }
@@ -305,10 +349,16 @@ export async function mountScene({
   }
   const present=async()=>{
     loading.textContent='正在加载模型 0/'+slots.size;
-    await loadModels({slots,onChange:updateProgress,signal});
+    await loadModels({slots,onChange:updateProgress,signal,optimized:product});
     if(signal.aborted) return;
     performance.measure('knowledge-echo:models-ready',{start:started,end:performance.now()});
-    if(!reducedMotion.matches&&animate){
+    if(product&&(!animate||reducedMotion.matches)){
+      const warmStart=performance.now();
+      opening.seek(DURATION,{useCamera:false});
+      const compiling=renderer.compileAsync(scene,camera.camera).catch(()=>{});
+      while(uploadQueue.length) uploadNext();
+      void compiling.then(()=>{if(!signal.aborted)measure('shader-ready',warmStart);});
+    }else if(!reducedMotion.matches&&animate){
       const warmStart=performance.now();
       // Upload and compile once before the first reveal. Cached GLBs remain immutable.
       opening.seek(DURATION,{useCamera:false});
@@ -317,7 +367,7 @@ export async function mountScene({
         opening.initialize();
         // Preparatory shaders run during the cover and wall animation, before models appear.
         void compiling.then(()=>{
-          if(!signal.aborted) performance.measure('knowledge-echo:gpu-warmup',{start:warmStart,end:performance.now()});
+          if(!signal.aborted) measure('shader-ready',warmStart);
         });
       }else{
         const warmup=new THREE.WebGLRenderTarget(64,64);
@@ -338,6 +388,7 @@ export async function mountScene({
   };
   const release=()=>{
     renderer.setAnimationLoop(null);
+    if(uploadFence)gl.deleteSync(uploadFence);
     camera.dispose();
     structure?.dispose();
     dialog.remove();
@@ -366,6 +417,25 @@ export async function mountScene({
   const loaded=present();
   const controller={
     loaded,
+    isOpen:()=>viewport.dataset.openingState==='open',
+    suspend(){
+      if(parked) return;
+      parked=true;
+      renderer.setAnimationLoop(null);
+      camera.suspend();
+      renderer.domElement.remove();
+    },
+    resume(){
+      if(!parked||signal.aborted) return;
+      const start=performance.now();
+      parked=false;
+      viewport.prepend(renderer.domElement);
+      camera.resume();
+      renderer.render(scene,camera.camera);
+      discussion?.render(camera.camera,true);
+      renderer.setAnimationLoop(draw);
+      measure('restore',start);
+    },
     select(id){queuedSelection=id;discussion?.select(id);},
     openStructure(source){if(viewport.dataset.openingState==='open') structure?.(source);},
     closeStructure(){if(dialog.open){dialog.close();return true;}return false;},

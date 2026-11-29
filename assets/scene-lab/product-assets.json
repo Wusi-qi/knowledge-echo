@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "assets": {
+    "author_tripo": {
+      "path": "models/web/author.glb",
+      "bytes": 4844756,
+      "sha256": "884816821bfdef6b3064a0f9cecc04b20cffc3f7036f23bbb59d452e389babb1"
+    },
+    "commenter_a_tripo": {
+      "path": "models/web/commenter_a.glb",
+      "bytes": 3143724,
+      "sha256": "8228476efd400a7aa0343a4533ef8f22f93f6a72d17b8204840b99e320e297e7"
+    },
+    "commenter_b_tripo": {
+      "path": "models/web/commenter_b.glb",
+      "bytes": 1339716,
+      "sha256": "f2ae2550cffce5f7aebefbcf52dc11ac307d558fd10c48dad28780278507e3c2"
+    },
+    "discussion_table_tripo": {
+      "path": "models/web/discussion_table.glb",
+      "bytes": 3451536,
+      "sha256": "bfdcd76367ccb6d791b99003ec6c6ed0bc63691029a0a78ae1789328aa0f9ca6"
+    },
+    "chair_tripo": {
+      "path": "models/web/chair.glb",
+      "bytes": 904432,
+      "sha256": "63b5990fbf44db8f739a0dce4c4a02cde02aec95344a20c5afa0e7e2a9007360"
+    },
+    "commenter_stool_tripo": {
+      "path": "models/web/commenter_stool.glb",
+      "bytes": 902180,
+      "sha256": "caf1c78ade1e764bd6b1248f8c1f5f751768e1d0a661e682943b56c02585fc52"
+    },
+    "plant_tripo": {
+      "path": "models/web/plant.glb",
+      "bytes": 3107516,
+      "sha256": "0091e47d675f4e83711a3f1780faf8d8cb5af25ee03a71a0d26288ccc29b4f2c"
+    },
+    "cervical_spine_demo": {
+      "path": "models/web/cervical_spine_demo.glb",
+      "bytes": 507692,
+      "sha256": "8879633eaaa31530115c7d4760cce82e53afcf97b561f48ed9d14b5cc99df27c"
+    }
+  }
+}

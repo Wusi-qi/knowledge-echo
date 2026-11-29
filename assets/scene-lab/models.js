@@ -53,14 +53,14 @@ function placeholder(height) {
   return proxy;
 }
 
-export async function loadModels({slots,onChange,signal}){
+export async function loadModels({slots,onChange,signal,optimized=false}){
   await Promise.all([...slots.values()].map(async slot=>{
     if(signal.aborted) return;
     onChange(slot,'loading',0);
     try{
       const model=await loadAsset(slot.id,progress=>{
         if(!signal.aborted) onChange(slot,'loading',progress);
-      });
+      },optimized);
       if(signal.aborted) return;
       const fitted=seatModel(model,assetSpecs[slot.id]);
       slot.footprint=fitted.userData.footprint;
