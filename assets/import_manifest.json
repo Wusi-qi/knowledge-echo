@@ -159,10 +159,10 @@
       "path": "models/imported/characters/commenter_b.glb",
       "source": "用户上传 评论者B.glb",
       "license": "用户确认允许在本仓库公开发布及发布优化版本；未指定通用再分发许可",
-      "review": "保 UV 减面，保留原材质及内嵌纹理；候选资产；通过 Three.js 预览加载。",
+      "review": "保 UV 减面，保留原材质及内嵌纹理；候选资产；通过 Three.js 预览加载。 已平滑头部 UV 接缝两侧的顶点法线。",
       "triangles": 32000,
       "bytes": 6572480,
-      "sha256": "552e94e4a936e3c43479dd7738cf236c5ebbf211b66d583edfbcc9414e052b21",
+      "sha256": "b20bd4ec609282fbd8b68c869242ee2c9b9f5ea24d04f3fbaec9122ffaf680ae",
       "original": {
         "triangles": 49952,
         "bytes": 7284844,
