@@ -29,7 +29,7 @@ export function bindPanel({specs,slots,getConfig,applyConfig,setAsset,setLight,c
     const button=row.querySelector('button');
     const checkbox=row.querySelector('input');
     rows.set(id,{button,checkbox,status:button.querySelector('small')});
-    button.onclick=()=>{selected=id;reflect();renderTransform();};
+    button.onclick=()=>selectAsset(id);
     checkbox.onchange=()=>{
       const entry=current(id);
       entry.visible=checkbox.checked;
@@ -78,14 +78,19 @@ export function bindPanel({specs,slots,getConfig,applyConfig,setAsset,setLight,c
   reflect();
   renderTransform();
   renderLighting();
-  for(const button of document.querySelectorAll('[data-panel]')){
-    button.onclick=()=>{
-      const assets=button.dataset.panel==='assets';
-      q('assets-panel').hidden=!assets;
-      lighting.hidden=assets;
-      for(const tab of document.querySelectorAll('[data-panel]')) tab.setAttribute('aria-pressed',String(tab===button));
-    };
+  function showPanel(key){
+    const assets=key==='assets';
+    q('assets-panel').hidden=!assets;
+    lighting.hidden=assets;
+    for(const button of document.querySelectorAll('[data-panel]')) button.setAttribute('aria-pressed',String(button.dataset.panel===key));
   }
+  function selectAsset(id){
+    selected=id;
+    showPanel('assets');
+    reflect();
+    renderTransform();
+  }
+  for(const button of document.querySelectorAll('[data-panel]')) button.onclick=()=>showPanel(button.dataset.panel);
   for(const button of document.querySelectorAll('button[data-view]')) button.onclick=()=>camera.preset(button.dataset.view);
   q('reset').onclick=camera.reset;
   q('export').onclick=()=>{
@@ -116,7 +121,7 @@ export function bindPanel({specs,slots,getConfig,applyConfig,setAsset,setLight,c
       input.value='';
     }
   };
-  return {updateStatus(slot){
+  return {selectAsset,updateStatus(slot){
     const row=rows.get(slot.id);
     row.button.dataset.status=slot.status;
     row.button.title=slot.error||'';

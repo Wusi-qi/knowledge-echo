@@ -39,8 +39,18 @@
         <span>左键旋转 · 右键平移 · 滚轮缩放</span>
         <dl><div><dt>帧率</dt><dd id="fps">—</dd></div><div><dt>三角面</dt><dd id="triangles">—</dd></div><div><dt>绘制</dt><dd id="drawcalls">—</dd></div><div><dt>加载</dt><dd id="load-time">—</dd></div></dl>
       </div>
+      <section class="timeline" aria-label="书本开合动画">
+        <div class="timeline-actions">
+          <button type="button" class="action primary" id="opening-toggle" disabled>开合动画</button>
+          <button type="button" class="action" id="opening-replay" disabled>重新播放</button>
+          <button type="button" class="action" id="opening-skip" disabled>跳到全开</button>
+        </div>
+        <label for="opening-progress">动画进度</label>
+        <input id="opening-progress" type="range" min="0" max="3500" step="1" value="0" disabled>
+        <output for="opening-progress" id="opening-time">0.00 / 3.50 s</output>
+      </section>
     </section>
-    <aside class="inspector" aria-label="场景调节面板">
+    <aside class="inspector" id="inspector" aria-label="场景调节面板">
       <div class="tabs" role="group" aria-label="调节内容">
         <button type="button" data-panel="assets" aria-pressed="true">场景资产</button>
         <button type="button" data-panel="lighting" aria-pressed="false">镜头与光影</button>

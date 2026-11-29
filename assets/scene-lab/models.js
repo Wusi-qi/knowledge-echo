@@ -62,7 +62,7 @@ export async function loadModels({slots,catalogURL,onChange,concurrency=3}) {
     byID=new Map(assets.map(entry=>[entry.id,entry]));
   }catch(error){
     for(const slot of slots.values()){
-      slot.group.add(placeholder(assetSpecs[slot.id].height));
+      slot.presentation.add(placeholder(assetSpecs[slot.id].height));
       onChange(slot,'failed',0,error.message);
     }
     return;
@@ -82,10 +82,10 @@ export async function loadModels({slots,catalogURL,onChange,concurrency=3}) {
         });
         const fitted=seatModel(scene,assetSpecs[slot.id]);
         slot.footprint=fitted.userData.footprint;
-        slot.group.add(fitted);
+        slot.presentation.add(fitted);
         onChange(slot,'loaded',100);
       }catch(error){
-        slot.group.add(placeholder(assetSpecs[slot.id].height));
+        slot.presentation.add(placeholder(assetSpecs[slot.id].height));
         onChange(slot,'failed',0,error.message);
       }
     }

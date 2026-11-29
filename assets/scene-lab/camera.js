@@ -35,6 +35,20 @@ export function createCamera(viewport, renderer, defaults, onView) {
     resize();
     onView(view,fov);
   }
+  function preview(settings){
+    camera.position.fromArray(settings.position);
+    controls.target.fromArray(settings.target);
+    camera.lookAt(controls.target);
+    if(fov!==settings.fov){
+      fov=settings.fov;
+      resize();
+    }
+    if(view!=='custom'){
+      view='custom';
+      renderer.domElement.dataset.view=view;
+      onView(view,fov);
+    }
+  }
   controls.addEventListener('start',()=>{initial=[camera.position.clone(),controls.target.clone()];});
   controls.addEventListener('end',()=>{
     if(initial&&(camera.position.distanceToSquared(initial[0])+controls.target.distanceToSquared(initial[1])>0.00001)){
@@ -52,7 +66,7 @@ export function createCamera(viewport, renderer, defaults, onView) {
   observer.observe(viewport);
   apply(defaults);
   return {
-    camera,controls,apply,
+    camera,controls,apply,preview,
     preset:key=>apply({...presets[key],fov}),
     reset:()=>apply(defaults),
     setFov:value=>{fov=value;resize();},

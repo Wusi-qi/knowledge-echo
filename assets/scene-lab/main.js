@@ -6,6 +6,7 @@ import {createLighting,createContactShadows} from './lighting.js';
 import {createCamera} from './camera.js';
 import {validateConfig} from './config.js';
 import {bindPanel} from './panel.js';
+import {createOpening,DURATION} from './opening.js';
 
 export async function startLab(){
   const q=id=>document.getElementById(id);
@@ -27,16 +28,27 @@ export async function startLab(){
   renderer.domElement.setAttribute('role','img');
   q('viewport').prepend(renderer.domElement);
 
-  createBook(scene);
-  createRoom(scene);
+  const book=createBook(scene);
+  const room=createRoom(scene);
   const updateLights=createLighting(scene,renderer);
   let config=defaults;
+  const categories=Object.fromEntries(['furniture','knowledge','characters'].map(name=>{
+    const group=new THREE.Group();
+    group.name=name;
+    scene.add(group);
+    return [name,group];
+  }));
+  const order={furniture:0,knowledge:0,characters:0};
   const slots=new Map(config.assets.map(entry=>{
     const group=new THREE.Group();
     group.name=entry.id;
-    scene.add(group);
+    const category=entry.id==='cervical_spine_demo'?'knowledge':
+      entry.id==='author_tripo'||entry.id.startsWith('commenter_')&&!entry.id.includes('stool')?'characters':'furniture';
+    const presentation=new THREE.Group();
+    group.add(presentation);
+    categories[category].add(group);
     setTransform(group,entry);
-    return [entry.id,{id:entry.id,group,status:'queued',progress:0,error:''}];
+    return [entry.id,{id:entry.id,group,presentation,category,delay:order[category]++*55,status:'queued',progress:0,error:''}];
   }));
   const contacts=createContactShadows(scene,slots,surfaceHeight);
   const applyLight=settings=>{
@@ -67,21 +79,86 @@ export async function startLab(){
     setAsset,setLight:applyLight,camera
   });
   applyLight(config.lighting);
-  q('export').disabled=false;
+  const toggle=q('opening-toggle');
+  const replay=q('opening-replay');
+  const skip=q('opening-skip');
+  const progress=q('opening-progress');
+  const timeLabel=q('opening-time');
+  const viewport=q('viewport');
+  const refreshShadows=()=>{
+    for(const slot of slots.values()) contacts.update(slot);
+    renderer.shadowMap.needsUpdate=true;
+  };
+  const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+  const opening=createOpening({
+    book,room,slots,camera,destination:()=>config.camera,refreshShadows,
+    reducedMotion,
+    onState({time,playing,direction,ready}){
+      const open=time===DURATION;
+      viewport.dataset.openingState=playing?(direction>0?'opening':'closing'):open?'open':time===0?'closed':'paused';
+      toggle.textContent=playing?'暂停':open?'合上书本':direction<0?'继续合书':'播放开书';
+      toggle.disabled=!ready;
+      progress.disabled=!ready;
+      replay.disabled=!ready;
+      skip.disabled=!ready||open;
+      progress.value=Math.round(time);
+      timeLabel.value=(time/1000).toFixed(2)+' / 3.50 s';
+      progress.setAttribute('aria-valuetext',timeLabel.value);
+      q('export').disabled=!ready||!open||playing;
+      q('config-input').disabled=!ready||!open||playing;
+      q('inspector').inert=!open||playing;
+      camera.controls.enabled=!playing;
+      for(const control of document.querySelectorAll('.viewbar button')) control.disabled=playing;
+    }
+  });
+  opening.initialize();
+  const raycaster=new THREE.Raycaster();
+  let origin=null;
+  const canvas=renderer.domElement;
+  canvas.addEventListener('pointerdown',event=>{
+    origin=event.button===0&&event.isPrimary?[event.clientX,event.clientY]:null;
+  });
+  canvas.addEventListener('pointerup',event=>{
+    if(!origin||event.button!==0||viewport.dataset.openingState!=='open') return;
+    const drift=Math.hypot(event.clientX-origin[0],event.clientY-origin[1]);
+    origin=null;
+    if(drift>5) return;
+    const rect=canvas.getBoundingClientRect();
+    raycaster.setFromCamera(new THREE.Vector2(
+      (event.clientX-rect.left)/rect.width*2-1,1-(event.clientY-rect.top)/rect.height*2
+    ),camera.camera);
+    const candidates=[...slots.values()].filter(slot=>slot.group.visible).map(slot=>slot.group);
+    const hit=raycaster.intersectObjects(candidates,true)[0];
+    for(let mesh=hit?.object;mesh;mesh=mesh.parent){
+      if(slots.get(mesh.name)?.group!==mesh) continue;
+      panel.selectAsset(mesh.name);
+      break;
+    }
+  });
+  toggle.onclick=()=>opening.toggle();
+  replay.onclick=()=>opening.replay();
+  skip.onclick=()=>opening.skip();
+  progress.oninput=()=>opening.seek(progress.valueAsNumber);
   let frames=0;
   let last=performance.now();
   let ready=false;
   let measured=false;
   let firstFrame=true;
+  let lastShadowFrame=-Infinity;
   const fmt=new Intl.NumberFormat('zh-CN');
   function draw(now){
     if(!document.hidden){
-      const changed=camera.controls.update();
+      const presenting=opening.tick(now);
+      if(presenting&&(now-lastShadowFrame>=32||viewport.dataset.openingState==='open'||viewport.dataset.openingState==='closed')){
+        refreshShadows();
+        lastShadowFrame=now;
+      }
+      const changed=presenting?false:camera.controls.update();
       if(ready||firstFrame||changed||renderer.shadowMap.needsUpdate){
         renderer.render(scene,camera.camera);
         firstFrame=false;
         frames++;
-        if(ready&&!measured){
+        if(ready&&!measured&&viewport.dataset.openingState==='open'){
           measured=true;
           q('load-time').textContent=((performance.now()-started)/1000).toFixed(2)+' s';
         }
@@ -123,4 +200,18 @@ export async function startLab(){
   }
   loading.textContent='正在加载模型 0/'+slots.size;
   await loadModels({slots,catalogURL:new URL('../catalog.json',import.meta.url),onChange:updateProgress});
+  if(!reducedMotion.matches){
+    // Draw the full scene into a scratch target to upload textures and warm shadows.
+    opening.seek(DURATION,{useCamera:false});
+    const compiling=renderer.compileAsync(scene,camera.camera).catch(()=>{});
+    const warmup=new THREE.WebGLRenderTarget(64,64);
+    renderer.setRenderTarget(warmup);
+    renderer.render(scene,camera.camera);
+    renderer.setRenderTarget(null);
+    warmup.dispose();
+    opening.initialize();
+    await compiling;
+    await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+  }
+  opening.ready();
 }

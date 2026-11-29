@@ -67,14 +67,15 @@ export function createContactShadows(scene, slots, surfaceHeight){
     const shadow=shadows.get(slot.id);
     const height=surfaceHeight(slot.id);
     const lift=Math.max(0,slot.group.position.y-height);
-    shadow.visible=!!settings?.shadows&&slot.group.visible&&!!slot.footprint&&lift<.45;
+    const reveal=slot.reveal??1;
+    shadow.visible=!!settings?.shadows&&slot.group.visible&&!!slot.footprint&&lift<.45&&reveal>0;
     if(!shadow.visible) return;
     const [width,depth]=slot.footprint;
-    const scale=slot.group.scale.x;
+    const scale=slot.group.scale.x*reveal;
     shadow.scale.set(width*scale*1.3,depth*scale*1.4,1);
     shadow.position.set(slot.group.position.x,height+.004,slot.group.position.z);
     shadow.rotation.set(-Math.PI/2,slot.group.rotation.y,0,'YXZ');
-    shadow.material.opacity=settings.shadowOpacity*.84*(1-lift/.45);
+    shadow.material.opacity=settings.shadowOpacity*.84*(1-lift/.45)*reveal;
   }
   return {
     update,
