@@ -537,5 +537,15 @@
       "text": "椎间盘为什么容易受伤？",
       "origin": "demo"
     }
+  ],
+  "cover": {
+    "kind": "preset",
+    "id": "cervical_cover",
+    "alt": "颈椎结构可视化示意素材"
+  },
+  "tags": [
+    "颈椎与胸椎",
+    "椎骨和椎间盘",
+    "神经的位置"
   ]
 }
