@@ -1,0 +1,245 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "sleep",
+  "dataStatus": "demo",
+  "title": "睡眠与身体状态",
+  "answer": {
+    "platform": "zhihu",
+    "title": "为什么有时明明很累，却还是睡不着？",
+    "author": {
+      "name": "睡眠科学笔记（示例）",
+      "bio": "科学科普 · 睡眠机制"
+    },
+    "summary": {
+      "text": "从睡眠压力、昼夜节律与清醒状态的关系出发，了解疲劳与困意并不完全相同的原因。",
+      "origin": {
+        "kind": "demo",
+        "sourceRefs": [
+          "teaching-example"
+        ]
+      }
+    }
+  },
+  "entryNodeId": "pressure",
+  "nodes": [
+    {
+      "id": "pressure",
+      "title": "睡眠压力",
+      "description": "梳理睡眠压力的基本概念。",
+      "blocks": [
+        {
+          "id": "pressure-intro",
+          "type": "paragraph",
+          "text": "睡眠压力通常随清醒时间增加，在睡眠期间下降。",
+          "origin": {
+            "kind": "demo",
+            "sourceRefs": [
+              "teaching-example"
+            ]
+          }
+        }
+      ],
+      "presentation": {
+        "type": "interactive_2d",
+        "component": "sleep_timeline_v1",
+        "config": {
+          "mode": "pressure"
+        }
+      }
+    },
+    {
+      "id": "rhythm",
+      "title": "昼夜节律",
+      "description": "使用 24 小时时间轴理解节律变化。",
+      "blocks": [
+        {
+          "id": "rhythm-intro",
+          "type": "paragraph",
+          "text": "昼夜节律是约 24 小时的生理节奏。",
+          "origin": {
+            "kind": "demo",
+            "sourceRefs": [
+              "teaching-example"
+            ]
+          }
+        }
+      ],
+      "presentation": {
+        "type": "interactive_2d",
+        "component": "sleep_timeline_v1",
+        "config": {
+          "mode": "rhythm"
+        }
+      }
+    },
+    {
+      "id": "alertness",
+      "title": "压力与清醒",
+      "description": "对照不同因素与清醒感之间的关系。",
+      "blocks": [
+        {
+          "id": "alertness-intro",
+          "type": "paragraph",
+          "text": "压力和唤醒状态可能影响入睡。",
+          "origin": {
+            "kind": "demo",
+            "sourceRefs": [
+              "teaching-example"
+            ]
+          }
+        },
+        {
+          "id": "alertness-section-0",
+          "type": "heading",
+          "text": "疲劳不等于困意",
+          "origin": {
+            "kind": "demo",
+            "sourceRefs": [
+              "teaching-example"
+            ]
+          }
+        },
+        {
+          "id": "alertness-section-1",
+          "type": "paragraph",
+          "text": "身体疲惫并不一定意味着大脑已进入容易入睡的状态。",
+          "origin": {
+            "kind": "demo",
+            "sourceRefs": [
+              "teaching-example"
+            ]
+          }
+        },
+        {
+          "id": "alertness-section-2",
+          "type": "heading",
+          "text": "为什么会这样",
+          "origin": {
+            "kind": "demo",
+            "sourceRefs": [
+              "teaching-example"
+            ]
+          }
+        },
+        {
+          "id": "alertness-section-3",
+          "type": "paragraph",
+          "text": "压力、担忧和精神兴奋可能提高唤醒水平，让人虽然觉得累，却仍然难以入睡。",
+          "origin": {
+            "kind": "demo",
+            "sourceRefs": [
+              "teaching-example"
+            ]
+          }
+        }
+      ],
+      "presentation": {
+        "type": "article"
+      }
+    },
+    {
+      "id": "sleep-questions",
+      "title": "睡眠相关问题",
+      "description": "从读者的具体问题展开知识探索。",
+      "blocks": [
+        {
+          "id": "sleep-questions-intro",
+          "type": "paragraph",
+          "text": "睡眠受多种因素共同影响。",
+          "origin": {
+            "kind": "demo",
+            "sourceRefs": [
+              "teaching-example"
+            ]
+          }
+        },
+        {
+          "id": "sleep-questions-section-0",
+          "type": "heading",
+          "text": "多因素共同作用",
+          "origin": {
+            "kind": "demo",
+            "sourceRefs": [
+              "teaching-example"
+            ]
+          }
+        },
+        {
+          "id": "sleep-questions-section-1",
+          "type": "paragraph",
+          "text": "睡眠压力、昼夜节律、环境光线与唤醒状态都可能影响睡眠。",
+          "origin": {
+            "kind": "demo",
+            "sourceRefs": [
+              "teaching-example"
+            ]
+          }
+        },
+        {
+          "id": "sleep-questions-section-2",
+          "type": "heading",
+          "text": "从哪里继续了解",
+          "origin": {
+            "kind": "demo",
+            "sourceRefs": [
+              "teaching-example"
+            ]
+          }
+        },
+        {
+          "id": "sleep-questions-section-3",
+          "type": "paragraph",
+          "text": "可以先区分作息时机、睡眠机会和精神紧张等不同问题。持续失眠宜咨询专业人员。",
+          "origin": {
+            "kind": "demo",
+            "sourceRefs": [
+              "teaching-example"
+            ]
+          }
+        }
+      ],
+      "presentation": {
+        "type": "article"
+      }
+    }
+  ],
+  "relations": [],
+  "sourceFragments": [
+    {
+      "id": "teaching-example",
+      "kind": "demo_note",
+      "text": "从知识回响的内置教学案例整理，原答和评论来源尚未核验。"
+    }
+  ],
+  "comments": [
+    {
+      "id": "comment-1",
+      "kind": "demo",
+      "text": "为什么很累却还是睡不着？",
+      "nodeId": "alertness",
+      "likes": 302
+    },
+    {
+      "id": "comment-2",
+      "kind": "demo",
+      "text": "熬夜后为什么有时反而不困？",
+      "nodeId": "rhythm",
+      "likes": 215
+    },
+    {
+      "id": "comment-3",
+      "kind": "demo",
+      "text": "午睡会影响晚上的睡眠压力吗？",
+      "nodeId": "pressure",
+      "likes": 156
+    }
+  ],
+  "recommendedQuestions": [
+    {
+      "id": "follow-up",
+      "nodeId": "pressure",
+      "text": "为什么熬夜后反而不困？",
+      "origin": "demo"
+    }
+  ]
+}

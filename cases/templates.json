@@ -1,0 +1,183 @@
+{
+  "registryVersion": 1,
+  "templates": [
+    {
+      "id": "article",
+      "title": "图文讲解",
+      "status": "available",
+      "schemaComponent": "article",
+      "inputs": [
+        "段落、标题、来源引用",
+        "可选图片资源 ID"
+      ],
+      "actions": [
+        "浏览段落",
+        "切换讲解、来源及相关页签"
+      ],
+      "assets": [
+        "正式画布侧栏",
+        "可选封面或插图"
+      ],
+      "boundary": "正式画布目前读取固定文案。通用图片块与逐段引文仍需适配。"
+    },
+    {
+      "id": "object-interaction",
+      "title": "对象交互动画",
+      "status": "lab",
+      "inputs": [
+        "receptor_competition_v1、总时长",
+        "四段固定分镜的文案"
+      ],
+      "actions": [
+        "播放、暂停、跳转、倍速",
+        "角色移动、结合、解离与信号表现"
+      ],
+      "assets": [
+        "Motion Lab 的 SVG 角色、受体、膜与特效"
+      ],
+      "boundary": "PR #5 的独立实验室已有固定组件，尚无 v1 案例映射或正式预览入口。",
+      "implementation": {
+        "branch": "feature/2d-motion-lab",
+        "commit": "3393268",
+        "pullRequest": 5,
+        "path": "assets/motion-lab.html"
+      }
+    },
+    {
+      "id": "causal-mechanism",
+      "title": "因果机制动画",
+      "status": "planned",
+      "inputs": [
+        "状态图、因果边、过渡触发条件、来源"
+      ],
+      "actions": [
+        "检查因果边",
+        "切换条件、观察变化"
+      ],
+      "assets": [
+        "可复用的状态图元与过渡动画"
+      ],
+      "boundary": "现有受体案例使用固定时序；任意因果图和机制模拟需要新组件。"
+    },
+    {
+      "id": "time-evolution",
+      "title": "时间演变动画",
+      "status": "available",
+      "schemaComponent": "sleep_timeline_v1",
+      "inputs": [
+        "mode 为 pressure、rhythm 或 both"
+      ],
+      "actions": [
+        "进度拖动、播放、阶段跳转",
+        "情境对比"
+      ],
+      "assets": [
+        "睡眠页 SVG、固定曲线与阶段"
+      ],
+      "boundary": "仅支持睡眠预设，时间或曲线公式不由数据任意配置。"
+    },
+    {
+      "id": "branching-dialogue",
+      "title": "情境对话与分支",
+      "status": "planned",
+      "inputs": [
+        "角色、对话节点、选项、后继节点和结局"
+      ],
+      "actions": [
+        "选回复",
+        "切换分支、回看"
+      ],
+      "assets": [
+        "角色肖像、对话组件"
+      ],
+      "boundary": "现有 3D 角色讨论可切换话题，尚无分支选择与状态推进。"
+    },
+    {
+      "id": "viewpoint-comparison",
+      "title": "多观点对照",
+      "status": "planned",
+      "inputs": [
+        "观点、对照维度、支持证据和出处"
+      ],
+      "actions": [
+        "按维度并排比较",
+        "切换证据"
+      ],
+      "assets": [
+        "分栏对照与引文组件"
+      ],
+      "boundary": "暂无通用多观点渲染。"
+    },
+    {
+      "id": "parameter-experiment",
+      "title": "参数调节实验",
+      "status": "available",
+      "schemaComponent": "photo_mini_v1",
+      "inputs": [
+        "mode 为 aperture、shutter 或 iso"
+      ],
+      "actions": [
+        "拖动单参数滑块",
+        "观察 SVG 反馈"
+      ],
+      "assets": [
+        "内联 SVG 和预制参数档位"
+      ],
+      "boundary": "参数互相独立；暂无曝光联动模拟。"
+    },
+    {
+      "id": "spatial-route",
+      "title": "空间路径动画",
+      "status": "planned",
+      "inputs": [
+        "地图资源、坐标系、站点、路径及时间"
+      ],
+      "actions": [
+        "沿路径播放",
+        "选择站点、查看出处"
+      ],
+      "assets": [
+        "经许可的地图底图、路线与标注素材"
+      ],
+      "boundary": "路径渲染、历史地理校验和许可素材仍待接入。"
+    },
+    {
+      "id": "structure-3d",
+      "title": "3D 结构探索",
+      "status": "available",
+      "schemaComponent": "cervical_discussion_v1",
+      "inputs": [
+        "展品、局部与拆解视图",
+        "部件、网格名及高亮色"
+      ],
+      "actions": [
+        "切换局部或拆解",
+        "旋转、缩放、显隐、高亮、复位"
+      ],
+      "assets": [
+        "cervical_segment_demo",
+        "cervical_exploded_demo"
+      ],
+      "boundary": "组件的展品子模式，仅开放颈椎预设及已验证拆解网格。"
+    },
+    {
+      "id": "scenario-3d",
+      "title": "3D 情境场景",
+      "status": "available",
+      "schemaComponent": "cervical_discussion_v1",
+      "inputs": [
+        "角色与话题、引用、板面示意",
+        "展品配置和默认角色"
+      ],
+      "actions": [
+        "开书、选择人物、切换话题",
+        "旋转、缩放、进入展品"
+      ],
+      "assets": [
+        "8 个主场景 GLB",
+        "Scene Lab 共用场景与板面模块"
+      ],
+      "boundary": "房间、舞台、GLB 槽位与动画固定，正式页已接通颈椎预设。"
+    }
+  ]
+}

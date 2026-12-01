@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>案例库 · 知识回响</title>
+  <link rel="stylesheet" href="./cases/lab.css">
+  <script type="module" src="./cases/lab.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./index.html"><span class="mark" aria-hidden="true"></span>知识回响</a>
+    <a href="#templates">模板登记表</a>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">研发预览 / Case Lab</p>
+      <h1 id="page-title">知识案例库</h1>
+      <p>从已实现的案例进入正式体验，或查看待开发案例的节点和模板。</p>
+    </section>
+    <p id="load-status" role="status">正在加载案例库…</p>
+    <section id="workspace" class="workspace" aria-label="案例登记表" hidden>
+      <aside class="catalog">
+        <h2>案例登记表</h2>
+        <nav id="case-list" aria-label="知识案例"></nav>
+      </aside>
+      <section id="case-detail" class="detail" aria-label="案例详情" aria-live="polite"></section>
+    </section>
+    <section id="templates" class="templates" aria-labelledby="template-title" hidden>
+      <h2 id="template-title">交互模板登记表</h2>
+      <div id="template-list" class="template-list"></div>
+    </section>
+  </main>
+</body>
+</html>

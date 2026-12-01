@@ -1,0 +1,187 @@
+{
+  "registryVersion": 1,
+  "cases": [
+    {
+      "id": "cervical",
+      "title": "认识颈椎",
+      "domain": "健康",
+      "status": "available",
+      "sourceStatus": "demo",
+      "templateIds": [
+        "article",
+        "scenario-3d",
+        "structure-3d"
+      ],
+      "payload": "cervical.json",
+      "preview": "product_canvas"
+    },
+    {
+      "id": "photography",
+      "title": "曝光三要素",
+      "domain": "摄影",
+      "status": "available",
+      "sourceStatus": "demo",
+      "templateIds": [
+        "article",
+        "parameter-experiment"
+      ],
+      "payload": "photography.json",
+      "preview": "product_canvas"
+    },
+    {
+      "id": "sleep",
+      "title": "睡眠与身体状态",
+      "domain": "睡眠",
+      "status": "available",
+      "sourceStatus": "demo",
+      "templateIds": [
+        "article",
+        "time-evolution"
+      ],
+      "payload": "sleep.json",
+      "preview": "product_canvas"
+    },
+    {
+      "id": "communication-conflict",
+      "title": "为什么越沟通越容易吵架？",
+      "domain": "人际关系",
+      "status": "planned",
+      "sourceStatus": "pending",
+      "templateIds": [
+        "branching-dialogue",
+        "causal-mechanism"
+      ],
+      "plannedNodes": [
+        {
+          "id": "outline-1",
+          "title": "对话情境"
+        },
+        {
+          "id": "outline-2",
+          "title": "升级触发点"
+        },
+        {
+          "id": "outline-3",
+          "title": "替代回应"
+        },
+        {
+          "id": "outline-4",
+          "title": "分支后果"
+        }
+      ]
+    },
+    {
+      "id": "tang-transition",
+      "title": "唐朝为什么由盛转衰？",
+      "domain": "历史",
+      "status": "planned",
+      "sourceStatus": "pending",
+      "templateIds": [
+        "time-evolution",
+        "causal-mechanism",
+        "viewpoint-comparison"
+      ],
+      "plannedNodes": [
+        {
+          "id": "outline-1",
+          "title": "关键时期"
+        },
+        {
+          "id": "outline-2",
+          "title": "事件时间轴"
+        },
+        {
+          "id": "outline-3",
+          "title": "变化因素"
+        },
+        {
+          "id": "outline-4",
+          "title": "史料对照"
+        }
+      ]
+    },
+    {
+      "id": "solitude",
+      "title": "人为什么需要独处？",
+      "domain": "人文",
+      "status": "planned",
+      "sourceStatus": "pending",
+      "templateIds": [
+        "article",
+        "viewpoint-comparison"
+      ],
+      "plannedNodes": [
+        {
+          "id": "outline-1",
+          "title": "概念辨析"
+        },
+        {
+          "id": "outline-2",
+          "title": "不同观点"
+        },
+        {
+          "id": "outline-3",
+          "title": "情境对照"
+        }
+      ]
+    },
+    {
+      "id": "rate-cuts-consumption",
+      "title": "降息为什么可能刺激消费？",
+      "domain": "经济",
+      "status": "planned",
+      "sourceStatus": "pending",
+      "templateIds": [
+        "causal-mechanism",
+        "parameter-experiment"
+      ],
+      "plannedNodes": [
+        {
+          "id": "outline-1",
+          "title": "传导路径"
+        },
+        {
+          "id": "outline-2",
+          "title": "条件变化"
+        },
+        {
+          "id": "outline-3",
+          "title": "情境比较"
+        },
+        {
+          "id": "outline-4",
+          "title": "机制局限"
+        }
+      ]
+    },
+    {
+      "id": "silk-road",
+      "title": "丝绸之路如何促进文化交流？",
+      "domain": "地理历史",
+      "status": "planned",
+      "sourceStatus": "pending",
+      "templateIds": [
+        "spatial-route",
+        "time-evolution"
+      ],
+      "plannedNodes": [
+        {
+          "id": "outline-1",
+          "title": "路线与节点"
+        },
+        {
+          "id": "outline-2",
+          "title": "交流对象"
+        },
+        {
+          "id": "outline-3",
+          "title": "传播路径"
+        },
+        {
+          "id": "outline-4",
+          "title": "材料来源"
+        }
+      ]
+    }
+  ]
+}
