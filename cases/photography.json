@@ -1,0 +1,270 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "photography",
+  "dataStatus": "demo",
+  "title": "曝光三要素",
+  "answer": {
+    "platform": "zhihu",
+    "title": "什么是正确曝光？光圈、快门、感光度是什么？",
+    "author": {
+      "name": "摄影笔记（示例）",
+      "bio": "摄影科普 · 摄影基础"
+    },
+    "summary": {
+      "text": "从曝光的基本概念出发，讲解光圈、快门、ISO 三个参数的作用，以及它们如何影响照片亮度、景深与噪点。",
+      "origin": {
+        "kind": "demo",
+        "sourceRefs": [
+          "teaching-example"
+        ]
+      }
+    }
+  },
+  "entryNodeId": "aperture",
+  "nodes": [
+    {
+      "id": "exposure",
+      "title": "什么是曝光？",
+      "description": "建立曝光的基础概念。",
+      "blocks": [
+        {
+          "id": "exposure-intro",
+          "type": "paragraph",
+          "text": "曝光指相机传感器接收到的光量。",
+          "origin": {
+            "kind": "demo",
+            "sourceRefs": [
+              "teaching-example"
+            ]
+          }
+        },
+        {
+          "id": "exposure-section-0",
+          "type": "heading",
+          "text": "什么是曝光",
+          "origin": {
+            "kind": "demo",
+            "sourceRefs": [
+              "teaching-example"
+            ]
+          }
+        },
+        {
+          "id": "exposure-section-1",
+          "type": "paragraph",
+          "text": "曝光描述光线到达感光元件的量。曝光不足通常会让图像较暗，曝光过多可能导致亮部细节丢失。",
+          "origin": {
+            "kind": "demo",
+            "sourceRefs": [
+              "teaching-example"
+            ]
+          }
+        },
+        {
+          "id": "exposure-section-2",
+          "type": "heading",
+          "text": "容易混淆的概念",
+          "origin": {
+            "kind": "demo",
+            "sourceRefs": [
+              "teaching-example"
+            ]
+          }
+        },
+        {
+          "id": "exposure-section-3",
+          "type": "paragraph",
+          "text": "最终照片的亮度还受到 ISO、图像处理等影响，并不完全等同于传感器接收的光量。",
+          "origin": {
+            "kind": "demo",
+            "sourceRefs": [
+              "teaching-example"
+            ]
+          }
+        }
+      ],
+      "presentation": {
+        "type": "article"
+      }
+    },
+    {
+      "id": "aperture",
+      "title": "光圈与景深",
+      "description": "调整 f 值，对照背景虚化的教学示意。",
+      "blocks": [
+        {
+          "id": "aperture-intro",
+          "type": "paragraph",
+          "text": "光圈影响进光量和景深。其他条件相同时，大光圈通常产生较浅景深。",
+          "origin": {
+            "kind": "demo",
+            "sourceRefs": [
+              "teaching-example"
+            ]
+          }
+        }
+      ],
+      "presentation": {
+        "type": "interactive_2d",
+        "component": "photo_mini_v1",
+        "config": {
+          "mode": "aperture"
+        }
+      }
+    },
+    {
+      "id": "shutter",
+      "title": "快门与运动",
+      "description": "观察曝光时间与运动效果之间的关系。",
+      "blocks": [
+        {
+          "id": "shutter-intro",
+          "type": "paragraph",
+          "text": "快门时间影响进光量和运动模糊。",
+          "origin": {
+            "kind": "demo",
+            "sourceRefs": [
+              "teaching-example"
+            ]
+          }
+        }
+      ],
+      "presentation": {
+        "type": "interactive_2d",
+        "component": "photo_mini_v1",
+        "config": {
+          "mode": "shutter"
+        }
+      }
+    },
+    {
+      "id": "iso",
+      "title": "ISO 与噪点",
+      "description": "比较不同感光度设置下的教学示意。",
+      "blocks": [
+        {
+          "id": "iso-intro",
+          "type": "paragraph",
+          "text": "ISO 设置影响信号处理及噪点表现。",
+          "origin": {
+            "kind": "demo",
+            "sourceRefs": [
+              "teaching-example"
+            ]
+          }
+        }
+      ],
+      "presentation": {
+        "type": "interactive_2d",
+        "component": "photo_mini_v1",
+        "config": {
+          "mode": "iso"
+        }
+      }
+    },
+    {
+      "id": "coordination",
+      "title": "三者如何配合？",
+      "description": "在其他条件明确的情况下观察参数变化。",
+      "blocks": [
+        {
+          "id": "coordination-intro",
+          "type": "paragraph",
+          "text": "光圈、快门和 ISO 共同影响最终画面。",
+          "origin": {
+            "kind": "demo",
+            "sourceRefs": [
+              "teaching-example"
+            ]
+          }
+        },
+        {
+          "id": "coordination-section-0",
+          "type": "heading",
+          "text": "如何搭配参数",
+          "origin": {
+            "kind": "demo",
+            "sourceRefs": [
+              "teaching-example"
+            ]
+          }
+        },
+        {
+          "id": "coordination-section-1",
+          "type": "paragraph",
+          "text": "拍摄静物、人像或运动场景时，可以先确定最重要的效果，再调整其他参数。",
+          "origin": {
+            "kind": "demo",
+            "sourceRefs": [
+              "teaching-example"
+            ]
+          }
+        },
+        {
+          "id": "coordination-section-2",
+          "type": "heading",
+          "text": "举个例子",
+          "origin": {
+            "kind": "demo",
+            "sourceRefs": [
+              "teaching-example"
+            ]
+          }
+        },
+        {
+          "id": "coordination-section-3",
+          "type": "paragraph",
+          "text": "想冻结运动时优先考虑较短的快门时间，再根据环境光线调整光圈和 ISO。",
+          "origin": {
+            "kind": "demo",
+            "sourceRefs": [
+              "teaching-example"
+            ]
+          }
+        }
+      ],
+      "presentation": {
+        "type": "article"
+      }
+    }
+  ],
+  "relations": [],
+  "sourceFragments": [
+    {
+      "id": "teaching-example",
+      "kind": "demo_note",
+      "text": "从知识回响的内置教学案例整理，原答和评论来源尚未核验。"
+    }
+  ],
+  "comments": [
+    {
+      "id": "comment-1",
+      "kind": "demo",
+      "text": "为什么大光圈会让背景更虚化？",
+      "nodeId": "aperture",
+      "likes": 286
+    },
+    {
+      "id": "comment-2",
+      "kind": "demo",
+      "text": "拍运动中的人，快门怎么选？",
+      "nodeId": "shutter",
+      "likes": 192
+    },
+    {
+      "id": "comment-3",
+      "kind": "demo",
+      "text": "为什么提高 ISO 后噪点会变多？",
+      "nodeId": "iso",
+      "likes": 124
+    }
+  ],
+  "recommendedQuestions": [
+    {
+      "id": "follow-up",
+      "nodeId": "aperture",
+      "text": "光圈怎样影响景深？",
+      "origin": "demo"
+    }
+  ]
+}
