@@ -1,0 +1,121 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "cervical-article-demo",
+  "dataStatus": "demo",
+  "title": "认识颈椎 · 图文示例",
+  "answer": {
+    "platform": "zhihu",
+    "title": "颈椎位于什么位置？",
+    "author": {
+      "name": "运动康复笔记（示例）"
+    },
+    "summary": {
+      "text": "用图文认识颈椎的位置与相邻结构。",
+      "origin": {
+        "kind": "demo",
+        "sourceRefs": [
+          "example-note"
+        ]
+      }
+    }
+  },
+  "cover": {
+    "kind": "preset",
+    "id": "cervical_cover",
+    "alt": "颈椎结构教学示意"
+  },
+  "tags": [
+    "位置",
+    "相邻结构"
+  ],
+  "entryNodeId": "location",
+  "nodes": [
+    {
+      "id": "location",
+      "title": "颈椎在哪里？",
+      "blocks": [
+        {
+          "id": "location-intro",
+          "type": "paragraph",
+          "text": "颈椎位于脊柱上段，上接头骨，下接胸椎。",
+          "origin": {
+            "kind": "demo",
+            "sourceRefs": [
+              "example-note"
+            ]
+          }
+        },
+        {
+          "id": "location-image",
+          "type": "image",
+          "media": {
+            "kind": "preset",
+            "id": "cervical_cover",
+            "alt": "颈椎结构教学示意"
+          },
+          "caption": "结构示意，复用颈椎案例封面。",
+          "origin": {
+            "kind": "demo",
+            "sourceRefs": [
+              "example-note"
+            ]
+          }
+        }
+      ],
+      "presentation": {
+        "type": "article"
+      }
+    },
+    {
+      "id": "junction",
+      "title": "颈椎与胸椎",
+      "blocks": [
+        {
+          "id": "junction-intro",
+          "type": "paragraph",
+          "text": "沿着示意图向下观察，找到颈部与上段胸部的连接区域。",
+          "origin": {
+            "kind": "demo",
+            "sourceRefs": [
+              "example-note"
+            ]
+          }
+        }
+      ],
+      "presentation": {
+        "type": "article"
+      }
+    }
+  ],
+  "relations": [
+    {
+      "from": "location",
+      "to": "junction",
+      "type": "related"
+    }
+  ],
+  "sourceFragments": [
+    {
+      "id": "example-note",
+      "kind": "demo_note",
+      "text": "项目教学示例，尚未关联经核验的知乎回答或评论。"
+    }
+  ],
+  "comments": [
+    {
+      "id": "location-comment",
+      "kind": "demo",
+      "nodeId": "location",
+      "text": "从图上哪里开始找颈椎？",
+      "likes": 8
+    }
+  ],
+  "recommendedQuestions": [
+    {
+      "id": "junction-followup",
+      "nodeId": "junction",
+      "text": "如何沿脊柱区分颈椎和胸椎？",
+      "origin": "demo"
+    }
+  ]
+}
