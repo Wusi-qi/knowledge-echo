@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>内容管理 · 知识回响</title>
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./portal.css">
+  <script src="./app.js"></script>
+  <script type="module" src="./admin.js"></script>
+</head>
+<body>
+  <header class="portal-header">
+    <a class="portal-brand" href="./">知识回响</a>
+    <nav class="portal-nav" aria-label="管理导航">
+      <a href="./">返回产品</a>
+      <a href="./account.html">账户</a>
+    </nav>
+  </header>
+  <main class="portal-main">
+    <div id="loading" class="notice">正在验证管理员权限…</div>
+    <section id="denied" hidden>
+      <div class="portal-intro">
+        <p class="eyebrow">Admin</p>
+        <h1>需要管理员权限</h1>
+        <p>请使用管理员账户登录。普通用户账户不能发布或修改案例。</p>
+      </div>
+      <a class="button primary" href="./account.html?next=/admin.html">前往登录</a>
+    </section>
+    <section id="console" hidden>
+      <div class="portal-intro">
+        <p class="eyebrow">Admin / Content</p>
+        <h1>内容与运行管理</h1>
+        <p>案例通过 v1 Schema 和引用语义校验后才能发布；发布后立即进入正式案例目录。</p>
+      </div>
+      <div id="message" class="notice" role="status" hidden></div>
+      <div class="metrics" aria-label="运行指标">
+        <div class="metric"><strong id="metricUsers">—</strong><span>账户数</span></div>
+        <div class="metric"><strong id="metricCases">—</strong><span>公开案例</span></div>
+        <div class="metric"><strong id="metricAi">—</strong><span>24 小时 AI 调用</span></div>
+      </div>
+      <div class="admin-shell">
+        <section class="admin-panel admin-side" aria-labelledby="case-list-title">
+          <div class="admin-side-head">
+            <h2 id="case-list-title">案例目录</h2>
+            <div class="actions">
+              <button class="button primary" id="newButton" type="button">新建案例</button>
+              <label class="button" for="importInput">导入 JSON</label>
+              <input id="importInput" type="file" accept=".json,application/json" hidden>
+            </div>
+          </div>
+          <div class="case-list" id="caseList"></div>
+        </section>
+        <section class="admin-panel admin-editor" aria-labelledby="editor-title">
+          <div class="admin-editor-head">
+            <div>
+              <h2 id="editor-title">案例编辑器</h2>
+              <p id="editorStatus" class="muted">从左侧选择案例。</p>
+            </div>
+            <div class="actions" style="margin:0">
+              <button class="button" id="saveDraft" type="button" disabled>保存草稿</button>
+              <button class="button primary" id="savePublish" type="button" disabled>保存并发布</button>
+              <button class="button" id="unpublish" type="button" disabled>撤回公开</button>
+            </div>
+          </div>
+          <div class="admin-editor-body">
+            <div class="editor-grid">
+              <div class="field">
+                <label for="entryEditor">登记信息 JSON</label>
+                <textarea id="entryEditor" class="mono" spellcheck="false" disabled></textarea>
+              </div>
+              <div class="field">
+                <label for="dataEditor">案例正文 JSON</label>
+                <textarea id="dataEditor" class="mono" spellcheck="false" disabled></textarea>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <section style="margin-top:26px" aria-labelledby="ai-runs-title">
+        <h2 id="ai-runs-title">最近 AI 运行</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>时间</th><th>案例</th><th>状态</th><th>模型</th><th>延迟</th><th>问题</th></tr>
+            </thead>
+            <tbody id="aiRuns"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+</body>
+</html>

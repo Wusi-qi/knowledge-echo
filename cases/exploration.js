@@ -22,10 +22,14 @@ const SleepExploration=(()=>{
   function apply(graph,p){
     if(!p||!graph.byNode.has(p.target)||!validText(p.text))return false;
     if(p.type==='locate')return p.source===undefined && p.sourceRef===undefined;
-    if(!['other','ai'].includes(p.source)||p.sourceRef!=='mock-sleep-'+p.source)return false;
+    const validRef=typeof p.sourceRef==='string'&&(
+      p.sourceRef==='mock-sleep-'+p.source||p.sourceRef==='ai-server'
+    );
+    if(!['other','ai'].includes(p.source)||!validRef)return false;
     if(p.type==='answer'||p.type==='supplement')return true;
     if(p.type!=='add'||!validId(p.id)||!p.id.startsWith('personal-')||graph.byNode.has(p.id)||!validText(p.title))return false;
-    const n={id:p.id,title:p.title,label:sources[p.source]+' · Mock',description:p.text,source:p.source,points:[],speakers:[],mode:'text',unavailable:p.presentation?.type!=='article'||!!p.presentation?.component,blocks:[{type:'paragraph',text:p.text,refs:[]}]};
+    const refs=Array.isArray(p.citations)?p.citations:[];
+    const n={id:p.id,title:p.title,label:sources[p.source]+(p.remote?' · AI 生成':' · Mock'),description:p.text,source:p.source,remote:!!p.remote,citations:refs,points:[],speakers:[],mode:'text',unavailable:p.presentation?.type!=='article'||!!p.presentation?.component,blocks:[{type:'paragraph',text:p.text,refs}]};
     graph.nodes.push(n);graph.byNode.set(n.id,n);graph.relations.push({from:p.target,to:n.id,type:'related'});return true;
   }
   const clone=base=>({...base,nodes:[...base.nodes],byNode:new Map(base.byNode),relations:[...base.relations]});
@@ -41,12 +45,35 @@ const SleepExploration=(()=>{
     rebuild(base);
   }
   function save(){try{localStorage.setItem(key,JSON.stringify(session));return true;}catch{return false;}}
-  function ask(question,current){
+  async function ask(question,current){
     if(!validText(question)||session.turns.length>=200)return null;
-    const patch=mock(question,current,graph);
-    if(patch.source)patch.sourceRef='mock-sleep-'+patch.source;
+    let patch=null;
+    if(window.KnowledgeEchoAPI?.config?.aiEnabled){
+      try{
+        const result=await window.KnowledgeEchoAPI.explore({caseId:'sleep',nodeId:current,question});
+        patch=result?.patch||null;
+      }catch(error){
+        if(!['AUTH_REQUIRED','AI_NOT_CONFIGURED'].includes(error.code))throw error;
+      }
+    }
+    if(!patch)patch=mock(question,current,graph);
+    if(patch.source&&patch.sourceRef!=='ai-server')patch.sourceRef='mock-sleep-'+patch.source;
     if(!apply(graph,patch))return null;
     session.turns.push({question,patch});return patch;
   }
-  return {init,ask,save,sources,get session(){return session;},get graph(){return graph;},reset(base){session=fresh();rebuild(base);save();}};
+  return {
+    init,
+    ask,
+    save,
+    sources,
+    get session(){return session;},
+    get graph(){return graph;},
+    hydrate(next,base){
+      if(next?.version===1&&next.caseId==='sleep'&&Array.isArray(next.turns)){
+        session={...fresh(),view:next.view==='original'?'original':'personal',turns:next.turns.slice(0,200),canvas:next.canvas&&typeof next.canvas==='object'?next.canvas:{}};
+      }
+      rebuild(base);save();
+    },
+    reset(base){session=fresh();rebuild(base);save();}
+  };
 })();

@@ -1,7 +1,7 @@
 /* Case payloads use the v1 contract. This adapter guards the fields used by the current UI. */
 const KnowledgeCases=(()=>{
   const legacyIds=['cervical','photography','sleep'];
-  const defaults=()=>legacyIds.slice(0,2);
+  const defaults=()=>[];
   const id=value=>typeof value==='string'&&/^[a-z0-9][a-z0-9_-]{0,63}$/.test(value);
   const text=(value,fallback='')=>typeof value==='string'&&value.trim()?value:fallback;
   const list=value=>Array.isArray(value)?value:[];
@@ -92,6 +92,15 @@ const KnowledgeCases=(()=>{
       degraded:!!entry.degraded};
   }
   async function load(seeds) {
+    try {
+      const remote=await window.KnowledgeEchoAPI?.request('/api/catalog');
+      const remoteCases=list(remote?.cases).filter(item=>id(item?.entry?.id)&&id(item?.data?.id));
+      if(remoteCases.length){
+        const registryModes=new Set(list(remote.templates).filter(t=>t?.status==='available').map(t=>t.schemaComponent));
+        return remoteCases.map(item=>adapt(item.data,item.entry,registryModes))
+          .filter(item=>item.nodes.length);
+      }
+    } catch {}
     const [registry,templates]=await Promise.allSettled([json('registry.json'),json('templates.json')]);
     const registered=list(templates.value?.templates).filter(t=>t?.status==='available');
     const registryModes=new Set(registered.map(t=>t.schemaComponent));
