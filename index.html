@@ -208,6 +208,8 @@ html[data-theme="light"] .wgraph .wnode,html[data-theme="light"] .wgraph .wroot{
 .wdetail .wplain p{font-size:13px;margin:0 0 9px;color:var(--muted);line-height:1.85}
 .wdetail .wpoints{font-size:12px}
 .wdetail .wsource-preview{margin-top:12px}
+.w-cover-placeholder{display:grid;place-items:center;background:var(--surface3);color:var(--primary)}
+.w-cover-placeholder .svg{width:34px;height:34px}
 .wmini{border:1px solid var(--line);background:var(--surface2);border-radius:13px;padding:12px;margin:10px 0 12px}
 .wmini-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:700}
 .wmini-head small{font-weight:400;color:var(--muted);font-size:10px}
@@ -522,8 +524,8 @@ html[data-theme="dark"] .explore-shell .explore-ask{background:#1e1e41}
 
 </main>
 <section class="workbench" id="workbench" hidden><header class="wtop"><div class="brand"><div class="planet"><div class="planet-ring"></div><div class="planet-ball"></div></div><span class="brand-name">知识回响</span><span class="brand-line"></span><span class="brand-tagline">基于知乎长回答的 AI 互动阅读工具</span></div><div class="wtabs"><button type="button" class="wb" id="wHome"><svg class="svg" viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>首页</button><button type="button" class="wb" id="wExamples"><svg class="svg"><use href="#i-cube"/></svg>案例合集</button><span class="wtop-separator"></span><button type="button" class="wb" id="wSave">☆ 收藏</button><button type="button" class="wb" id="wTheme"><svg class="svg"><use href="#i-sun"/></svg>切换主题</button><button type="button" class="wb wtop-profile" id="wProfile" aria-label="个人中心与我的收藏" title="个人中心 · 我的收藏"><span class="wavatar"><svg class="svg"><use href="#i-user"/></svg></span><span>我的</span><svg class="svg wchevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></button></div></header>
-<div class="wbody" id="wBody"><aside class="wnav" aria-label="当前回答信息"><div class="wside-label"><span class="wzh"><i>知</i> 来自知乎回答</span><span class="wside-demo" title="示例答主、字数及互动数据为产品演示，原文尚未核实。">示例</span></div><h3 class="wside-title" id="wSideTitle"></h3><div class="wside-visual" id="wSideVisual"></div><div class="wside-section"><h4>回答信息</h4><div class="wside-author"><span class="wavatar"><svg class="svg"><use href="#i-user"/></svg></span><div><strong id="wAuthor"></strong><small id="wAuthorBio"></small></div></div><p class="wside-stats" id="wStats"></p></div><div class="wside-section"><h4>回答摘要</h4><p id="wSummary"></p></div><button type="button" class="wb wside-source" id="wRead"><svg class="svg"><use href="#i-book"/></svg><span>原文入口</span><svg class="svg wexternal" viewBox="0 0 24 24"><path d="M13 5h6v6m0-6-9 9M19 13v6H5V5h6"/></svg></button><section class="wside-section discussion-section"><div class="discussion-heading"><h4><svg class="svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-8 8 9 9 0 0 1-3.5-.7L4 20l1.2-4a8 8 0 1 1 14.8-4.5Z"/><path d="M9 11.5h.01m3 0h.01m3 0h.01" stroke-width="2.8"/></svg>相关评论</h4><span class="discussion-demo" title="问题和赞同数为演示数据">示例 · 高赞</span></div><div id="wComments" class="discussion-list" aria-label="示例高赞评论"></div></section></aside>
-<div class="wcenter"><div class="wquestion"><div class="wzh"><i>知</i> 知乎问题</div><h2 id="wQuestion"></h2><div class="wmeta"><svg class="svg"><use href="#i-user"/></svg><span id="wMetaAuthor"></span><span class="wmeta-sep">│</span><span id="wWords"></span><span class="wmeta-sep">│</span><span id="wDate"></span><span class="mock-pill" title="原文尚未核实，当前为演示">演示数据</span></div></div>
+<div class="wbody" id="wBody"><aside class="wnav" aria-label="当前回答信息"><div class="wside-label"><span class="wzh" id="wSideOrigin"><i>知</i><span>来自知乎回答</span></span><span class="wside-demo" title="示例答主、字数及互动数据为产品演示，原文尚未核实。">示例</span></div><h3 class="wside-title" id="wSideTitle"></h3><div class="wside-visual" id="wSideVisual"></div><div class="wside-section"><h4>回答信息</h4><div class="wside-author"><span class="wavatar"><svg class="svg"><use href="#i-user"/></svg></span><div><strong id="wAuthor"></strong><small id="wAuthorBio"></small></div></div><p class="wside-stats" id="wStats"></p></div><div class="wside-section"><h4>回答摘要</h4><p id="wSummary"></p></div><button type="button" class="wb wside-source" id="wRead"><svg class="svg"><use href="#i-book"/></svg><span>原文入口</span><svg class="svg wexternal" viewBox="0 0 24 24"><path d="M13 5h6v6m0-6-9 9M19 13v6H5V5h6"/></svg></button><section class="wside-section discussion-section"><div class="discussion-heading"><h4><svg class="svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-8 8 9 9 0 0 1-3.5-.7L4 20l1.2-4a8 8 0 1 1 14.8-4.5Z"/><path d="M9 11.5h.01m3 0h.01m3 0h.01" stroke-width="2.8"/></svg>相关评论</h4><span class="discussion-demo" title="问题和赞同数为演示数据" id="wCommentStatus">示例 · 高赞</span></div><div id="wComments" class="discussion-list" aria-label="示例高赞评论"></div></section></aside>
+<div class="wcenter"><div class="wquestion"><div class="wzh" id="wQuestionOrigin"><i>知</i><span>知乎问题</span></div><h2 id="wQuestion"></h2><div class="wmeta"><svg class="svg"><use href="#i-user"/></svg><span id="wMetaAuthor"></span><span class="wmeta-sep">│</span><span id="wWords"></span><span class="wmeta-sep">│</span><span id="wDate"></span><span class="mock-pill" title="原文尚未核实，当前为演示">演示数据</span></div></div>
 <div class="wstage" id="wStage"><div class="wstage-head"><h3><svg class="svg"><use href="#i-spark"/></svg><span id="wCanvasTitle"></span></h3><p id="wCanvasSub"></p></div><div class="wgraph" id="wGraph" aria-label="可拖动的知识导图"><svg class="wlinks" id="wLinks" viewBox="0 0 100 100" preserveAspectRatio="none"><ellipse cx="50" cy="48" rx="29" ry="36" fill="none" stroke="var(--primary)" opacity=".10" stroke-dasharray="1 1" stroke-width=".25"/></svg><div class="wroot" id="wRoot"></div><div id="wNodes"></div></div><div class="wlegend"><span><i></i>当前选中</span><span><i></i>相关知识点</span><span><i></i>知识关联</span></div><div class="wgesture-hint">拖动空白平移 · 滚轮缩放</div><div class="wzoom"><button type="button" class="wb " id="wReset" title="重置视图" aria-label="重置视图">⛶</button><button type="button" class="wb " id="wMinus" title="缩小画布" aria-label="缩小画布">−</button><output id="wPercent">100%</output><button type="button" class="wb " id="wPlus" title="放大画布" aria-label="放大画布">+</button></div></div></div>
 <aside class="wdetail" id="wDetail"><div class="wdetail-fixed"><div class="whead wnode-head"><div class="wnode-heading"><h3 id="wNodeTitle"></h3><span class="wdetail-head-label">知识节点</span></div><button type="button" class="wb " id="wCloseDetail" aria-label="关闭节点详情"><svg class="svg"><use href="#i-close"/></svg></button></div><div class="wdtabs"><button class="wb on" data-wtab="explain">知识讲解</button><button class="wb" data-wtab="source">原文依据</button><button class="wb" data-wtab="related">相关内容</button></div></div><div class="wdetail-scroll" id="wDetailScroll" tabindex="0" aria-label="知识详情正文"><div id="wDetailContent"></div></div></aside>
 <form class="wask" id="wAsk"><svg class="svg"><use href="#i-spark"/></svg><input id="wInput" required aria-label="继续提问" placeholder="继续提问…"/><button class="wsend" type="submit" aria-label="发送"><svg class="svg"><use href="#i-arrow"/></svg></button></form></div>
@@ -581,21 +583,58 @@ html[data-theme="dark"] .explore-shell .explore-ask{background:#1e1e41}
 </div><footer class="xbottom explore-footer"><div class="xask-notice" id="sleepNotice" role="status" hidden></div><form class="wask xask explore-ask" id="sleepAsk"><svg class="svg"><use href="#i-spark"/></svg><input id="sleepInput" required aria-label="继续提问" placeholder="继续提问：例如「为什么很累却还是睡不着？」"/><button class="wsend" type="submit" aria-label="发送问题"><svg class="svg"><use href="#i-arrow"/></svg></button></form></footer>
 <dialog class="wsource-dialog" id="sleepSourceDialog"><h3>暂未接入知乎原文</h3><p>当前案例尚未绑定经过核实的知乎原回答，正式接入后可打开对应的知乎页面。</p><button type="button" class="wsource-confirm" id="sleepSourceOk">知道了</button></dialog>
 </section>
+<script src="./cases/runtime.js"></script>
 <script>
 (()=>{
 'use strict';
-const cases=[
-{title:'认识颈椎 · 知识画布',root:'认识颈椎',nodes:[['颈椎在哪里？','在整体身体结构中定位颈椎的位置和范围。'],['颈椎与胸椎','观察颈椎和上段胸椎在空间中的连接关系。'],['椎骨与椎间盘','在简化结构模型中区分椎骨与椎间盘。'],['脊髓与神经','结合结构示意理解神经与相邻组织的位置。'],['日常问题','对照原文查看答主提到的相关日常困扰。']]},
-{title:'曝光三要素 · 知识画布',root:'曝光三要素',nodes:[['什么是曝光？','建立曝光的基础概念。'],['光圈与景深','调整 f 值，对照背景虚化的教学示意。'],['快门与运动','观察曝光时间与运动效果之间的关系。'],['ISO 与噪点','比较不同感光度设置下的教学示意。'],['三者如何配合？','在其他条件明确的情况下观察参数变化。']]},
-{title:'睡眠与身体状态 · 知识画布',root:'睡眠与身体状态',nodes:[['睡眠压力','梳理睡眠压力的基本概念。'],['昼夜节律','使用 24 小时时间轴理解节律变化。'],['压力与清醒','对照不同因素与清醒感之间的关系。'],['睡眠相关问题','从读者的具体问题展开知识探索。']]}
-];
-let active=0,prevFocus=null,gesture=null,suppressClick=false,wheelTotal=0,wheelCooling=false;
+let activeId='cervical',prevFocus=null,gesture=null,suppressClick=false,wheelTotal=0,wheelCooling=false;
 const q=s=>document.querySelector(s),qa=s=>Array.from(document.querySelectorAll(s));
-const viewport=q('#viewport'),track=q('#track'),cards=qa('.case');
+const viewport=q('#viewport'),track=q('#track');
+let cards=qa('.case'),cases=new Map(),homeIds=[];
+const builtInCards=new Map(['cervical','photography','sleep'].map((id,i)=>[id,cards[i]]));
+const presets=new Map([...builtInCards].map(([id,card])=>[id+'_cover',card.querySelector('.visual')]));
+homeIds=[...builtInCards.keys()];
+const activeIndex=()=>Math.max(0,homeIds.indexOf(activeId));
+const getCase=id=>cases.get(id);
+const seeds=[...builtInCards].map(([id,card])=>({
+  id,title:card.querySelector('.article-title').textContent,
+  answer:{title:card.querySelector('.article-title').textContent,
+    summary:{text:card.querySelector('.preview-text').textContent}},
+  cover:{kind:'preset',id:id+'_cover',alt:card.querySelector('.visual img')?.alt||''}
+}));
+function refreshHome() {
+  cards=homeIds.map((id,i)=>{
+    const data=getCase(id);
+    const card=(builtInCards.get(id)||builtInCards.values().next().value).cloneNode(true);
+    const view=wCloneVisual(id,'home-'+i+'-');
+    card.querySelector('.visual').replaceWith(view);
+    card.dataset.caseId=id;
+    card.dataset.index=i;
+    const set=(selector,text)=>{const target=card.querySelector(selector);if(target&&typeof text==='string'&&text)target.textContent=text;};
+    const home=data.display.home||{};
+    set('.article-title',data.question);
+    set('.preview-text',home.intro||data.summary);
+    set('.article-subtitle',home.subtitle);
+    set('.eyebrow',home.eyebrow||data.title);
+    set('.mock-pill',data.demo?(home.status||'演示数据 · 来源待核实'):'原文已核验');
+    set('.author-line strong',data.demo?(home.author||data.author):data.author);
+    set('.author-line .second',data.demo?(home.authorNote||'教学示例'):data.bio);
+    set('.author-line .separate + span',home.note);
+    if(id!=='sleep'||!data.demo) set('.source-main div > span','知乎 · '+data.question);
+    const chips=card.querySelector('.topic-chips');
+    if(!data.degraded) chips.replaceChildren(...data.tags.map(tag=>{const el=document.createElement('span');el.className='chip';el.textContent=tag;return el;}));
+    return card;
+  });
+  const rail=q('#track');
+  rail.replaceChildren(...cards);
+  layout(false);
+}
 // 以当前卡片为中心，其他两张始终对称分布在左右两侧；在第一张、最后一张也保持完整的循环轮播。
 function layout(animate=true,offset=0){
   if(document.body.classList.contains('workspace'))return;
   if(!animate){viewport.classList.add('immediate');}
+  if(!cards.length)return;
+  const active=activeIndex();
   const cardWidth=cards[0].offsetWidth;
   const cardHeight=Math.max(...cards.map(card=>card.offsetHeight));
   const mobile=window.matchMedia('(max-width:700px), (max-height:620px)').matches;
@@ -607,7 +646,7 @@ function layout(animate=true,offset=0){
   const step=cardWidth*.96*fitScale+(mobile?13:26);
   cards.forEach((el,i)=>{
     let position=(i-active+cards.length)%cards.length;
-    if(position===cards.length-1)position=-1;
+    if(cards.length>1&&position===cards.length-1)position=-1;
     const x=position*step+offset;
     el.style.transform=`translate(-50%,-50%) translate3d(${x}px,0,0) scale(${fitScale*(position===0?1:.94)})`;
     el.style.zIndex=position===0?'4':'2';
@@ -615,24 +654,25 @@ function layout(animate=true,offset=0){
     el.classList.toggle('active',selected);
     el.setAttribute('aria-hidden',String(!selected));
   });
-  q('#prev').setAttribute('aria-label',`上一个案例，当前${active+1}/3`);
-  q('#next').setAttribute('aria-label',`下一个案例，当前${active+1}/3`);
+  q('#prev').setAttribute('aria-label',`上一个案例，当前${active+1}/${cards.length}`);
+  q('#next').setAttribute('aria-label',`下一个案例，当前${active+1}/${cards.length}`);
   if(!animate)requestAnimationFrame(()=>viewport.classList.remove('immediate'));
 }
 function go(i){
-  const next=(i+cards.length)%cards.length;
+  if(!cards.length)return;
+  const active=activeIndex(),next=(i+cards.length)%cards.length;
   if(next===active){layout();return;}
   // 最远端卡片需要绕到另一侧：瞬间重排并淡入，避免掠过中央卡片。
   const old=active;
   const teleport=cards.find((_,index)=>index!==old&&index!==next);
   if(teleport){teleport.style.transition='none';teleport.style.opacity='0';}
-  active=next;
+  activeId=homeIds[next];
   layout();
   if(teleport)requestAnimationFrame(()=>requestAnimationFrame(()=>{teleport.style.transition='';teleport.style.opacity='';}));
 }
-q('#prev').addEventListener('click',()=>go(active-1));
-q('#next').addEventListener('click',()=>go(active+1));
-cards.forEach(card=>card.addEventListener('click',()=>{if(!card.classList.contains('active'))go(+card.dataset.index)}));
+q('#prev').addEventListener('click',()=>go(activeIndex()-1));
+q('#next').addEventListener('click',()=>go(activeIndex()+1));
+track.addEventListener('click',e=>{const card=e.target.closest('.case');if(card&&card.dataset.caseId!==activeId)go(+card.dataset.index);});
 // 捕获阶段拦截拖动后产生的 click，避免鼠标松开时误选卡片。
 viewport.addEventListener('click',e=>{if(suppressClick){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();suppressClick=false;}},true);
 viewport.addEventListener('pointerdown',e=>{
@@ -663,7 +703,7 @@ function finishGesture(e,cancel=false){
     suppressClick=true;
     setTimeout(()=>suppressClick=false,80);
     const threshold=Math.min(75,cards[0].offsetWidth*.13);
-    if(Math.abs(dx)>threshold)go(active+(dx<0?1:-1));
+    if(Math.abs(dx)>threshold)go(activeIndex()+(dx<0?1:-1));
     else layout();
   }else layout();
 }
@@ -677,43 +717,66 @@ viewport.addEventListener('wheel',e=>{
   e.preventDefault();
   if(wheelCooling)return;
   wheelTotal+=horizontal?e.deltaX:e.deltaY;
-  if(Math.abs(wheelTotal)>42){go(active+(wheelTotal>0?1:-1));wheelTotal=0;wheelCooling=true;setTimeout(()=>wheelCooling=false,360);}
+  if(Math.abs(wheelTotal)>42){go(activeIndex()+(wheelTotal>0?1:-1));wheelTotal=0;wheelCooling=true;setTimeout(()=>wheelCooling=false,360);}
 },{passive:false});
 const themeBtn=q('#themeBtn');function setTheme(v){document.documentElement.dataset.theme=v;try{localStorage.setItem('knowledgeEchoTheme',v)}catch{}q('#themeLabel').textContent=v==='dark'?'夜间模式':'日间模式';q('#themeIcon use').setAttribute('href',v==='dark'?'#i-moon':'#i-sun');themeBtn.setAttribute('aria-pressed',String(v==='dark'))}try{setTheme(localStorage.getItem('knowledgeEchoTheme')||'light')}catch{setTheme('light')}themeBtn.addEventListener('click',()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
 
-let wi=0,wn=0,wt='explain',wz=1,wTimer;let saved=[0,1];try{let a=JSON.parse(localStorage.getItem('knowledgeEchoSaved')||'null');if(Array.isArray(a))saved=a.filter(i=>Number.isInteger(i)&&i>=0&&i<cases.length)}catch{}
-const wInfo=[
-[['颈椎位于颈部，由 C1–C7 共七块颈椎组成。','认识颈椎的位置','观察头部与胸部之间的连接'],['颈椎与胸椎在脊柱中相邻，具有不同的支撑和活动功能。','识别颈椎与胸椎','理解相邻节段的连接'],['椎骨构成支撑结构，相邻椎骨之间通常有椎间盘，起到缓冲、分散压力及维持活动的作用。','椎骨：支撑与保护','椎间盘：缓冲并分散压力','二者共同维持脊柱稳定与活动'],['脊髓与神经受到脊柱结构保护，理解周围组织的位置关系是认识结构的基础。','认识椎管与神经','区分骨性结构与神经组织'],['从结构知识出发，认识日常颈部困扰的相关概念。','结合情境理解问题','症状不等同于诊断']],
-[['曝光指相机传感器接收到的光量。','认识曝光','理解光量与画面亮度'],['光圈影响进光量和景深。其他条件相同时，大光圈通常产生较浅景深。','对照光圈','观察背景虚化'],['快门时间影响进光量和运动模糊。','比较快门速度','观察运动表现'],['ISO 设置影响信号处理及噪点表现。','比较 ISO','观察亮度与噪点'],['光圈、快门和 ISO 共同影响最终画面。','对照参数','理解拍摄需求']],
-[['睡眠压力通常随清醒时间增加，在睡眠期间下降。','理解清醒时间','认识睡眠压力变化'],['昼夜节律是约 24 小时的生理节奏。','观察一天的变化','认识光照与节律'],['压力和唤醒状态可能影响入睡。','区分疲劳与困意','认识清醒状态'],['睡眠受多种因素共同影响。','结合具体问题探索','示意并非医学诊断']]];
-
-const wArticle=[
-{author:'运动康复笔记',bio:'医学科普 · 运动康复方向',words:'7,832',date:'2023-06-15',stats:'2.8 万赞同 · 1.2 万收藏（示例）',summary:'从颈椎的基本结构与功能出发，梳理椎骨、椎间盘、脊髓与神经的关系，并了解常见颈部不适相关的知识。',canvas:'从结构、功能到日常问题，逐步认识颈椎及其与颈部活动的关系。',labels:['位置、范围与基本作用','相邻节段与连接关系','基本结构与缓冲作用','神经与周围组织','日常颈部困扰']},
-{author:'摄影笔记',bio:'摄影科普 · 摄影基础',words:'5,216',date:'2024-04-18',stats:'1.6 万赞同 · 8,430 收藏（示例）',summary:'从曝光的基本概念出发，讲解光圈、快门、ISO 三个参数的作用，以及它们如何影响照片亮度、景深与噪点。',canvas:'通过光圈、快门与 ISO，理解曝光的基本原理和拍摄效果。',labels:['曝光的基本概念','进光量与背景虚化','曝光时间与运动','信号处理与噪点','参数组合与效果']},
-{author:'睡眠科学笔记',bio:'科学科普 · 睡眠机制',words:'4,685',date:'2024-09-12',stats:'9,320 赞同 · 5,720 收藏（示例）',summary:'从睡眠压力、昼夜节律与清醒状态的关系出发，了解疲劳与困意并不完全相同的原因。',canvas:'从睡眠压力、昼夜节律与唤醒状态出发，认识睡眠与清醒的变化。',labels:['清醒时间与睡眠压力','约 24 小时的生理节奏','压力与唤醒状态','影响睡眠的多种因素']}
-];
-
-const wCommentData=[
-[{question:'为什么坐久了，脖子会酸？',likes:328,node:4,scene:'patient'},{question:'那椎间盘和神经到底有什么关系？',likes:216,node:3,scene:'comment'},{question:'椎骨、椎间盘和神经分别有什么作用？',likes:138,node:2,scene:'doctor'}],
-[{question:'为什么大光圈会让背景更虚化？',likes:286,node:1},{question:'拍运动中的人，快门怎么选？',likes:192,node:2},{question:'为什么提高 ISO 后噪点会变多？',likes:124,node:3}],
-[{question:'为什么很累却还是睡不着？',likes:302,node:2},{question:'熬夜后为什么有时反而不困？',likes:215,node:1},{question:'午睡会影响晚上的睡眠压力吗？',likes:156,node:0}]
-];
+let wi=null,wn=null,wt='explain',wz=1,wTimer;let saved=KnowledgeCases.readSaved();
 let wActiveComment=-1;
 const discussionIcon='<svg class="svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-8 8 9 9 0 0 1-3.5-.7L4 20l1.2-4a8 8 0 1 1 14.8-4.5Z"/><path d="M9 11.5h.01m3 0h.01m3 0h.01" stroke-width="2.8"/></svg>';
-function renderDiscussion(list,items,onSelect,active=-1){list.replaceChildren();items.forEach((c,i)=>{const btn=document.createElement('button');btn.type='button';btn.className='discussion-item'+(i===active?' on':'');btn.title=c.question+' · '+c.likes+' 赞同（示例）';btn.setAttribute('aria-pressed',String(i===active));btn.setAttribute('aria-label',btn.title);btn.insertAdjacentHTML('beforeend',discussionIcon);const t=document.createElement('span'),n=document.createElement('span');t.className='discussion-text';t.textContent=c.question;n.className='discussion-likes';n.textContent=c.likes;btn.append(t,n);btn.onclick=()=>onSelect(c,i);list.append(btn)})}
-function wRenderComments(){renderDiscussion(q('#wComments'),wCommentData[wi],(c,i)=>wSelect(c.node,i),wActiveComment)}
+function renderDiscussion(list,items,onSelect,active=-1){list.replaceChildren();items.forEach((c,i)=>{const btn=document.createElement('button');btn.type='button';btn.className='discussion-item'+(i===active?' on':'');btn.title=c.question+(c.likes==null?'':' · '+c.likes+' 赞同');btn.setAttribute('aria-pressed',String(i===active));btn.setAttribute('aria-label',btn.title);btn.insertAdjacentHTML('beforeend',discussionIcon);const t=document.createElement('span'),n=document.createElement('span');t.className='discussion-text';t.textContent=c.question;n.className='discussion-likes';n.textContent=c.likes??'';btn.append(t,n);btn.onclick=()=>onSelect(c,i);list.append(btn)})}
+function wRenderComments(){renderDiscussion(q('#wComments'),getCase(wi).comments,(c,i)=>wSelect(c.node,i),wActiveComment)}
 function exploreRenderSource(side,caseIndex,listId,onSource,noteText){
-side.replaceChildren();const a=wArticle[caseIndex],label=document.createElement('span');label.className='xeyebrow';label.textContent='来自知乎回答 · 示例';
+side.replaceChildren();const a=getCase(caseIndex),label=document.createElement('span');label.className='xeyebrow';label.textContent=a.demo?'教学示例 · 来源待核实':'来自知乎回答';
 const title=document.createElement('h2');title.textContent=wTitle(caseIndex);
-const author=document.createElement('div');author.className='xsource-author';author.innerHTML='<span class="wavatar">'+wIcon('i-user')+'</span><div><strong></strong><small></small></div>';author.querySelector('strong').textContent=a.author+'（示例）';author.querySelector('small').textContent=a.bio;
+const author=document.createElement('div');author.className='xsource-author';author.innerHTML='<span class="wavatar">'+wIcon('i-user')+'</span><div><strong></strong><small></small></div>';author.querySelector('strong').textContent=a.author;author.querySelector('small').textContent=a.bio;
 const summary=document.createElement('div');summary.className='xsource-summary';summary.innerHTML='<h3>回答摘要</h3><p></p>';summary.querySelector('p').textContent=a.summary;
 const source=document.createElement('button');source.type='button';source.className='xbtn explore-source-link';source.innerHTML=wIcon('i-book')+'原文入口 ↗';source.onclick=onSource;
 const discussion=document.createElement('section');discussion.className='discussion-section';discussion.style.marginTop='14px';discussion.innerHTML='<div class="discussion-heading"><h3>'+discussionIcon+'相关评论</h3><span class="discussion-demo">示例 · 高赞</span></div><div class="discussion-list"></div>';discussion.querySelector('.discussion-list').id=listId;
 const note=document.createElement('p');note.className='xnote';note.textContent=noteText;side.append(label,title,author,summary,source,discussion,note)}
-function wCloneVisual(i,prefix){const clone=cards[i].querySelector('.visual').cloneNode(true);clone.querySelectorAll('[id]').forEach(e=>{const old=e.id;e.id=prefix+old;clone.querySelectorAll('*').forEach(el=>Array.from(el.attributes).forEach(a=>{if(a.value.includes('url(#'+old+')'))el.setAttribute(a.name,a.value.replace('url(#'+old+')','url(#'+prefix+old+')'))}))});return clone}
-function wArticleRender(){const a=wArticle[wi];q('#wSideTitle').textContent=wTitle(wi);q('#wSideVisual').replaceChildren(wCloneVisual(wi,'side-'));q('#wAuthor').textContent=a.author+'（示例）';q('#wAuthorBio').textContent=a.bio;q('#wStats').textContent=a.stats;q('#wSummary').textContent=a.summary;q('#wMetaAuthor').textContent='知乎答主 · '+a.bio.split(' · ').pop();q('#wWords').textContent='回答字数：'+a.words;q('#wDate').textContent='发布：'+a.date;q('#wCanvasTitle').textContent=cases[wi].root;q('#wCanvasSub').textContent=a.canvas;wActiveComment=-1;wRenderComments()}
+function wCloneVisual(id,prefix,cover=getCase(id)?.cover) {
+  const visual=presets.get(cover?.id);
+  if(!visual){
+    const placeholder=document.createElement('div');placeholder.className='visual sleep w-cover-placeholder';
+    placeholder.innerHTML=wIcon('i-book');
+    return placeholder;
+  }
+  const clone=visual.cloneNode(true);
+  for(const node of clone.querySelectorAll('[id]')){
+    const original=node.id;node.id=prefix+original;
+    for(const child of clone.querySelectorAll('*')) for(const attr of child.attributes) {
+      if(attr.value.includes('url(#'+original+')')) child.setAttribute(attr.name,attr.value.replace('url(#'+original+')','url(#'+node.id+')'));
+    }
+  }
+  const image=clone.querySelector('img');
+  if(image&&cover.alt) image.alt=cover.alt;
+  return clone;
+}
+function wArticleRender() {
+  const a=getCase(wi);
+  q('#wSideOrigin i').textContent=a.internal?'例':'知';
+  q('#wQuestionOrigin i').textContent=a.internal?'例':'知';
+  q('#wSideOrigin span').textContent=a.internal?'内部教学案例':'来自知乎回答';
+  q('#wQuestionOrigin span').textContent=a.internal?'虚构学习问题':'知乎问题';
+  q('#wCommentStatus').textContent=a.internal?'模拟评论':a.demo?'示例 · 高赞':'';
+  q('#wRead span').textContent=a.internal?'来源说明':'原文入口';
+  q('#wSideTitle').textContent=a.question;
+  q('#wSideVisual').replaceChildren(wCloneVisual(wi,'side-'));
+  q('#wAuthor').textContent=a.author;
+  q('#wAuthorBio').textContent=a.bio;
+  q('#wStats').textContent=a.stats||a.display.stats||'';
+  q('#wSummary').textContent=a.summary;
+  q('#wMetaAuthor').textContent=(a.internal?'教学示例 · ':'知乎答主 · ')+(a.bio.split(' · ').pop()||a.author);
+  const words=a.wordCount?.toLocaleString('zh-CN')||a.display.words;
+  q('#wWords').textContent=words?'回答字数：'+words:'';
+  q('#wDate').textContent=a.display.date?'发布：'+a.display.date:'';
+  q('#wCanvasTitle').textContent=a.title;
+  q('#wCanvasSub').textContent=a.display.canvas||a.summary;
+  wActiveComment=-1;
+  wRenderComments();
+}
 function wIcon(id){return '<svg class="svg"><use href="#'+id+'"/></svg>'}
-function wTitle(i){return cards[i].querySelector('.article-title').textContent}
+function wTitle(id){return getCase(id).question}
 function wNotice(t){q('#wToast').textContent=t;q('#wToast').hidden=false;clearTimeout(wTimer);wTimer=setTimeout(()=>q('#wToast').hidden=true,3000)}
 function wSaveLabel(){q('#wSave').textContent=saved.includes(wi)?'★ 已收藏':'☆ 收藏'}
 
@@ -726,26 +789,33 @@ function wDrawLinks(){const svg=q('#wLinks'),root=q('#wRoot'),W=wGraphEl.clientW
 const screen=p=>[Math.round(W/2+(p[0]/100*W-W/2)*wz+wPanX),Math.round(H/2+(p[1]/100*H-H/2)*wz+wPanY)];
 const place=(el,p)=>{const [x,y]=screen(p);el.style.left=Math.round(x-el.offsetWidth/2)+'px';el.style.top=Math.round(y-el.offsetHeight/2)+'px';return [x,y]};
 const [rx,ry]=place(root,wRootPos);const halo=svg.querySelector('ellipse');if(halo){halo.setAttribute('cx',rx);halo.setAttribute('cy',ry);halo.setAttribute('rx',W*.29*wz);halo.setAttribute('ry',H*.36*wz);halo.setAttribute('stroke-width','1');halo.setAttribute('stroke-dasharray','4 6')}
-qa('.wnode').forEach((b,i)=>{const pos=wPositions[i];if(!pos)return;const [x,y]=place(b,pos);const path=svg.querySelector('[data-edge="'+i+'"]');if(!path)return;const dx=x-rx,dy=y-ry;const horizontal=Math.abs(dx)>Math.abs(dy)*.7;const d=horizontal?'M '+rx+' '+ry+' C '+(rx+dx*.45)+' '+ry+' '+(x-dx*.45)+' '+y+' '+x+' '+y:'M '+rx+' '+ry+' C '+rx+' '+(ry+dy*.5)+' '+x+' '+(y-dy*.5)+' '+x+' '+y;path.setAttribute('d',d);path.classList.toggle('on',i===wn)})}
+qa('.wnode').forEach((b,i)=>{const pos=wPositions[i];if(!pos)return;const [x,y]=place(b,pos);const path=svg.querySelector('[data-edge="'+b.dataset.nodeId+'"]');if(!path)return;const dx=x-rx,dy=y-ry;const horizontal=Math.abs(dx)>Math.abs(dy)*.7;const d=horizontal?'M '+rx+' '+ry+' C '+(rx+dx*.45)+' '+ry+' '+(x-dx*.45)+' '+y+' '+x+' '+y:'M '+rx+' '+ry+' C '+rx+' '+(ry+dy*.5)+' '+x+' '+(y-dy*.5)+' '+x+' '+y;path.setAttribute('d',d);path.classList.toggle('on',b.dataset.nodeId===wn)});
+for(const path of svg.querySelectorAll('[data-relation]')){
+  const edge=getCase(wi)?.relations[Number(path.dataset.relation)];if(!edge)continue;
+  const nodes=getCase(wi).nodes;
+  const a=wPositions[nodes.findIndex(n=>n.id===edge.from)],b=wPositions[nodes.findIndex(n=>n.id===edge.to)];
+  if(a&&b){const [x,y]=screen(a),[rx,ry]=screen(b);path.setAttribute('d','M '+x+' '+y+' L '+rx+' '+ry);}
+}
+}
 if(window.ResizeObserver)new ResizeObserver(()=>wDrawLinks()).observe(wGraphEl);
 if(document.fonts)document.fonts.ready.then(()=>wDrawLinks());
 wStage.addEventListener('wheel',e=>{if(e.target.closest('.wzoom'))return;e.preventDefault();const delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?window.innerHeight:1);wZoom(wz*Math.exp(-Math.max(-350,Math.min(350,delta))*.0017),e.clientX,e.clientY)},{passive:false});
 wStage.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button!==0||e.target.closest('.wzoom,.wlegend'))return;const node=e.target.closest('.wnode'),root=e.target.closest('.wroot');const index=node?Number(node.dataset.windex):-1;const pos=root?wRootPos:node?wPositions[index]:null;wGesture={id:e.pointerId,x:e.clientX,y:e.clientY,px:wPanX,py:wPanY,index,root:!!root,pos:pos?pos.slice():null,moved:false};wStage.setPointerCapture(e.pointerId);e.preventDefault()});
 wStage.addEventListener('pointermove',e=>{const g=wGesture;if(!g||g.id!==e.pointerId)return;const dx=e.clientX-g.x,dy=e.clientY-g.y;if(!g.moved&&Math.hypot(dx,dy)<5)return;g.moved=true;wStage.classList.add('panning');if(g.pos){const next=[g.pos[0]+dx/(Math.max(1,wGraphEl.clientWidth)*wz)*100,g.pos[1]+dy/(Math.max(1,wGraphEl.clientHeight)*wz)*100];if(g.root)wRootPos=next;else wPositions[g.index]=next;wDrawLinks()}else{wPanX=g.px+dx;wPanY=g.py+dy;wApplyTransform()}});
-function wEndGesture(e,cancel=false){const g=wGesture;if(!g||g.id!==e.pointerId)return;wGesture=null;wStage.classList.remove('panning');if(wStage.hasPointerCapture(e.pointerId))wStage.releasePointerCapture(e.pointerId);if(!cancel&&!g.moved&&g.index>=0)wSelect(g.index);if(g.moved||g.index>=0){wSkipClick=true;clearTimeout(wClickTimer);wClickTimer=setTimeout(()=>wSkipClick=false,120)}}
+function wEndGesture(e,cancel=false){const g=wGesture;if(!g||g.id!==e.pointerId)return;wGesture=null;wStage.classList.remove('panning');if(wStage.hasPointerCapture(e.pointerId))wStage.releasePointerCapture(e.pointerId);if(!cancel&&!g.moved&&g.index>=0)wSelect(getCase(wi).nodes[g.index]?.id);if(g.moved||g.index>=0){wSkipClick=true;clearTimeout(wClickTimer);wClickTimer=setTimeout(()=>wSkipClick=false,120)}}
 wStage.addEventListener('pointerup',e=>wEndGesture(e));wStage.addEventListener('pointercancel',e=>wEndGesture(e,true));wStage.addEventListener('lostpointercapture',e=>wEndGesture(e,true));wStage.addEventListener('click',e=>{if(wSkipClick){e.preventDefault();e.stopImmediatePropagation();wSkipClick=false}},true);
 
 function wShowDetail(){q('#wDetail').hidden=false;q('#wBody').classList.remove('nodetail')}
 function wTab(t){wt=t;qa('[data-wtab]').forEach(b=>b.classList.toggle('on',b.dataset.wtab===t));wRenderDetail()}
-function wSelect(i,commentIndex=-1){wn=i;wActiveComment=commentIndex;wRenderComments();qa('.wnode').forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-pressed',String(j===i))});wShowDetail();wDrawLinks();wTab('explain')}
+function wSelect(id,commentIndex=-1){
+  const data=getCase(wi);if(!data.byNode.has(id)) return;
+  wn=id;wActiveComment=commentIndex;wRenderComments();
+  for(const b of qa('.wnode')){const on=b.dataset.nodeId===id;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));}
+  const question=data.questions.find(item=>item.nodeId===id)||data.questions[0];
+  q('#wInput').placeholder=question?'继续提问：例如「'+question.text+'」':'继续提问';
+  wShowDetail();wDrawLinks();wTab('explain');
+}
 
-/* Display decisions are per knowledge node, never per article. */
-const wNodeModes=[['text','text','3d','text','text'],['text','aperture','shutter','iso','text'],['pressure','rhythm','text','text']];
-const wExtra=[
-[['在哪里','颈椎位于头部下方、胸椎上方，是连接头部与躯干的脊柱节段。','有什么作用','它既提供支撑，也允许头部进行转动、低头和抬头等活动。'],['结构关系','颈椎下方与胸椎相连，胸椎还与肋骨形成胸廓的一部分。','功能区别','颈部活动范围较大，胸椎的运动受到胸廓结构等因素影响。'],[],['脊髓与神经根','脊髓位于椎管内，神经根从相邻结构之间的通道离开脊柱。','为什么要区分','骨骼、椎间盘与神经属于不同组织，理解位置关系有助于理解科普中的结构描述。'],['常见困扰','长时间维持同一姿势、肌肉疲劳等都可能与颈部不适有关。','怎样理解','仅凭酸痛、僵硬或睡眠不佳不能判断具体疾病，持续或加重的症状应由专业人员评估。']],
-[['什么是曝光','曝光描述光线到达感光元件的量。曝光不足通常会让图像较暗，曝光过多可能导致亮部细节丢失。','容易混淆的概念','最终照片的亮度还受到 ISO、图像处理等影响，并不完全等同于传感器接收的光量。'],[],[],[],['如何搭配参数','拍摄静物、人像或运动场景时，可以先确定最重要的效果，再调整其他参数。','举个例子','想冻结运动时优先考虑较短的快门时间，再根据环境光线调整光圈和 ISO。']],
-[[],[],['疲劳不等于困意','身体疲惫并不一定意味着大脑已进入容易入睡的状态。','为什么会这样','压力、担忧和精神兴奋可能提高唤醒水平，让人虽然觉得累，却仍然难以入睡。'],['多因素共同作用','睡眠压力、昼夜节律、环境光线与唤醒状态都可能影响睡眠。','从哪里继续了解','可以先区分作息时机、睡眠机会和精神紧张等不同问题。持续失眠宜咨询专业人员。']]
-];
 function wMini(kind){
 const box=document.createElement('section');box.className='wmini';
 const config={
@@ -799,12 +869,12 @@ function xPrefetch(){
   const network=navigator.connection;
   if(xPrefetchQueued||network?.saveData||['slow-2g','2g'].includes(network?.effectiveType)) return;
   xPrefetchQueued=true;
-  const begin=()=>{if(wi===0&&document.body.classList.contains('workspace'))void xModule().then(module=>module.prefetchScene()).catch(()=>{xPrefetchQueued=false;});else xPrefetchQueued=false;};
+  const begin=()=>{if(wi==='cervical'&&document.body.classList.contains('workspace'))void xModule().then(module=>module.prefetchScene()).catch(()=>{xPrefetchQueued=false;});else xPrefetchQueued=false;};
   if('requestIdleCallback' in window) requestIdleCallback(begin,{timeout:1300});
   else setTimeout(begin,300);
 }
 function xRenderSource(){
-  exploreRenderSource(q('#xLeft'),0,'xComments',wOpenSource,'点击评论可定位场景中的相关讨论。');
+  exploreRenderSource(q('#xLeft'),'cervical','xComments',wOpenSource,'点击评论可定位场景中的相关讨论。');
   xSyncComments();
 }
 function xSyncComments(){
@@ -885,7 +955,9 @@ async function xOpen(mode,animate=true){
   q('#workbench').hidden=true;q('#xSpace').hidden=false;document.body.classList.add('spatial');
   q('#xDiscussionContent').textContent='正在准备示例讨论…';
   xRenderSource();
-  const originating=wCommentData[0][wActiveComment]?.scene;
+  const selectedComment=getCase(wi).comments[wActiveComment]?.id;
+  const originating=getCase(wi).byNode.get(wn)?.speakers.find(s=>s.commentId===selectedComment)?.assetId
+    ||getCase(wi).nodes.flatMap(n=>n.speakers||[]).find(s=>s.commentId===selectedComment)?.assetId;
   let applied=false;
   const fail=()=>{
     if(session.signal.aborted) return;
@@ -901,7 +973,7 @@ async function xOpen(mode,animate=true){
       onSelect(speaker,topic,content){
         xUpdateRight(speaker,topic,content);
         if(originating&&!applied){
-          const match=content.speakers.find(item=>item.legacyComment===originating);
+          const match=content.speakers.find(item=>item.asset===originating);
           applied=true;
           if(match&&match.asset!==speaker.asset){
             const choose=()=>{if(!session.signal.aborted)xSelect(match.asset);};
@@ -986,40 +1058,147 @@ q('#sleepChart').innerHTML=markup;
 q('#sleepKey').innerHTML=(pressure?'<span><i style="background:#8667e8"></i>相对睡眠压力</span>':'')+(rhythm?'<span><i style="background:#dca55b"></i>节律清醒驱动力</span>':'')+(pressure&&sleepPlan==='nap'?'<span><i style="background:#9c91c5"></i>无午睡对照</span>':'');
 const key=sleepMode+'-'+phase+'-'+nap+'-'+sleepPlan;if(key!==sleepPhaseKey){sleepPhaseKey=key;q('#sleepPhase').textContent='步骤 '+(phase+1)+' · '+p.time;q('#sleepPhaseTitle').textContent=nap?'午睡 · 暂时释放压力':p.title;q('#sleepExplanation').textContent=nap?(sleepMode==='rhythm'?'午睡不会让本示例的昼夜节律曲线立即重置。实际节律可能受到长期作息与光照影响。':'午睡期间，示例模型中的睡眠压力下降；醒来后再次积累。虚线表示不午睡的对照。'):p[sleepMode];qa('[data-sleep-step]').forEach((b,i)=>{b.classList.toggle('on',i===phase);b.setAttribute('aria-pressed',String(i===phase))})}
 }
-function sleepRenderLeft(){exploreRenderSource(q('#sleepLeft'),2,'sleepComments',sleepOpenSource,'点击评论可跳转至相关演示情境。');sleepRenderComments()}
-function sleepRenderComments(){renderDiscussion(q('#sleepComments'),wCommentData[2],(c,i)=>{sleepComment=i;sleepPause();if(i===0){sleepT=15;sleepSetMode('both')}else if(i===1){sleepT=14;sleepSetMode('rhythm')}else{sleepPlan='nap';sleepT=6.5;sleepSyncPlan();sleepSetMode('pressure')}sleepRenderComments()},sleepComment)}
+function sleepRenderLeft(){exploreRenderSource(q('#sleepLeft'),wi,'sleepComments',sleepOpenSource,'点击评论可跳转至相关演示情境。');sleepRenderComments()}
+function sleepRenderComments(){renderDiscussion(q('#sleepComments'),getCase(wi).comments,(c,i)=>{sleepComment=i;sleepPause();const cue=getCase(wi).display.sleepCues?.[c.id];if(cue&&Number.isFinite(cue.time)&&Object.hasOwn(sleepTopics,cue.mode)){sleepT=Math.min(24,Math.max(0,cue.time));if(['normal','nap'].includes(cue.plan)){sleepPlan=cue.plan;sleepSyncPlan();}sleepSetMode(cue.mode);}sleepRenderComments()},sleepComment)}
 function sleepSyncPlan(){qa('[data-sleep-plan]').forEach(b=>{b.classList.toggle('on',b.dataset.sleepPlan===sleepPlan);b.setAttribute('aria-pressed',String(b.dataset.sleepPlan===sleepPlan))})}
-function sleepOpenSource(){if(wArticle[2].sourceUrl){try{const u=new URL(wArticle[2].sourceUrl);if(u.protocol==='https:'&&(u.hostname==='zhihu.com'||u.hostname.endsWith('.zhihu.com'))){window.open(u.href,'_blank','noopener,noreferrer');return}}catch{}}q('#sleepSourceDialog').showModal()}
+function sleepOpenSource(){openAnswer(getCase(wi),'#sleepSourceDialog')}
 function sleepOpen(mode){sleepPause();sleepT=0;sleepPlan='normal';sleepComment=wActiveComment;q('#sleepInput').value=q('#wInput').value;q('#sleepNotice').hidden=true;q('#workbench').hidden=true;q('#sleepPage').hidden=false;document.body.classList.add('sleep-active');sleepRenderLeft();q('#sleepSteps').replaceChildren(...sleepPhases.map((p,i)=>{const b=document.createElement('button');b.type='button';b.className='sleep-step';b.dataset.sleepStep=i;b.innerHTML='<span class="sleep-step-head"><b>'+(i+1)+'</b><span>'+p.title+'</span></span><span class="sleep-step-time">'+p.time+'</span><small>'+p.short+'</small>';b.onclick=()=>{sleepPause();sleepT=p.start;sleepDraw()};return b}));sleepSyncPlan();sleepSetMode(mode);window.scrollTo(0,0)}
 function sleepClose(){sleepPause();q('#wInput').value=q('#sleepInput').value;q('#sleepPage').hidden=true;document.body.classList.remove('sleep-active');q('#workbench').hidden=false;requestAnimationFrame(()=>wDrawLinks())}
 qa('[data-sleep-mode]').forEach(b=>b.onclick=()=>{sleepComment=-1;sleepSetMode(b.dataset.sleepMode);sleepRenderComments()});qa('[data-sleep-plan]').forEach(b=>b.onclick=()=>{sleepPause();sleepPlan=b.dataset.sleepPlan;if(sleepPlan==='nap'&&sleepT<6)sleepT=6.5;sleepSyncPlan();sleepDraw()});
 q('#sleepPlay').onclick=sleepToggle;q('#sleepTime').oninput=e=>{sleepPause();sleepT=Number(e.target.value);sleepDraw()};q('#sleepReset').onclick=()=>{sleepPause();sleepT=0;sleepDraw()};q('#sleepBack').onclick=sleepClose;q('#sleepTheme').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');q('#sleepSourceRight').onclick=sleepOpenSource;q('#sleepSourceOk').onclick=()=>q('#sleepSourceDialog').close();
 q('#sleepAsk').onsubmit=e=>{e.preventDefault();if(!q('#sleepInput').value.trim())return;q('#sleepNotice').textContent='当前为交互原型，AI 问答暂未接入。';q('#sleepNotice').hidden=false;clearTimeout(sleepNoticeTimer);sleepNoticeTimer=setTimeout(()=>q('#sleepNotice').hidden=true,3200)};
 
-function wRenderDetail(){const node=cases[wi].nodes[wn],info=wInfo[wi][wn],area=q('#wDetailContent');q('#wNodeTitle').replaceChildren();q('#wNodeTitle').insertAdjacentHTML('beforeend',wIcon(['i-cube','i-camera','i-sun'][wi]));q('#wNodeTitle').append(document.createTextNode(node[0]));area.replaceChildren();q('#wDetailScroll').scrollTop=0;const p=document.createElement('p');
-if(wt==='source'){p.textContent='该节点对应的真实知乎原文尚待核实，当前内容仅为知识结构演示。';area.append(p);return}
-if(wt==='related'){p.textContent='继续探索其他相关知识节点：';area.append(p);let list=document.createElement('div');list.className='wlist';cases[wi].nodes.forEach((n,i)=>{if(i===wn)return;let b=document.createElement('button');b.textContent=n[0];b.onclick=()=>wSelect(i);list.append(b)});area.append(list);return}
-if(wActiveComment>=0){const c=wCommentData[wi][wActiveComment];const ctx=document.createElement('div');ctx.className='wcomment-context';const h=document.createElement('strong'),t=document.createElement('p');h.textContent='相关评论 · 示例';t.textContent=c.question;ctx.append(h,t);area.append(ctx)}
-const mode=wNodeModes[wi][wn];p.textContent=info[0];p.className='wexplain';area.append(p);
-if(mode==='text'){const plain=document.createElement('div');plain.className='wplain';const details=wExtra[wi][wn];for(let i=0;i<details.length;i+=2){const h=document.createElement('h4'),t=document.createElement('p');h.textContent=details[i];t.textContent=details[i+1];plain.append(h,t)}area.append(plain)}
-else if(mode==='3d'){const v=document.createElement('div');v.className='wvisual';v.append(wCloneVisual(wi,'detail-'));area.append(v)}
-else if(wi===2&&(mode==='pressure'||mode==='rhythm')){area.append(wMini(mode));const action=document.createElement('button');action.type='button';action.className='waction';action.innerHTML=wIcon('i-sun')+'进入 2D 动态演示'+wIcon('i-right');action.onclick=()=>sleepOpen(mode);area.append(action)}else area.append(wMini(mode));
-const points=document.createElement('div');points.className='wpoints';points.innerHTML='<strong>要点速览</strong>';const ul=document.createElement('ul');info.slice(1).forEach(t=>{const li=document.createElement('li');li.textContent=t;ul.append(li)});points.append(ul);area.append(points);
-if(mode==='3d'){const action=document.createElement('button');action.className='waction';action.innerHTML=wIcon('i-cube')+'进入 3D 结构探索'+wIcon('i-right');action.onclick=()=>xOpen('scene',true);area.append(action)}
-const source=document.createElement('div');source.className='wsource-preview';source.innerHTML='<strong>来源片段 · 示例说明</strong><p>当前知识讲解为产品演示，正式版将在此关联经过核实的原回答片段。</p>';const more=document.createElement('button');more.className='wb';more.textContent='查看原文位置 ›';more.onclick=wOpenSource;source.append(more);area.append(source)}
-
-function wGraph(){wArticleRender();q('#wQuestion').textContent=wTitle(wi);wSaveLabel();const root=q('#wRoot');root.replaceChildren();const img=cards[wi].querySelector('.visual img');if(img){let im=img.cloneNode(false);im.className='';root.append(im)}else root.innerHTML=wIcon('i-sun');let label=document.createElement('span');label.textContent=cases[wi].root;root.append(label);const container=q('#wNodes'),links=q('#wLinks');container.replaceChildren();links.querySelectorAll('line,path').forEach(e=>e.remove());const nodes=cases[wi].nodes,positions=nodes.length===4?[[22,19],[78,19],[22,77],[78,77]]:[[22,17],[78,17],[18,49],[82,49],[50,83]];wPositions=positions.map(p=>p.slice());wRootPos=[50,48];nodes.forEach((n,i)=>{let l=document.createElementNS('http://www.w3.org/2000/svg','path');l.dataset.edge=i;links.append(l);let b=document.createElement('button');b.type='button';b.className='wnode';b.dataset.windex=i;b.innerHTML='<span class="wnode-icon">'+wIcon(['i-user','i-cube','i-book','i-spark','i-link'][i])+'</span><span><strong></strong><small>知识节点 · 示例</small></span>';b.querySelector('strong').textContent=n[0];b.querySelector('small').textContent=wArticle[wi].labels[i];b.onclick=()=>wSelect(i);container.append(b)});wResetView();wSelect(wi===0?2:wi===1?1:0)}
-function wOpenSource(){const url=wArticle[wi].sourceUrl;if(url){try{const target=new URL(url);if(target.protocol==='https:'&&(target.hostname==='zhihu.com'||target.hostname.endsWith('.zhihu.com'))){window.open(target.href,'_blank','noopener,noreferrer');return}}catch{}}q('#wSourceDialog').showModal()}
-function wOpen(i){if(i!==0)xReleaseParked();wi=i;document.body.classList.add('workspace');q('#workbench').hidden=false;if(i===0)xPrefetch();q('#wDrawer').hidden=true;wGraph();q('#wInput').value='';q('#wInput').placeholder=['继续提问：例如「椎间盘为什么容易受伤？」','继续提问：例如「光圈怎样影响景深？」','继续提问：例如「为什么熬夜后反而不困？」'][i];window.scrollTo(0,0)}
+function wRenderDetail() {
+  const data=getCase(wi),node=data.byNode.get(wn),area=q('#wDetailContent');
+  if(!node) return;
+  const make=(tag,value,className)=>{const el=document.createElement(tag);el.textContent=value;if(className)el.className=className;return el;};
+  const notes=node.blocks.flatMap(block=>block.refs||[]).filter(f=>f.kind==='demo_note'||(f.kind==='zhihu_quote'&&!data.demo));
+  const citations=[...new Map(notes.map(f=>[f.id,f])).values()];
+  const linked=data.relations.flatMap(edge=>edge.from===wn?[edge.to]:edge.to===wn?[edge.from]:[]);
+  q('#wNodeTitle').innerHTML=wIcon(({cervical:'i-cube',photography:'i-camera',sleep:'i-sun'})[wi]||'i-book');
+  q('#wNodeTitle').append(document.createTextNode(node.title));
+  area.replaceChildren();
+  q('#wDetailScroll').scrollTop=0;
+  if(wt==='source'){
+    for(const fragment of citations) area.append(make('p',fragment.kind==='demo_note'?'示例说明 · '+fragment.text:'知乎原文 · '+fragment.quote));
+    if(!citations.length) area.append(make('p',data.demo?'该节点原文尚待核实，当前内容仅为教学示例。':'该节点暂无已核验来源片段。'));
+    return;
+  }
+  if(wt==='related'){
+    area.append(make('p','继续探索其他相关知识节点：'));
+    const list=make('div','','wlist');
+    const ids=linked.length?[...new Set(linked)]:data.nodes.filter(n=>n.id!==wn).map(n=>n.id);
+    for(const id of ids){const b=make('button',data.byNode.get(id).title);b.onclick=()=>wSelect(id);list.append(b);}
+    area.append(list);return;
+  }
+  const comment=data.comments[wActiveComment];
+  if(comment){const ctx=make('div','','wcomment-context');ctx.append(make('strong',data.demo?'相关评论 · 示例':'相关评论'),make('p',comment.question));area.append(ctx);}
+  const mode=node.mode;
+  const plain=make('div','','wplain');
+  let intro=true;
+  for(const block of node.blocks){
+    if(block.type==='image'){const v=wCloneVisual(wi,'node-'+node.id+'-',block.media);if(presets.has(block.media.id))plain.append(v);if(block.caption)plain.append(make('p',block.caption));continue;}
+    const value=(block.label?block.label+' · ':'')+block.text;
+    if(intro&&block.type==='paragraph') {area.append(make('p',value,'wexplain'));intro=false;}
+    else plain.append(make(block.type==='heading'?'h4':'p',value));
+  }
+  if(plain.childNodes.length) area.append(plain);
+  if(node.unavailable||data.degraded) area.append(make('p','交互或部分数据暂不可用，已显示图文说明。'));
+  const action=(icon,label,open)=>{const b=make('button','','waction');b.type='button';b.innerHTML=wIcon(icon)+label+wIcon('i-right');b.onclick=open;area.append(b);};
+  if(mode==='3d'){
+    const v=make('div','','wvisual');v.append(wCloneVisual(wi,'detail-'));area.append(v);
+  }else if(mode!=='text'&&mode!=='both') area.append(wMini(mode));
+  if(['pressure','rhythm','both'].includes(mode)) action('i-sun','进入 2D 动态演示',()=>sleepOpen(mode));
+  if(node.points.length){
+    const points=make('div','','wpoints');points.append(make('strong','要点速览'));
+    const ul=make('ul','');for(const point of node.points)ul.append(make('li',point));points.append(ul);area.append(points);
+  }
+  if(mode==='3d') action('i-cube','进入 3D 结构探索',()=>xOpen('scene',true));
+  const source=make('div','','wsource-preview');
+  source.append(make('strong',data.demo?'来源片段 · 示例说明':'来源片段'));
+  for(const fragment of citations) source.append(make('p',fragment.kind==='demo_note'?fragment.text:fragment.quote));
+  if(!citations.length) source.append(make('p',data.demo?'当前内容为教学示例，原文尚待核实。':'暂时没有关联来源片段。'));
+  const more=make('button',data.internal?'查看来源说明 ›':'查看原文位置 ›','wb');more.onclick=wOpenSource;source.append(more);area.append(source);
+  const recommended=data.questions.find(item=>item.nodeId===wn);
+  if(recommended&&data.internal){
+    const follow=make('button',recommended.text,'wb');
+    follow.onclick=()=>{q('#wInput').value=recommended.text;q('#wInput').focus();};
+    area.append(follow);
+  }
+}
+function wGraph(){
+  const data=getCase(wi);
+  wArticleRender();q('#wQuestion').textContent=data.question;wSaveLabel();
+  const root=q('#wRoot');root.replaceChildren();
+  const img=wCloneVisual(wi,'root-').querySelector('img');
+  if(img){img.className='';root.append(img);}else root.innerHTML=wIcon(wi==='sleep'?'i-sun':'i-book');
+  const label=document.createElement('span');label.textContent=data.title;root.append(label);
+  const container=q('#wNodes'),links=q('#wLinks');container.replaceChildren();
+  links.querySelectorAll('line,path').forEach(e=>e.remove());
+  const nodes=data.nodes;
+  wPositions=nodes.length===4?[[22,19],[78,19],[22,77],[78,77]]:
+    nodes.length===5?[[22,17],[78,17],[18,49],[82,49],[50,83]]:
+    nodes.map((_,i)=>[50+34*Math.cos(2*Math.PI*i/nodes.length-Math.PI/2),48+36*Math.sin(2*Math.PI*i/nodes.length-Math.PI/2)]);
+  wRootPos=[50,48];
+  const iconIds=['i-user','i-cube','i-book','i-spark','i-link'];
+  nodes.forEach((node,i)=>{
+    const edge=document.createElementNS('http://www.w3.org/2000/svg','path');edge.dataset.edge=node.id;links.append(edge);
+    const b=document.createElement('button');b.type='button';b.className='wnode';b.dataset.nodeId=node.id;b.dataset.windex=i;
+    b.innerHTML='<span class="wnode-icon">'+wIcon(iconIds[i%iconIds.length])+'</span><span><strong></strong><small></small></span>';
+    b.querySelector('strong').textContent=node.title;b.querySelector('small').textContent=node.label;b.onclick=()=>wSelect(node.id);container.append(b);
+  });
+  data.relations.forEach((edge,i)=>{
+    const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+    path.dataset.relation=i;path.setAttribute('stroke-dasharray','4 5');links.append(path);
+  });
+  wResetView();wSelect(data.entry);
+}
+function openAnswer(data,fallback) {
+  if(data?.source){window.open(data.source,'_blank','noopener,noreferrer');return;}
+  q(fallback).showModal();
+}
+function wOpenSource(){
+  const data=getCase(wi);
+  q('#wSourceTitle').textContent=data.internal?'内部教学示例':'暂未接入知乎原文';
+  q('#wSourceDialog p').textContent=data.internal?'问题、作者信息和评论均为虚构示例，没有对应的知乎原文。':'当前案例用于产品演示，尚未绑定可核实的知乎原回答链接。正式接入后，可在这里直接打开对应的知乎回答。';
+  openAnswer(data,'#wSourceDialog');
+}
+function wOpen(id){
+  const data=getCase(id);if(!data)return;
+  if(id!=='cervical')xReleaseParked();
+  wi=id;document.body.classList.add('workspace');q('#workbench').hidden=false;
+  if(id==='cervical')xPrefetch();
+  q('#wDrawer').hidden=true;wGraph();q('#wInput').value='';window.scrollTo(0,0);
+}
 function wClose(){xReleaseParked();q('#workbench').hidden=true;document.body.classList.remove('workspace');q('#wDrawer').hidden=true;requestAnimationFrame(()=>layout(false));q('#enter').focus()}
-function wDrawer(profile){q('#wDrawer').hidden=false;q('#wDrawerTitle').textContent=profile?'个人中心 · 我的收藏':'示例合集';const area=q('#wDrawerBody');area.replaceChildren();const p=document.createElement('p');p.style.cssText='font-size:12px;color:var(--muted)';p.textContent=profile?'个人空间 · 本地演示收藏，尚未连接知乎账户':'选择一个案例，进入对应的知识画布。';area.append(p);let list=document.createElement('div');list.className='wlist';(profile?saved:cases.map((_,i)=>i)).forEach(i=>{let b=document.createElement('button');b.textContent=wTitle(i);let small=document.createElement('small');small.textContent=cases[i].root+' · 示例帖子';b.append(small);b.onclick=()=>wOpen(i);list.append(b)});if(profile&&!saved.length)list.textContent='暂无收藏，点击顶部的收藏按钮添加。';area.append(list)}
-q('#enter').addEventListener('click',()=>wOpen(active));q('#wHome').onclick=wClose;q('#wExamples').onclick=()=>wDrawer(false);q('#wProfile').onclick=()=>wDrawer(true);q('#wDrawerClose').onclick=()=>q('#wDrawer').hidden=true;q('#wRead').onclick=wOpenSource;q('#wSourceClose').onclick=()=>q('#wSourceDialog').close();q('#wSourceOk').onclick=()=>q('#wSourceDialog').close();q('#wTheme').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');q('#wCloseDetail').onclick=()=>{q('#wDetail').hidden=true;q('#wBody').classList.add('nodetail')};qa('[data-wtab]').forEach(b=>b.onclick=()=>wTab(b.dataset.wtab));q('#wPlus').onclick=()=>wZoom(wz+.15);q('#wMinus').onclick=()=>wZoom(wz-.15);q('#wReset').onclick=wResetView;q('#wSave').onclick=()=>{if(saved.includes(wi))saved=saved.filter(i=>i!==wi);else saved.push(wi);try{localStorage.setItem('knowledgeEchoSaved',JSON.stringify(saved))}catch{}wSaveLabel();if(!q('#wDrawer').hidden&&q('#wDrawerTitle').textContent==='个人中心 · 我的收藏')wDrawer(true)};q('#wAsk').onsubmit=e=>{e.preventDefault();if(q('#wInput').value.trim())wNotice('已输入问题。本轮为界面原型，尚未接入 AI 问答。')};
-document.addEventListener('keydown',e=>{if(document.body.classList.contains('sleep-active')){if(e.key==='Escape'&&!q('#sleepSourceDialog').open)sleepClose();return}if(document.body.classList.contains('spatial')){if(e.key==='Escape'&&!q('#wSourceDialog').open&&!q('#structure-dialog')?.open)xClose();return}if(document.body.classList.contains('workspace')){if(e.key==='Escape'&&!q('#wSourceDialog').open)q('#wDrawer').hidden=true;return}if(e.target.closest('input,textarea,[contenteditable]'))return;if(e.key==='ArrowLeft'){e.preventDefault();go(active-1)}if(e.key==='ArrowRight'){e.preventDefault();go(active+1)}});window.addEventListener('resize',()=>layout(false));window.addEventListener('load',()=>layout(false));requestAnimationFrame(()=>layout(false));
-// Case Lab entry. The three original workbenches still own navigation and rendering.
-const casePreview=new URLSearchParams(location.search).get('casePreview');
-const previewIndex=['cervical','photography','sleep'].indexOf(casePreview);
-if(previewIndex!==-1) wOpen(previewIndex);
-
+function wDrawer(profile){
+  q('#wDrawer').hidden=false;
+  q('#wDrawerTitle').textContent=profile?'个人中心 · 我的收藏':'示例合集';
+  const area=q('#wDrawerBody');area.replaceChildren();
+  const p=document.createElement('p');p.style.cssText='font-size:12px;color:var(--muted)';
+  p.textContent=profile?'个人空间 · 本地演示收藏，尚未连接知乎账户':'选择一个案例，进入对应的知识画布。';area.append(p);
+  const visible=id=>homeIds.includes(id)||(wi===id&&getCase(id)?.internal);
+  const ids=profile?saved.filter(visible):homeIds;
+  const list=document.createElement('div');list.className='wlist';
+  for(const id of ids){
+    const data=getCase(id);if(!data)continue;
+    const b=document.createElement('button');b.textContent=data.question;
+    const small=document.createElement('small');small.textContent=data.title+(data.demo?' · 示例帖子':'');b.append(small);
+    b.onclick=()=>wOpen(id);list.append(b);
+  }
+  if(profile&&!ids.length)list.textContent='暂无收藏，点击顶部的收藏按钮添加。';area.append(list);
+}
+q('#enter').addEventListener('click',async()=>{await ready;wOpen(activeId);});q('#wHome').onclick=wClose;q('#wExamples').onclick=()=>wDrawer(false);q('#wProfile').onclick=()=>wDrawer(true);q('#wDrawerClose').onclick=()=>q('#wDrawer').hidden=true;q('#wRead').onclick=wOpenSource;q('#wSourceClose').onclick=()=>q('#wSourceDialog').close();q('#wSourceOk').onclick=()=>q('#wSourceDialog').close();q('#wTheme').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');q('#wCloseDetail').onclick=()=>{q('#wDetail').hidden=true;q('#wBody').classList.add('nodetail')};qa('[data-wtab]').forEach(b=>b.onclick=()=>wTab(b.dataset.wtab));q('#wPlus').onclick=()=>wZoom(wz+.15);q('#wMinus').onclick=()=>wZoom(wz-.15);q('#wReset').onclick=wResetView;q('#wSave').onclick=()=>{if(saved.includes(wi))saved=saved.filter(i=>i!==wi);else saved.push(wi);KnowledgeCases.save(saved);wSaveLabel();if(!q('#wDrawer').hidden&&q('#wDrawerTitle').textContent==='个人中心 · 我的收藏')wDrawer(true)};q('#wAsk').onsubmit=e=>{e.preventDefault();if(q('#wInput').value.trim())wNotice('已输入问题。本轮为界面原型，尚未接入 AI 问答。')};
+document.addEventListener('keydown',e=>{if(document.body.classList.contains('sleep-active')){if(e.key==='Escape'&&!q('#sleepSourceDialog').open)sleepClose();return}if(document.body.classList.contains('spatial')){if(e.key==='Escape'&&!q('#wSourceDialog').open&&!q('#structure-dialog')?.open)xClose();return}if(document.body.classList.contains('workspace')){if(e.key==='Escape'&&!q('#wSourceDialog').open)q('#wDrawer').hidden=true;return}if(e.target.closest('input,textarea,[contenteditable]'))return;if(e.key==='ArrowLeft'){e.preventDefault();go(activeIndex()-1)}if(e.key==='ArrowRight'){e.preventDefault();go(activeIndex()+1)}});window.addEventListener('resize',()=>layout(false));window.addEventListener('load',()=>layout(false));requestAnimationFrame(()=>layout(false));
+// Load the public rail and allow an explicit preview of available or internal cases.
+const ready=KnowledgeCases.load(seeds).then(records=>{
+  cases=new Map(records.map(data=>[data.id,data]));
+  homeIds=records.filter(data=>!data.internal).map(data=>data.id);
+  if(!homeIds.includes(activeId))activeId=homeIds[0];
+  refreshHome();
+  const preview=new URLSearchParams(location.search).get('casePreview');
+  if(cases.has(preview))wOpen(preview);
+});
 })();
 </script>
 </body></html>

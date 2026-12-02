@@ -1,4 +1,4 @@
-const statuses={available:'已实现',planned:'待开发',lab:'实验室'};
+const statuses={available:'已实现',internal:'内部测试',planned:'待开发',lab:'实验室'};
 const sources={demo:'教学示例 · 来源未核验',pending:'待采集与核验',verified:'已核验'};
 const modes={aperture:'光圈',shutter:'快门',iso:'ISO',pressure:'睡眠压力',rhythm:'昼夜节律',both:'双曲线'};
 const views={article:'图文讲解',interactive_2d:'2D 演示',scene_3d:'3D 探索'};
@@ -42,7 +42,7 @@ function showNodes(target,nodes,entry) {
 }
 function catalog(entries,select) {
   const nav=q('case-list');
-  for(const status of ['available','planned']) {
+  for(const status of ['available','internal','planned']) {
     nav.append(element('p',statuses[status],'catalog-label'));
     for(const entry of entries.filter(item=>item.status===status)) {
       const button=element('button',null,'case-choice');

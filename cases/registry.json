@@ -13,7 +13,52 @@
         "structure-3d"
       ],
       "payload": "cervical.json",
-      "preview": "product_canvas"
+      "preview": "product_canvas",
+      "display": {
+        "canvas": "从结构、功能到日常问题，逐步认识颈椎及其与颈部活动的关系。",
+        "stats": "2.8 万赞同 · 1.2 万收藏（示例）",
+        "words": "7,832",
+        "date": "2023-06-15",
+        "labels": {
+          "location": "位置、范围与基本作用",
+          "junction": "相邻节段与连接关系",
+          "structure": "基本结构与缓冲作用",
+          "nerve": "神经与周围组织",
+          "daily": "日常颈部困扰"
+        },
+        "points": {
+          "location": [
+            "认识颈椎的位置",
+            "观察头部与胸部之间的连接"
+          ],
+          "junction": [
+            "识别颈椎与胸椎",
+            "理解相邻节段的连接"
+          ],
+          "structure": [
+            "椎骨：支撑与保护",
+            "椎间盘：缓冲并分散压力",
+            "二者共同维持脊柱稳定与活动"
+          ],
+          "nerve": [
+            "认识椎管与神经",
+            "区分骨性结构与神经组织"
+          ],
+          "daily": [
+            "结合情境理解问题",
+            "症状不等同于诊断"
+          ]
+        },
+        "home": {
+          "intro": "从颈椎在哪里开始，认识椎骨、椎间盘与周围结构之间的关系。先看到清楚的知识画布，再进入简化的 3D 结构场景，从不同视角观察。",
+          "subtitle": "",
+          "eyebrow": "01 / 03 · 颈椎结构",
+          "status": "演示数据 · 来源待核实",
+          "author": "知乎候选回答",
+          "authorNote": "作者信息与展示授权待核实",
+          "note": "专业知识结构认知 · MVP 主案例"
+        }
+      }
     },
     {
       "id": "photography",
@@ -26,7 +71,51 @@
         "parameter-experiment"
       ],
       "payload": "photography.json",
-      "preview": "product_canvas"
+      "preview": "product_canvas",
+      "display": {
+        "canvas": "通过光圈、快门与 ISO，理解曝光的基本原理和拍摄效果。",
+        "stats": "1.6 万赞同 · 8,430 收藏（示例）",
+        "words": "5,216",
+        "date": "2024-04-18",
+        "labels": {
+          "exposure": "曝光的基本概念",
+          "aperture": "进光量与背景虚化",
+          "shutter": "曝光时间与运动",
+          "iso": "信号处理与噪点",
+          "coordination": "参数组合与效果"
+        },
+        "points": {
+          "exposure": [
+            "认识曝光",
+            "理解光量与画面亮度"
+          ],
+          "aperture": [
+            "对照光圈",
+            "观察背景虚化"
+          ],
+          "shutter": [
+            "比较快门速度",
+            "观察运动表现"
+          ],
+          "iso": [
+            "比较 ISO",
+            "观察亮度与噪点"
+          ],
+          "coordination": [
+            "对照参数",
+            "理解拍摄需求"
+          ]
+        },
+        "home": {
+          "intro": "先通过知识画布理解光圈、快门和 ISO 的关系，再进入照片实验：拖动参数、观察画面变化，对比亮度、景深和运动模糊的教学示意。",
+          "subtitle": "在同一个画面里，理解曝光三要素如何共同影响成像效果。",
+          "eyebrow": "02 / 03 · 摄影曝光",
+          "status": "演示数据 · 来源待核实",
+          "author": "知乎候选回答",
+          "authorNote": "作者信息与展示授权待核实",
+          "note": "摄影基础 · 动态 2D 互动"
+        }
+      }
     },
     {
       "id": "sleep",
@@ -39,7 +128,61 @@
         "time-evolution"
       ],
       "payload": "sleep.json",
-      "preview": "product_canvas"
+      "preview": "product_canvas",
+      "display": {
+        "canvas": "从睡眠压力、昼夜节律与唤醒状态出发，认识睡眠与清醒的变化。",
+        "stats": "9,320 赞同 · 5,720 收藏（示例）",
+        "words": "4,685",
+        "date": "2024-09-12",
+        "labels": {
+          "pressure": "清醒时间与睡眠压力",
+          "rhythm": "约 24 小时的生理节奏",
+          "alertness": "压力与唤醒状态",
+          "sleep-questions": "影响睡眠的多种因素"
+        },
+        "points": {
+          "pressure": [
+            "理解清醒时间",
+            "认识睡眠压力变化"
+          ],
+          "rhythm": [
+            "观察一天的变化",
+            "认识光照与节律"
+          ],
+          "alertness": [
+            "区分疲劳与困意",
+            "认识清醒状态"
+          ],
+          "sleep-questions": [
+            "结合具体问题探索",
+            "示意并非医学诊断"
+          ]
+        },
+        "home": {
+          "intro": "用一张知识地图梳理睡眠相关概念，再通过 24 小时的时间变化示意，观察不同因素如何影响清醒与困意，并在当前节点继续追问。",
+          "subtitle": "以日常困惑为起点，探索睡眠压力、昼夜节律和清醒状态之间的关系。",
+          "eyebrow": "03 / 03 · 睡眠机制",
+          "status": "演示主题 · 非真实原文",
+          "author": "睡眠知识演示主题",
+          "authorNote": "待选定并核实对应知乎长回答",
+          "note": "生理机制 · 后续扩展案例"
+        },
+        "sleepCues": {
+          "comment-1": {
+            "time": 15,
+            "mode": "both"
+          },
+          "comment-2": {
+            "time": 14,
+            "mode": "rhythm"
+          },
+          "comment-3": {
+            "time": 6.5,
+            "mode": "pressure",
+            "plan": "nap"
+          }
+        }
+      }
     },
     {
       "id": "communication-conflict",
@@ -182,6 +325,18 @@
           "title": "材料来源"
         }
       ]
+    },
+    {
+      "id": "communication-mock",
+      "title": "沟通为什么会陷入争执？",
+      "domain": "人际关系",
+      "status": "internal",
+      "sourceStatus": "demo",
+      "templateIds": [
+        "article"
+      ],
+      "payload": "communication-mock.json",
+      "preview": "product_canvas"
     }
   ]
 }

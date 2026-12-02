@@ -1,0 +1,145 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "communication-mock",
+  "dataStatus": "demo",
+  "title": "沟通陷入争执",
+  "answer": {
+    "platform": "zhihu",
+    "title": "沟通为什么会陷入争执？",
+    "author": {
+      "name": "内部示例（无知乎作者）"
+    },
+    "summary": {
+      "text": "通过一段完全虚构的会面迟到情境，区分观察、推断和可商量的请求。",
+      "origin": {
+        "kind": "demo",
+        "sourceRefs": [
+          "mock-note"
+        ]
+      }
+    }
+  },
+  "entryNodeId": "observation",
+  "nodes": [
+    {
+      "id": "observation",
+      "title": "先区分观察和推断",
+      "blocks": [
+        {
+          "id": "observation-intro",
+          "type": "paragraph",
+          "text": "例如约好八点见面，对方八点二十到。记录迟到了二十分钟，再检查看起来不重视我是否属于自己的推断。",
+          "origin": {
+            "kind": "demo",
+            "sourceRefs": [
+              "mock-note"
+            ]
+          }
+        }
+      ],
+      "presentation": {
+        "type": "article"
+      }
+    },
+    {
+      "id": "escalation",
+      "title": "识别升级节点",
+      "blocks": [
+        {
+          "id": "escalation-intro",
+          "type": "paragraph",
+          "text": "在示例对话里，你总是这样把具体问题变成了对对方的评价。对话可能因此转向自我辩护。",
+          "origin": {
+            "kind": "demo",
+            "sourceRefs": [
+              "mock-note"
+            ]
+          }
+        }
+      ],
+      "presentation": {
+        "type": "article"
+      }
+    },
+    {
+      "id": "response",
+      "title": "换一种起句",
+      "blocks": [
+        {
+          "id": "response-intro",
+          "type": "paragraph",
+          "text": "可以先描述具体发生的事，再说它造成的影响，最后给出可商量的请求，例如下次迟到时能提前发条消息吗？",
+          "origin": {
+            "kind": "demo",
+            "sourceRefs": [
+              "mock-note"
+            ]
+          }
+        }
+      ],
+      "presentation": {
+        "type": "article"
+      }
+    },
+    {
+      "id": "pause",
+      "title": "给对话留暂停点",
+      "blocks": [
+        {
+          "id": "pause-intro",
+          "type": "paragraph",
+          "text": "如果双方都说得很急，可以约定暂停十分钟和恢复时间。是否继续由情境和双方意愿决定。",
+          "origin": {
+            "kind": "demo",
+            "sourceRefs": [
+              "mock-note"
+            ]
+          }
+        }
+      ],
+      "presentation": {
+        "type": "article"
+      }
+    }
+  ],
+  "relations": [
+    {
+      "from": "observation",
+      "to": "escalation",
+      "type": "prerequisite"
+    },
+    {
+      "from": "escalation",
+      "to": "response",
+      "type": "related"
+    },
+    {
+      "from": "response",
+      "to": "pause",
+      "type": "related"
+    }
+  ],
+  "sourceFragments": [
+    {
+      "id": "mock-note",
+      "kind": "demo_note",
+      "text": "纯虚构的内部教学示例。题目、对话和评论均无知乎来源。"
+    }
+  ],
+  "comments": [
+    {
+      "id": "mock-comment",
+      "kind": "demo",
+      "nodeId": "response",
+      "text": "如果我已经用了你总是这样的说法，还可以怎么开启下一句？"
+    }
+  ],
+  "recommendedQuestions": [
+    {
+      "id": "mock-followup",
+      "nodeId": "observation",
+      "text": "怎样区分对方的行为与自己的推断？",
+      "origin": "demo"
+    }
+  ]
+}

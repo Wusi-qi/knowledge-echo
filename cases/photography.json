@@ -266,5 +266,15 @@
       "text": "光圈怎样影响景深？",
       "origin": "demo"
     }
+  ],
+  "cover": {
+    "kind": "preset",
+    "id": "photography_cover",
+    "alt": "摄影参数实验中的玩具猫摄影示例"
+  },
+  "tags": [
+    "光圈与景深",
+    "快门与运动",
+    "ISO 与噪点"
   ]
 }
