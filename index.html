@@ -542,8 +542,11 @@ html[data-theme="dark"] .explore-shell .explore-ask{background:#1e1e41}
 #sessionTools select{color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:4px}
 .wgraph .wnode[data-source=ai]{border-color:#d2a748;background:var(--surface);box-shadow:inset 4px 0 #dfb457}
 .wgraph .wnode[data-source=other]{border-color:#60ab9a;background:var(--surface);box-shadow:inset 4px 0 #6db6a8}
-.wgraph .wroot span{font-size:.74em;line-height:1.15;text-align:center}
-.wroot img{max-height:45%}.node-arrive{animation:arrive .45s ease-out}@keyframes arrive{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
+.wgraph .wroot{gap:.4em;padding:.55em}
+.wroot-icon{display:grid;place-items:center;flex:none;width:2.3em;aspect-ratio:1;border-radius:50%;background:rgba(var(--primary-rgb),.12);color:var(--primary)}
+.wgraph .wroot .wroot-icon .svg{width:1.25em;height:1.25em}
+.wroot-label{flex:none;width:100%;font-size:.9em;line-height:1.25;text-align:center;text-wrap:balance;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.node-arrive{animation:arrive .45s ease-out}@keyframes arrive{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
 @media(prefers-reduced-motion:reduce){.node-arrive{animation:none}}
 </style></head>
 <body>
@@ -1226,9 +1229,16 @@ function wGraph(){
   const data=getCase(wi);
   wArticleRender();q('#wQuestion').textContent=data.question;wSaveLabel();
   const root=q('#wRoot');root.replaceChildren();
-  const img=wCloneVisual(wi,'root-').querySelector('img');
-  if(img){img.className='';root.append(img);}else root.innerHTML=wIcon(wi==='sleep'?'i-sun':'i-book');
-  const label=document.createElement('span');label.textContent=data.question;root.title=data.question;root.append(label);
+  const icon=({cervical:'i-cube',photography:'i-camera',sleep:'i-moon'})[wi]||'i-book';
+  const badge=document.createElement('span');
+  badge.className='wroot-icon';
+  badge.innerHTML=wIcon(icon);
+  badge.setAttribute('aria-hidden','true');
+  const label=document.createElement('span');
+  label.className='wroot-label';
+  label.textContent=data.title;
+  root.title=data.question;
+  root.append(badge,label);
   const container=q('#wNodes'),links=q('#wLinks');container.replaceChildren();
   links.querySelectorAll('line,path').forEach(e=>e.remove());
   const nodes=data.nodes;
