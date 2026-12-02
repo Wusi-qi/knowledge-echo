@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "id": "cervical",
+  "title": "颈椎问题导致的颈部酸痛、睡眠质量下降、落枕等困扰，怎么得到改善？",
+  "topic": "颈椎问题如何改善",
+  "sources": [
+    {
+      "id": "main",
+      "type": "answer",
+      "title": "颈椎问题导致的颈部酸痛、睡眠质量下降、落枕等困扰，怎么得到改善？",
+      "status": "pending",
+      "authorCandidate": "瞻云"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "pain",
+      "title": "颈部酸痛与颈椎有何关系？",
+      "kind": "question",
+      "intent": "derived",
+      "coverage": "unverified",
+      "parents": [],
+      "text": "症状在标题中明确出现，具体结构关系是推导疑惑。"
+    },
+    {
+      "id": "sleep-quality",
+      "title": "睡眠质量下降与颈椎有什么关系？",
+      "kind": "question",
+      "intent": "derived",
+      "coverage": "unverified",
+      "parents": [],
+      "text": "全文核验前保留为中心分支。"
+    },
+    {
+      "id": "stiff-neck",
+      "title": "落枕的原因是什么？",
+      "kind": "question",
+      "intent": "derived",
+      "coverage": "unverified",
+      "parents": [],
+      "text": "全文核验前保留为中心分支。"
+    },
+    {
+      "id": "improvement",
+      "title": "日常如何预防或缓解？",
+      "kind": "question",
+      "intent": "explicit",
+      "coverage": "unverified",
+      "parents": [],
+      "text": "对应标题中的改善诉求。"
+    },
+    {
+      "id": "structure",
+      "title": "颈椎、椎间盘与神经",
+      "parents": [
+        "pain"
+      ],
+      "kind": "explanation",
+      "text": "已有结构可视化用于教学观察。主回答归属、具体表述与原文位置待核验。",
+      "sourceRefs": [
+        "main"
+      ],
+      "component": "structure"
+    },
+    {
+      "id": "nerve",
+      "title": "椎间盘与神经的位置",
+      "parents": [
+        "structure"
+      ],
+      "kind": "explanation",
+      "text": "可观察结构之间的相对位置。突出及症状机制仍需核验。",
+      "sourceRefs": [
+        "main"
+      ]
+    },
+    {
+      "id": "symptoms",
+      "title": "可能出现哪些表现？",
+      "parents": [
+        "pain"
+      ],
+      "kind": "explanation",
+      "text": "预留上肢或肩背相关追问；当前未核验主回答原文。",
+      "sourceRefs": [
+        "main"
+      ]
+    }
+  ],
+  "missing": [
+    "完整主回答与问题页",
+    "颈椎分支对应原文及医学审核",
+    "确认文稿中的文章标签与主回答类型"
+  ]
+}
