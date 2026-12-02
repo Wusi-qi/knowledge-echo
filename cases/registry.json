@@ -125,7 +125,8 @@
       "sourceStatus": "demo",
       "templateIds": [
         "article",
-        "time-evolution"
+        "time-evolution",
+        "object-interaction"
       ],
       "payload": "sleep.json",
       "preview": "product_canvas",

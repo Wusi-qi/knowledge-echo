@@ -1243,6 +1243,35 @@
               }
             }
           }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "component",
+            "config"
+          ],
+          "properties": {
+            "type": {
+              "const": "interactive_2d"
+            },
+            "component": {
+              "const": "receptor_competition_v1"
+            },
+            "config": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "mode"
+              ],
+              "properties": {
+                "mode": {
+                  "const": "caffeine"
+                }
+              }
+            }
+          }
         }
       ]
     }

@@ -7,6 +7,7 @@ const KnowledgeCases=(()=>{
   const list=value=>Array.isArray(value)?value:[];
   const availableModes={
     photo_mini_v1:{type:'interactive_2d',modes:['aperture','shutter','iso']},
+    receptor_competition_v1:{type:'interactive_2d',modes:['caffeine']},
     sleep_timeline_v1:{type:'interactive_2d',modes:['pressure','rhythm','both']},
     cervical_discussion_v1:{type:'scene_3d',modes:[]}
   };

@@ -201,9 +201,40 @@
       "presentation": {
         "type": "article"
       }
+    },
+    {
+      "id": "caffeine",
+      "title": "咖啡因为什么能提神？",
+      "description": "观察腺苷、咖啡因与受体的相互作用。",
+      "blocks": [
+        {
+          "id": "caffeine-intro",
+          "type": "paragraph",
+          "text": "清醒期间腺苷逐渐积累。观察咖啡因如何占据可用受体，以及对应信号如何变化。",
+          "origin": {
+            "kind": "demo",
+            "sourceRefs": [
+              "teaching-example"
+            ]
+          }
+        }
+      ],
+      "presentation": {
+        "type": "interactive_2d",
+        "component": "receptor_competition_v1",
+        "config": {
+          "mode": "caffeine"
+        }
+      }
     }
   ],
-  "relations": [],
+  "relations": [
+    {
+      "from": "pressure",
+      "to": "caffeine",
+      "type": "related"
+    }
+  ],
   "sourceFragments": [
     {
       "id": "teaching-example",
