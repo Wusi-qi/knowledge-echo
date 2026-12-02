@@ -507,7 +507,12 @@ html[data-theme="dark"] .explore-shell .explore-ask{background:#1e1e41}
 <link rel="stylesheet" href="./assets/scene-lab/interaction.css">
 <link rel="stylesheet" href="./assets/scene-lab/product.css">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"}}</script>
-</head>
+<style>
+#caffeineCenter[hidden],#sleepPage.is-caffeine .sleep-center:not(#caffeineCenter){display:none}
+#caffeineCenter h2{margin:0}
+#caffeineViewport{flex:1;min-height:330px}
+#caffeineViewport iframe{border:0;width:100%;height:100%;min-height:330px;display:block}
+</style></head>
 <body>
 <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><defs>
 <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol><symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol><symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol><symbol id="i-rotate" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v6h-6"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.5A8 8 0 0 1 9.5 3.5a8 8 0 1 0 11 11Z"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M12 7C9 4 5.5 4 2 5v14c4-1 7-.7 10 2 3-2.7 6-3 10-2V5c-3.5-1-7-.9-10 2Zm0 0v14"/></symbol><symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2L12 2Z"/></symbol><symbol id="i-cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Z"/><path d="m3 7 9 5 9-5M12 12v10"/></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M14 4h-4L8 7H3v13h18V7h-5l-2-3Z"/><circle cx="12" cy="13" r="3.6"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="m10 13 4-4m-6-1 2-2a4 4 0 0 1 6 6l-2 2m-4-2-2 2a4 4 0 0 1-6-6l2-2"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5 19 19M19 5 5 19"/></symbol><symbol id="i-mouse" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 2v8"/></symbol><symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 2h6m-5 0v7L4.4 19a2 2 0 0 0 1.8 3h11.6a2 2 0 0 0 1.8-3L14 9V2M8 15h8"/></symbol>
@@ -579,6 +584,11 @@ html[data-theme="dark"] .explore-shell .explore-ask{background:#1e1e41}
 <div class="sleep-chart"><svg id="sleepChart" viewBox="0 0 440 184" role="img" aria-label="睡眠压力与昼夜节律教学趋势曲线"></svg><div class="sleep-key" id="sleepKey"></div></div></div><div class="sleep-steps" id="sleepSteps"></div></div>
 <div class="sleep-player"><button type="button" class="sleep-play" id="sleepPlay" aria-label="播放">▶</button><output id="sleepProgress">07:00</output><input type="range" id="sleepTime" min="0" max="24" step="0.05" value="0" aria-label="一天中的时间"/><select id="sleepSpeed" aria-label="播放速度"><option value="1">1×</option><option value="2">2×</option><option value=".5">0.5×</option></select><button type="button" class="xbtn" id="sleepReset" aria-label="重置演示">↻</button></div>
 <div class="sleep-compare"><h3>情境对比 · 改变一天中的睡眠安排</h3><div class="sleep-compare-grid"><button type="button" class="sleep-choice on" data-sleep-plan="normal"><svg class="svg"><use href="#i-sun"/></svg><span><strong>日间保持清醒</strong><small>07:00 起床 · 23:00 入睡</small></span></button><button type="button" class="sleep-choice" data-sleep-plan="nap"><svg class="svg"><use href="#i-moon"/></svg><span><strong>加入午睡</strong><small>13:00–14:00 睡眠示例</small></span></button></div></div><p class="sleep-disclaimer">定性教学模型，非真实生理测量或个人睡眠预测；曲线与作息仅为演示假设。</p></section></section>
+<section class="sleep-center sleep-panel" id="caffeineCenter" hidden aria-label="咖啡因动态演示">
+  <h2>咖啡因为什么能提神？</h2>
+  <div id="caffeineViewport"></div>
+  <p class="sleep-disclaimer">角色造型用于教学示意，外形不代表真实分子结构。</p>
+</section>
 <aside class="xdetail sleep-right explore-detail"><div class="sleep-right-head"><div class="xdetail-head"><span class="xeyebrow">当前演示 · 知识讲解</span><span class="mock-pill">教学示意</span></div><h2 id="sleepRightTitle"></h2></div><div class="sleep-right-body"><span class="sleep-step-pill" id="sleepPhase"></span><h3 id="sleepPhaseTitle"></h3><p id="sleepExplanation"></p><div class="sleep-insights"><h3>关键要点</h3><ul id="sleepPoints"></ul></div><div class="sleep-source-box"><strong style="font-size:12px">来源片段 · 示例说明</strong><p>当前内容为教学示意，尚未关联经过核实的知乎原回答。</p><button class="xbtn" type="button" id="sleepSourceRight">查看原文位置 ↗</button></div></div></aside>
 </div><footer class="xbottom explore-footer"><div class="xask-notice" id="sleepNotice" role="status" hidden></div><form class="wask xask explore-ask" id="sleepAsk"><svg class="svg"><use href="#i-spark"/></svg><input id="sleepInput" required aria-label="继续提问" placeholder="继续提问：例如「为什么很累却还是睡不着？」"/><button class="wsend" type="submit" aria-label="发送问题"><svg class="svg"><use href="#i-arrow"/></svg></button></form></footer>
 <dialog class="wsource-dialog" id="sleepSourceDialog"><h3>暂未接入知乎原文</h3><p>当前案例尚未绑定经过核实的知乎原回答，正式接入后可打开对应的知乎页面。</p><button type="button" class="wsource-confirm" id="sleepSourceOk">知道了</button></dialog>
@@ -719,7 +729,7 @@ viewport.addEventListener('wheel',e=>{
   wheelTotal+=horizontal?e.deltaX:e.deltaY;
   if(Math.abs(wheelTotal)>42){go(activeIndex()+(wheelTotal>0?1:-1));wheelTotal=0;wheelCooling=true;setTimeout(()=>wheelCooling=false,360);}
 },{passive:false});
-const themeBtn=q('#themeBtn');function setTheme(v){document.documentElement.dataset.theme=v;try{localStorage.setItem('knowledgeEchoTheme',v)}catch{}q('#themeLabel').textContent=v==='dark'?'夜间模式':'日间模式';q('#themeIcon use').setAttribute('href',v==='dark'?'#i-moon':'#i-sun');themeBtn.setAttribute('aria-pressed',String(v==='dark'))}try{setTheme(localStorage.getItem('knowledgeEchoTheme')||'light')}catch{setTheme('light')}themeBtn.addEventListener('click',()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
+const themeBtn=q('#themeBtn');function setTheme(v){document.documentElement.dataset.theme=v;const frame=q("#caffeineViewport iframe");if(frame?.contentDocument)frame.contentDocument.documentElement.dataset.theme=v;try{localStorage.setItem('knowledgeEchoTheme',v)}catch{}q('#themeLabel').textContent=v==='dark'?'夜间模式':'日间模式';q('#themeIcon use').setAttribute('href',v==='dark'?'#i-moon':'#i-sun');themeBtn.setAttribute('aria-pressed',String(v==='dark'))}try{setTheme(localStorage.getItem('knowledgeEchoTheme')||'light')}catch{setTheme('light')}themeBtn.addEventListener('click',()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
 
 let wi=null,wn=null,wt='explain',wz=1,wTimer;let saved=KnowledgeCases.readSaved();
 let wActiveComment=-1;
@@ -1059,11 +1069,41 @@ q('#sleepKey').innerHTML=(pressure?'<span><i style="background:#8667e8"></i>相�
 const key=sleepMode+'-'+phase+'-'+nap+'-'+sleepPlan;if(key!==sleepPhaseKey){sleepPhaseKey=key;q('#sleepPhase').textContent='步骤 '+(phase+1)+' · '+p.time;q('#sleepPhaseTitle').textContent=nap?'午睡 · 暂时释放压力':p.title;q('#sleepExplanation').textContent=nap?(sleepMode==='rhythm'?'午睡不会让本示例的昼夜节律曲线立即重置。实际节律可能受到长期作息与光照影响。':'午睡期间，示例模型中的睡眠压力下降；醒来后再次积累。虚线表示不午睡的对照。'):p[sleepMode];qa('[data-sleep-step]').forEach((b,i)=>{b.classList.toggle('on',i===phase);b.setAttribute('aria-pressed',String(i===phase))})}
 }
 function sleepRenderLeft(){exploreRenderSource(q('#sleepLeft'),wi,'sleepComments',sleepOpenSource,'点击评论可跳转至相关演示情境。');sleepRenderComments()}
-function sleepRenderComments(){renderDiscussion(q('#sleepComments'),getCase(wi).comments,(c,i)=>{sleepComment=i;sleepPause();const cue=getCase(wi).display.sleepCues?.[c.id];if(cue&&Number.isFinite(cue.time)&&Object.hasOwn(sleepTopics,cue.mode)){sleepT=Math.min(24,Math.max(0,cue.time));if(['normal','nap'].includes(cue.plan)){sleepPlan=cue.plan;sleepSyncPlan();}sleepSetMode(cue.mode);}sleepRenderComments()},sleepComment)}
+function sleepRenderComments(){renderDiscussion(q('#sleepComments'),getCase(wi).comments,(c,i)=>{if(playerHost.firstElementChild){sleepOpen('pressure');}sleepComment=i;sleepPause();const cue=getCase(wi).display.sleepCues?.[c.id];if(cue&&Number.isFinite(cue.time)&&Object.hasOwn(sleepTopics,cue.mode)){sleepT=Math.min(24,Math.max(0,cue.time));if(['normal','nap'].includes(cue.plan)){sleepPlan=cue.plan;sleepSyncPlan();}sleepSetMode(cue.mode);}sleepRenderComments()},sleepComment)}
 function sleepSyncPlan(){qa('[data-sleep-plan]').forEach(b=>{b.classList.toggle('on',b.dataset.sleepPlan===sleepPlan);b.setAttribute('aria-pressed',String(b.dataset.sleepPlan===sleepPlan))})}
 function sleepOpenSource(){openAnswer(getCase(wi),'#sleepSourceDialog')}
-function sleepOpen(mode){sleepPause();sleepT=0;sleepPlan='normal';sleepComment=wActiveComment;q('#sleepInput').value=q('#wInput').value;q('#sleepNotice').hidden=true;q('#workbench').hidden=true;q('#sleepPage').hidden=false;document.body.classList.add('sleep-active');sleepRenderLeft();q('#sleepSteps').replaceChildren(...sleepPhases.map((p,i)=>{const b=document.createElement('button');b.type='button';b.className='sleep-step';b.dataset.sleepStep=i;b.innerHTML='<span class="sleep-step-head"><b>'+(i+1)+'</b><span>'+p.title+'</span></span><span class="sleep-step-time">'+p.time+'</span><small>'+p.short+'</small>';b.onclick=()=>{sleepPause();sleepT=p.start;sleepDraw()};return b}));sleepSyncPlan();sleepSetMode(mode);window.scrollTo(0,0)}
-function sleepClose(){sleepPause();q('#wInput').value=q('#sleepInput').value;q('#sleepPage').hidden=true;document.body.classList.remove('sleep-active');q('#workbench').hidden=false;requestAnimationFrame(()=>wDrawLinks())}
+const playerHost=q('#caffeineViewport');
+function closeCaffeine(){
+  playerHost.replaceChildren();
+  q('#caffeineCenter').hidden=true;
+  q('#sleepPage').classList.remove('is-caffeine');
+}
+function openCaffeine(){
+  q('#caffeineCenter').hidden=false;
+  q('#sleepPage').classList.add('is-caffeine');
+  q('#sleepRightTitle').textContent='咖啡因与睡眠压力';
+  q('#sleepPhase').textContent='准备播放';
+  q('#sleepPhaseTitle').textContent='腺苷与受体';
+  q('#sleepExplanation').textContent='观察紫色腺苷与黄色咖啡因如何结合受体。';
+  q('#sleepPoints').replaceChildren(...['咖啡因可结合空出的受体。','未结合的腺苷仍然存在。','咖啡因不能代替睡眠。'].map(t=>{const li=document.createElement('li');li.textContent=t;return li;}));
+  q('#sleepInput').placeholder='继续提问：例如「咖啡因会消除腺苷吗？」';
+  const frame=document.createElement('iframe');
+  frame.title='腺苷与咖啡因的四幕动画播放器';
+  frame.src='./assets/motion-lab.html?view=player';
+  frame.onload=()=>{if(frame.contentDocument)frame.contentDocument.documentElement.dataset.theme=document.documentElement.dataset.theme;};
+  playerHost.replaceChildren(frame);
+}
+window.addEventListener('message',event=>{
+  const frame=playerHost.firstElementChild;
+  if(!frame||event.origin!==location.origin||event.source!==frame.contentWindow)return;
+  const step=event.data;
+  if(step?.type!=='knowledge-echo:motion-step'||!Number.isInteger(step.index)||step.index<0||step.index>3)return;
+  q('#sleepPhase').textContent='第 '+(step.index+1)+' 幕 / 共 4 幕';
+  q('#sleepPhaseTitle').textContent=step.title;
+  q('#sleepExplanation').textContent=step.text;
+});
+function sleepOpen(mode){closeCaffeine();sleepPause();sleepT=0;sleepPlan='normal';sleepComment=wActiveComment;q('#sleepInput').value=q('#wInput').value;q('#sleepNotice').hidden=true;q('#workbench').hidden=true;q('#sleepPage').hidden=false;document.body.classList.add('sleep-active');sleepRenderLeft();if(mode==='caffeine'){openCaffeine();window.scrollTo(0,0);return;}q('#sleepSteps').replaceChildren(...sleepPhases.map((p,i)=>{const b=document.createElement('button');b.type='button';b.className='sleep-step';b.dataset.sleepStep=i;b.innerHTML='<span class="sleep-step-head"><b>'+(i+1)+'</b><span>'+p.title+'</span></span><span class="sleep-step-time">'+p.time+'</span><small>'+p.short+'</small>';b.onclick=()=>{sleepPause();sleepT=p.start;sleepDraw()};return b}));sleepSyncPlan();sleepSetMode(mode);window.scrollTo(0,0)}
+function sleepClose(){closeCaffeine();sleepPause();q('#wInput').value=q('#sleepInput').value;q('#sleepPage').hidden=true;document.body.classList.remove('sleep-active');q('#workbench').hidden=false;requestAnimationFrame(()=>wDrawLinks())}
 qa('[data-sleep-mode]').forEach(b=>b.onclick=()=>{sleepComment=-1;sleepSetMode(b.dataset.sleepMode);sleepRenderComments()});qa('[data-sleep-plan]').forEach(b=>b.onclick=()=>{sleepPause();sleepPlan=b.dataset.sleepPlan;if(sleepPlan==='nap'&&sleepT<6)sleepT=6.5;sleepSyncPlan();sleepDraw()});
 q('#sleepPlay').onclick=sleepToggle;q('#sleepTime').oninput=e=>{sleepPause();sleepT=Number(e.target.value);sleepDraw()};q('#sleepReset').onclick=()=>{sleepPause();sleepT=0;sleepDraw()};q('#sleepBack').onclick=sleepClose;q('#sleepTheme').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');q('#sleepSourceRight').onclick=sleepOpenSource;q('#sleepSourceOk').onclick=()=>q('#sleepSourceDialog').close();
 q('#sleepAsk').onsubmit=e=>{e.preventDefault();if(!q('#sleepInput').value.trim())return;q('#sleepNotice').textContent='当前为交互原型，AI 问答暂未接入。';q('#sleepNotice').hidden=false;clearTimeout(sleepNoticeTimer);sleepNoticeTimer=setTimeout(()=>q('#sleepNotice').hidden=true,3200)};
@@ -1107,7 +1147,8 @@ function wRenderDetail() {
   const action=(icon,label,open)=>{const b=make('button','','waction');b.type='button';b.innerHTML=wIcon(icon)+label+wIcon('i-right');b.onclick=open;area.append(b);};
   if(mode==='3d'){
     const v=make('div','','wvisual');v.append(wCloneVisual(wi,'detail-'));area.append(v);
-  }else if(mode!=='text'&&mode!=='both') area.append(wMini(mode));
+  }else if(!['text','both','caffeine'].includes(mode)) area.append(wMini(mode));
+  if(mode==='caffeine') action('i-sun','观看咖啡因动画',()=>sleepOpen(mode));
   if(['pressure','rhythm','both'].includes(mode)) action('i-sun','进入 2D 动态演示',()=>sleepOpen(mode));
   if(node.points.length){
     const points=make('div','','wpoints');points.append(make('strong','要点速览'));

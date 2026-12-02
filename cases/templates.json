@@ -23,10 +23,9 @@
     {
       "id": "object-interaction",
       "title": "对象交互动画",
-      "status": "lab",
+      "status": "available",
       "inputs": [
-        "receptor_competition_v1、总时长",
-        "四段固定分镜的文案"
+        "固定四幕受体竞争教学动画，mode 为 caffeine"
       ],
       "actions": [
         "播放、暂停、跳转、倍速",
@@ -35,13 +34,8 @@
       "assets": [
         "Motion Lab 的 SVG 角色、受体、膜与特效"
       ],
-      "boundary": "PR #5 的独立实验室已有固定组件，尚无 v1 案例映射或正式预览入口。",
-      "implementation": {
-        "branch": "feature/2d-motion-lab",
-        "commit": "3393268",
-        "pullRequest": 5,
-        "path": "assets/motion-lab.html"
-      }
+      "boundary": "正式播放器复用固定四幕动画。角色外形是教学隐喻。",
+      "schemaComponent": "receptor_competition_v1"
     },
     {
       "id": "causal-mechanism",
