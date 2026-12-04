@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>知识回响 · 动态组件测试夹具</title>
+<style>
+*{box-sizing:border-box}body{font:16px system-ui,sans-serif;margin:0;background:#f6f1fb;color:#292044}
+header,main,footer{margin:16px auto;width:calc(100% - 32px);max-width:1440px}
+header{display:flex;gap:12px;align-items:center;flex-wrap:wrap}header strong{margin-right:auto}
+main{display:grid;grid-template-columns:minmax(190px,1fr) 3fr minmax(240px,1.15fr);gap:12px;min-height:60vh}
+main>*{background:white;border:1px solid #e4dcea;border-radius:16px;padding:16px;min-width:0}
+button,select,input{font:inherit;padding:6px;border:1px solid #d8c9ec;border-radius:8px;background:white;color:inherit}
+button{cursor:pointer}button[aria-pressed=true]{outline:2px solid #8555cc}
+#nodes{display:flex;flex-wrap:wrap;gap:12px;align-content:start}#nodes button{margin:5px}
+iframe{display:block;border:0;width:100%;height:520px}footer input{width:100%;padding:12px}
+[hidden]{display:none!important}@media(max-width:700px){main{grid-template-columns:1fr}}
+</style>
+<header><strong>知识回响 · 隔离浏览器测试</strong>
+<label>视图 <select id="view"><option value="personal">个人探索</option><option value="original">原回答</option></select></label>
+<label>位置 <input id="position" type="range" min="-120" max="120" value="0"></label>
+<label>缩放 <input id="zoom" type="range" min="80" max="135" value="100"></label>
+<button id="patch">加载受控 Mock 补丁</button><button id="back" hidden>返回测试画布</button></header>
+<main><aside><h2>睡眠与身体状态</h2><p>候选测试基线。仅保留睡眠压力和昼夜节律。</p><p>Mock 来源 · 无知乎引用</p></aside>
+<section id="canvas"><h2>测试画布</h2><div id="nodes"></div></section>
+<section id="player" hidden aria-label="咖啡因播放器"></section>
+<aside><h2 id="title">知识讲解</h2><p id="explanation"></p><p id="source"></p><button id="open" hidden>观看咖啡因动画</button><p id="state" role="status"></p><p id="step"></p></aside></main>
+<footer><input aria-label="底部输入" placeholder="测试输入框 · 问句不触发真实 AI"></footer>
+<script type="module" src="./presentation-pilot.mjs"></script>
+</html>
