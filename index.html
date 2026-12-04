@@ -1399,7 +1399,12 @@ const ready=KnowledgeCases.load(seeds).then(records=>{
   if(!homeIds.includes(activeId))activeId=homeIds[0];
   refreshHome();
   const preview=new URLSearchParams(location.search).get('casePreview');
-  if(cases.has(preview))wOpen(preview);
+  if(cases.has(preview)){
+    wOpen(preview);
+    const labNode=new URLSearchParams(location.search).get('labNode');
+    const componentNodes={cervical:['structure'],photography:['aperture','shutter','iso'],sleep:['pressure','rhythm','caffeine']};
+    if(componentNodes[preview]?.includes(labNode)&&getCase(preview).byNode.has(labNode))wSelect(labNode);
+  }
 });
 })();
 </script>

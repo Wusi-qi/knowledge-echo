@@ -1,0 +1,241 @@
+[
+  {
+    "id": "cervical-01",
+    "caseId": "cervical",
+    "startNode": "structure",
+    "question": "椎间盘突出为什么有时会影响神经？",
+    "sources": [
+      {
+        "title": "颈椎病分型和临床诊断",
+        "authorCandidate": "神经减张翟天军",
+        "status": "pending"
+      }
+    ],
+    "expectedResponse": "add",
+    "expectedParent": "nerve",
+    "optionalComponent": "structure",
+    "conditions": "位置与受累结构影响结果；模型是教学示意，不据突出断定受压。",
+    "noSource": "保留追问，显示相关知乎资料待补充；不新增结论节点。"
+  },
+  {
+    "id": "cervical-02",
+    "caseId": "cervical",
+    "startNode": "symptoms",
+    "question": "为什么颈部的问题可能表现为手臂疼痛或麻木？",
+    "sources": [
+      {
+        "title": "颈椎病分型和临床诊断",
+        "authorCandidate": "神经减张翟天军",
+        "status": "pending"
+      }
+    ],
+    "expectedResponse": "add",
+    "expectedParent": "symptoms",
+    "optionalComponent": null,
+    "conditions": "上肢不适可有其他原因；现有模型无可靠的上肢神经路径。",
+    "noSource": "保留追问，显示相关知乎资料待补充；不新增结论节点。"
+  },
+  {
+    "id": "cervical-03",
+    "caseId": "cervical",
+    "startNode": "stiff-neck",
+    "question": "落枕时，为什么转头会疼、活动也会受限？",
+    "sources": [
+      {
+        "title": "为什么人会落枕，落枕了怎么办？",
+        "authorCandidate": "锐博康复陈老师",
+        "status": "pending"
+      }
+    ],
+    "expectedResponse": "add",
+    "expectedParent": "stiff-neck",
+    "optionalComponent": null,
+    "conditions": "可有不同原因，现有素材不定位特定肌肉或关节。",
+    "noSource": "保留追问，显示相关知乎资料待补充；不新增结论节点。"
+  },
+  {
+    "id": "cervical-04",
+    "caseId": "cervical",
+    "startNode": "pain",
+    "question": "为什么颈部不适有时会延伸到肩背？",
+    "sources": [
+      {
+        "title": "颈部为什么容易劳损？",
+        "authorCandidate": "王明杰谈骨论筋",
+        "status": "pending"
+      }
+    ],
+    "expectedResponse": "add",
+    "expectedParent": "pain",
+    "optionalComponent": null,
+    "conditions": "肩背痛有多种原因；没有上述肌群的现成模型。",
+    "noSource": "保留追问，显示相关知乎资料待补充；不新增结论节点。"
+  },
+  {
+    "id": "photography-05",
+    "caseId": "photography",
+    "startNode": "aperture",
+    "question": "为什么光圈数字越小，开口反而越大？",
+    "sources": [
+      {
+        "title": "摄影基础入门：5分钟读懂光圈是什么？光圈大小和景深的关系！",
+        "authorCandidate": "走路不带风",
+        "status": "pending"
+      }
+    ],
+    "expectedResponse": "add",
+    "expectedParent": "aperture",
+    "optionalComponent": "aperture",
+    "conditions": "固定焦距；现有组件只演示景深，不显示光圈孔径。",
+    "noSource": "保留追问，显示相关知乎资料待补充；不新增结论节点。"
+  },
+  {
+    "id": "photography-06",
+    "caseId": "photography",
+    "startNode": "shutter",
+    "question": "为什么拍运动中的人或动物容易模糊？",
+    "sources": [
+      {
+        "title": "相机快门的工作原理是什么？",
+        "authorCandidate": "张庸白",
+        "status": "pending"
+      },
+      {
+        "title": "相机快门的工作原理是什么？",
+        "authorCandidate": "一萱摄影",
+        "status": "pending"
+      }
+    ],
+    "expectedResponse": "add",
+    "expectedParent": "shutter",
+    "optionalComponent": "shutter",
+    "conditions": "合并原稿追问 2 和 4。保留主体运动、相机移动与拍摄条件。",
+    "noSource": "保留追问，显示相关知乎资料待补充；不新增结论节点。"
+  },
+  {
+    "id": "photography-07",
+    "caseId": "photography",
+    "startNode": "iso",
+    "question": "ISO 越高，照片就一定越差吗？",
+    "sources": [
+      {
+        "title": "既然 ISO 越高画质越差，相机为什么还要设置很高的 ISO？",
+        "authorCandidate": null,
+        "status": "pending"
+      }
+    ],
+    "expectedResponse": "add",
+    "expectedParent": "iso",
+    "optionalComponent": "iso",
+    "conditions": "兼顾弱光、快门和噪点，不做绝对画质评分。",
+    "noSource": "保留追问，显示相关知乎资料待补充；不新增结论节点。"
+  },
+  {
+    "id": "photography-08",
+    "caseId": "photography",
+    "startNode": "aperture",
+    "question": "为什么手机人像模式也能让背景变模糊？",
+    "sources": [
+      {
+        "title": "拍照手机推荐：手机摄影参数介绍",
+        "authorCandidate": null,
+        "status": "excluded"
+      }
+    ],
+    "expectedResponse": "retain-question",
+    "expectedParent": "aperture",
+    "optionalComponent": null,
+    "conditions": "设备差异；候选商业内容暂排除。",
+    "noSource": "保留追问，显示相关知乎资料待补充；不新增结论节点。"
+  },
+  {
+    "id": "sleep-09",
+    "caseId": "sleep",
+    "startNode": "factors",
+    "question": "咖啡为什么会让人不那么困？",
+    "sources": [
+      {
+        "title": "人睡觉为什么会醒？",
+        "authorCandidate": "赵泠",
+        "status": "pending"
+      }
+    ],
+    "expectedResponse": "add",
+    "expectedParent": "factors",
+    "optionalComponent": "caffeine",
+    "conditions": "腺苷受体教学示意；咖啡因不能替代睡眠。",
+    "noSource": "保留追问，显示相关知乎资料待补充；不新增结论节点。"
+  },
+  {
+    "id": "sleep-10",
+    "caseId": "sleep",
+    "startNode": "tired",
+    "question": "睡眠压力和生物钟有什么区别？",
+    "sources": [
+      {
+        "title": "人类或将需要更少的睡眠，未来只需睡4.1小时",
+        "authorCandidate": "中科院物理所",
+        "status": "pending"
+      }
+    ],
+    "expectedResponse": "add",
+    "expectedParent": "tired",
+    "optionalComponent": "both",
+    "conditions": "仅取双过程模型，不采用标题的预测。",
+    "noSource": "保留追问，显示相关知乎资料待补充；不新增结论节点。"
+  },
+  {
+    "id": "sleep-11",
+    "caseId": "sleep",
+    "startNode": "factors",
+    "question": "为什么睡了八小时，醒来还是觉得累？",
+    "sources": [
+      {
+        "title": "每天睡够8小时，为什么还是觉得没睡好？",
+        "authorCandidate": "壹点灵",
+        "status": "pending"
+      }
+    ],
+    "expectedResponse": "add",
+    "expectedParent": "factors",
+    "optionalComponent": null,
+    "conditions": "保留连续性、作息及健康状况等条件；核对商业背景。",
+    "noSource": "保留追问，显示相关知乎资料待补充；不新增结论节点。"
+  },
+  {
+    "id": "sleep-12",
+    "caseId": "sleep",
+    "startNode": "factors",
+    "question": "为什么睡不好时，更容易走神或情绪波动？",
+    "sources": [
+      {
+        "title": "睡眠不足时为什么既容易走神，又更容易发火？",
+        "authorCandidate": "不想实名",
+        "status": "pending"
+      }
+    ],
+    "expectedResponse": "add",
+    "expectedParent": "factors",
+    "optionalComponent": null,
+    "conditions": "个体差异，机制表述待审核。",
+    "noSource": "保留追问，显示相关知乎资料待补充；不新增结论节点。"
+  },
+  {
+    "id": "sleep-13",
+    "caseId": "sleep",
+    "startNode": "help",
+    "question": "睡不着持续多久，需要寻求专业帮助？",
+    "sources": [
+      {
+        "title": "失眠持续多久，建议去医院看看？",
+        "authorCandidate": "壹点灵",
+        "status": "pending"
+      }
+    ],
+    "expectedResponse": "locate-or-add",
+    "expectedParent": "help",
+    "optionalComponent": null,
+    "conditions": "关注白天功能；先核对主答，已充分涉及则定位主答；核对机构背景。",
+    "noSource": "保留追问，显示相关知乎资料待补充；不新增结论节点。"
+  }
+]

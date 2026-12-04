@@ -1,0 +1,131 @@
+{
+  "version": 1,
+  "id": "photography",
+  "title": "什么是正确曝光？光圈、快门、感光度是什么？",
+  "topic": "曝光三要素",
+  "sources": [
+    {
+      "id": "main",
+      "type": "article",
+      "title": "什么是正确曝光？光圈、快门、感光度是什么？",
+      "status": "pending"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "correct",
+      "title": "什么是正确曝光，怎么判断？",
+      "kind": "question",
+      "intent": "explicit",
+      "coverage": "unverified",
+      "parents": [],
+      "text": "入口来自文章标题。"
+    },
+    {
+      "id": "parameters",
+      "title": "光圈、快门、ISO 各有什么用？",
+      "kind": "question",
+      "intent": "explicit",
+      "coverage": "unverified",
+      "parents": [],
+      "text": "入口来自文章标题。"
+    },
+    {
+      "id": "together",
+      "title": "三个参数怎么配合？",
+      "kind": "question",
+      "intent": "derived",
+      "coverage": "unverified",
+      "parents": [],
+      "text": "根据文稿所列文章内容拆解。"
+    },
+    {
+      "id": "camera-mode",
+      "title": "相机模式怎么选择？",
+      "kind": "question",
+      "intent": "derived",
+      "coverage": "unverified",
+      "parents": [],
+      "text": "具体章节待补充。"
+    },
+    {
+      "id": "exposure",
+      "title": "曝光与画面明暗",
+      "parents": [
+        "correct"
+      ],
+      "kind": "explanation",
+      "text": "文稿提及曝光和照片明暗。",
+      "sourceRefs": [
+        "main"
+      ]
+    },
+    {
+      "id": "aperture",
+      "title": "光圈：进光与景深",
+      "parents": [
+        "parameters"
+      ],
+      "kind": "explanation",
+      "text": "文稿提及光圈、焦距及主体和背景距离。",
+      "sourceRefs": [
+        "main"
+      ],
+      "component": "aperture"
+    },
+    {
+      "id": "shutter",
+      "title": "快门：曝光时间与运动",
+      "parents": [
+        "parameters"
+      ],
+      "kind": "explanation",
+      "text": "文稿提及长短曝光与运动画面。",
+      "sourceRefs": [
+        "main"
+      ],
+      "component": "shutter"
+    },
+    {
+      "id": "iso",
+      "title": "ISO：亮度与噪点",
+      "parents": [
+        "parameters"
+      ],
+      "kind": "explanation",
+      "text": "文稿提及亮度与噪点表现。",
+      "sourceRefs": [
+        "main"
+      ],
+      "component": "iso"
+    },
+    {
+      "id": "coordination",
+      "title": "三个参数协同",
+      "parents": [
+        "together"
+      ],
+      "kind": "explanation",
+      "text": "文稿提及三者配合，细节待核验。",
+      "sourceRefs": [
+        "main"
+      ]
+    },
+    {
+      "id": "depth-conditions",
+      "title": "焦距与主体、背景距离",
+      "parents": [
+        "aperture"
+      ],
+      "kind": "explanation",
+      "text": "作为理解景深的条件，待核对具体原文。",
+      "sourceRefs": [
+        "main"
+      ]
+    }
+  ],
+  "missing": [
+    "飞书「按原文归档知识」表格",
+    "文章作者、链接与章节锚点"
+  ]
+}
