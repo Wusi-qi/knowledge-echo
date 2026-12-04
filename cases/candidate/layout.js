@@ -18,7 +18,7 @@ function clips([a,b],c){
   const tl={x:l,y:t},tr={x:r,y:t},bl={x:l,y:u},br={x:r,y:u};
   return [[tl,tr],[tr,br],[br,bl],[bl,tl]].some(side=>crosses([a,b],side));
 }
-export function nextPosition(size,parents,occupied,edges,index,count,extension){
+export function nextPosition(size,parents,occupied,edges,index,count,extension,bounds){
   const parent=parents[0];
   if(index>=0){
     const angle=(index+.5)*Math.PI*2/count-Math.PI;
@@ -38,7 +38,9 @@ export function nextPosition(size,parents,occupied,edges,index,count,extension){
       const crossings=segments.reduce((sum,s)=>sum+edges.filter(e=>crosses(s,e)).length,0);
       const occlusions=segments.reduce((sum,s)=>sum+occupied.filter(c=>clips(s,c)).length,0)
         +edges.filter(e=>clips(e,candidate)).length;
-      const cost=parents.reduce((sum,p)=>sum+distance(p,point)/parents.length,0)
+      const outside=bounds&&(point.x-size.w/2<bounds.left||point.x+size.w/2>bounds.right||
+        point.y-size.h/2<bounds.top||point.y+size.h/2>bounds.bottom);
+      const cost=(outside?520:0)+parents.reduce((sum,p)=>sum+distance(p,point)/parents.length,0)
         +(1-Math.cos(angle-bearing))*(extension?10:32)+crossings*130+occlusions*370;
       if(cost<score){score=cost;best=point;}
     }

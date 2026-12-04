@@ -558,6 +558,10 @@ html[data-theme="dark"] .explore-shell .explore-ask{background:#1e1e41}
 #wStage[data-rehearsal] .wnode[data-context=far]:not(:hover,:focus-visible,.on){background:color-mix(in srgb,var(--surface) 88%,var(--primary) 12%);border-color:var(--line);box-shadow:none}
 #wStage[data-rehearsal] .wnode[data-context=far]:not(:hover,:focus-visible,.on) strong{color:color-mix(in srgb,var(--text) 72%,var(--muted) 28%)}
 #wStage[data-rehearsal] .wnode[data-context=far]:not(:hover,:focus-visible,.on) .wnode-icon{opacity:.63}
+#wStage[data-rehearsal] .wnode[data-branch]{padding-right:calc(9px * var(--z) + 26px)}
+.wbranch-toggle{position:absolute;z-index:4;display:grid;place-items:center;width:24px;height:24px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--primary);font:600 16px/1 system-ui;cursor:pointer;touch-action:manipulation}
+.wbranch-toggle:hover,.wbranch-toggle:focus-visible{border-color:var(--primary);background:var(--surface3)}
+.wbranch-toggle[aria-expanded=true]{background:var(--surface3)}
 #wStage[data-rehearsal] .wnode:hover{z-index:2}
 #wStage[data-rehearsal] .wnode.on{z-index:3}
 #wStage[data-rehearsal] .wnode:focus-visible{z-index:4}
@@ -880,7 +884,13 @@ function wDrawLinks(){later();const svg=q('#wLinks'),root=q('#wRoot'),W=wGraphEl
 const screen=p=>[Math.round(W/2+(p[0]/100*W-W/2)*wz+wPanX),Math.round(H/2+(p[1]/100*H-H/2)*wz+wPanY)];
 const place=(el,p)=>{const [x,y]=screen(p);el.style.left=Math.round(x-el.offsetWidth/2)+'px';el.style.top=Math.round(y-el.offsetHeight/2)+'px';return [x,y]};
 const [rx,ry]=place(root,wRootPos);const halo=svg.querySelector('ellipse');if(halo){halo.setAttribute('cx',rx);halo.setAttribute('cy',ry);halo.setAttribute('rx',W*.29*wz);halo.setAttribute('ry',H*.36*wz);halo.setAttribute('stroke-width','1');halo.setAttribute('stroke-dasharray','4 6')}
-qa('.wnode').forEach((b,i)=>{const pos=wPositions[i];if(!pos)return;const [x,y]=place(b,pos);const path=svg.querySelector('[data-edge="'+b.dataset.nodeId+'"]');if(!path)return;const dx=x-rx,dy=y-ry;const horizontal=Math.abs(dx)>Math.abs(dy)*.7;const d=horizontal?'M '+rx+' '+ry+' C '+(rx+dx*.45)+' '+ry+' '+(x-dx*.45)+' '+y+' '+x+' '+y:'M '+rx+' '+ry+' C '+rx+' '+(ry+dy*.5)+' '+x+' '+(y-dy*.5)+' '+x+' '+y;path.setAttribute('d',d);path.classList.toggle('on',b.dataset.nodeId===wn)});
+qa('.wnode').forEach((b,i)=>{const pos=wPositions[i];if(!pos)return;const [x,y]=place(b,pos);
+  const toggle=b.nextElementSibling;
+  if(toggle?.classList.contains('wbranch-toggle')){
+    toggle.style.left=(b.offsetLeft+b.offsetWidth-toggle.offsetWidth-5)+'px';
+    toggle.style.top=Math.round(y-toggle.offsetHeight/2)+'px';
+  }
+  const path=svg.querySelector('[data-edge="'+b.dataset.nodeId+'"]');if(!path)return;const dx=x-rx,dy=y-ry;const horizontal=Math.abs(dx)>Math.abs(dy)*.7;const d=horizontal?'M '+rx+' '+ry+' C '+(rx+dx*.45)+' '+ry+' '+(x-dx*.45)+' '+y+' '+x+' '+y:'M '+rx+' '+ry+' C '+rx+' '+(ry+dy*.5)+' '+x+' '+(y-dy*.5)+' '+x+' '+y;path.setAttribute('d',d);path.classList.toggle('on',b.dataset.nodeId===wn)});
 for(const path of svg.querySelectorAll('[data-relation]')){
   const edge=getCase(wi)?.relations[Number(path.dataset.relation)];if(!edge)continue;
   const nodes=getCase(wi).nodes;
@@ -891,10 +901,10 @@ for(const path of svg.querySelectorAll('[data-relation]')){
 if(window.ResizeObserver)new ResizeObserver(()=>wDrawLinks()).observe(wGraphEl);
 if(document.fonts)document.fonts.ready.then(()=>wDrawLinks());
 wStage.addEventListener('wheel',e=>{if(e.target.closest('.wzoom'))return;e.preventDefault();const delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?window.innerHeight:1);wZoom(wz*Math.exp(-Math.max(-350,Math.min(350,delta))*.0017),e.clientX,e.clientY)},{passive:false});
-wStage.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button!==0||e.target.closest('.wzoom,.wlegend')||inRehearsal(wi)&&!wGraphEl.contains(e.target))return;const node=e.target.closest('.wnode'),root=e.target.closest('.wroot');const index=node?Number(node.dataset.windex):-1;const pos=root?wRootPos:node?wPositions[index]:null;wGesture={id:e.pointerId,x:e.clientX,y:e.clientY,px:wPanX,py:wPanY,index,root:!!root,pos:pos?pos.slice():null,moved:false};wStage.setPointerCapture(e.pointerId);e.preventDefault()});
+wStage.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button!==0||e.target.closest('.wzoom,.wlegend,.wbranch-toggle')||inRehearsal(wi)&&!wGraphEl.contains(e.target))return;const node=e.target.closest('.wnode'),root=e.target.closest('.wroot');const index=node?Number(node.dataset.windex):-1;const pos=root?wRootPos:node?wPositions[index]:null;wGesture={id:e.pointerId,x:e.clientX,y:e.clientY,px:wPanX,py:wPanY,index,root:!!root,pos:pos?pos.slice():null,moved:false};wStage.setPointerCapture(e.pointerId);e.preventDefault()});
 wStage.addEventListener('pointermove',e=>{const g=wGesture;if(!g||g.id!==e.pointerId)return;const dx=e.clientX-g.x,dy=e.clientY-g.y;if(!g.moved&&Math.hypot(dx,dy)<5)return;g.moved=true;wStage.classList.add('panning');if(g.pos){const next=[g.pos[0]+dx/(Math.max(1,wGraphEl.clientWidth)*wz)*100,g.pos[1]+dy/(Math.max(1,wGraphEl.clientHeight)*wz)*100];if(g.root)wRootPos=next;else wPositions[g.index]=next;wDrawLinks()}else{wPanX=g.px+dx;wPanY=g.py+dy;wApplyTransform()}});
 function wEndGesture(e,cancel=false){const g=wGesture;if(!g||g.id!==e.pointerId)return;wGesture=null;wStage.classList.remove('panning');if(wStage.hasPointerCapture(e.pointerId))wStage.releasePointerCapture(e.pointerId);if(!cancel&&!g.moved&&g.index>=0)wSelect(getCase(wi).nodes[g.index]?.id);if(g.moved||g.index>=0){wSkipClick=true;clearTimeout(wClickTimer);wClickTimer=setTimeout(()=>wSkipClick=false,120)}}
-wStage.addEventListener('pointerup',e=>wEndGesture(e));wStage.addEventListener('pointercancel',e=>wEndGesture(e,true));wStage.addEventListener('lostpointercapture',e=>wEndGesture(e,true));wStage.addEventListener('click',e=>{if(wSkipClick){e.preventDefault();e.stopImmediatePropagation();wSkipClick=false}},true);
+wStage.addEventListener('pointerup',e=>wEndGesture(e));wStage.addEventListener('pointercancel',e=>wEndGesture(e,true));wStage.addEventListener('lostpointercapture',e=>wEndGesture(e,true));wStage.addEventListener('click',e=>{if(wSkipClick&&!e.target.closest('.wbranch-toggle')){e.preventDefault();e.stopImmediatePropagation();wSkipClick=false}},true);
 
 function wShowDetail(){q('#wDetail').hidden=false;q('#wBody').classList.remove('nodetail')}
 function wTab(t){wt=t;qa('[data-wtab]').forEach(b=>b.classList.toggle('on',b.dataset.wtab===t));wRenderDetail()}
@@ -1227,14 +1237,7 @@ function wRenderDetail() {
   }
   if(inRehearsal(wi)){
     area.append(make('p',node.kind==='extension'?'AI 补充 · 受控 Mock':'候选内容 · 来源待核验'));
-    const children=[...data.allByNode.values()].filter(item=>item.parents?.includes(wn));
-    if(children.length&&wt==='explain'){
-      const open=rehearsal.state(wi).expanded.includes(wn);
-      const b=make('button',open?'折叠下级':'展开下级','waction');
-      b.type='button';b.setAttribute('aria-expanded',String(open));
-      b.onclick=()=>{const view=snapshot();rehearsal.toggle(wi,wn);renderRehearsal(view,wn);};
-      area.append(b);
-    }
+
   }
   if(wt==='source'){
     for(const fragment of citations) area.append(make('p',fragment.kind==='demo_note'?'示例说明 · '+fragment.text:'知乎原文 · '+fragment.quote));
@@ -1312,6 +1315,23 @@ function wGraph(){
     const b=document.createElement('button');b.type='button';b.className='wnode';b.dataset.nodeId=node.id;b.dataset.source=node.source||'initial';b.dataset.windex=i;
     b.innerHTML='<span class="wnode-icon">'+wIcon(iconIds[i%iconIds.length])+'</span><span><strong></strong><small></small></span>';
     b.querySelector('strong').textContent=node.title;b.querySelector('small').textContent=node.label;b.onclick=()=>wSelect(node.id);container.append(b);
+    if(inRehearsal(wi)&&[...data.allByNode.values()].some(item=>item.parents?.includes(node.id))){
+      const open=rehearsal.state(wi).expanded.includes(node.id);
+      const toggle=document.createElement('button');
+      b.dataset.branch='';
+      toggle.type='button';toggle.className='wbranch-toggle';toggle.dataset.branchId=node.id;
+      toggle.textContent=open?'−':'+';
+      toggle.setAttribute('aria-expanded',String(open));
+      toggle.setAttribute('aria-label',(open?'折叠':'展开')+'「'+node.title+'」的下级节点');
+      toggle.title=open?'折叠下级':'展开下级';
+      toggle.onclick=event=>{
+        const view=snapshot();
+        rehearsal.toggle(wi,node.id);
+        renderRehearsal(view,node.id);
+        if(event.detail===0)container.querySelector('[data-branch-id="'+node.id+'"]')?.focus({preventScroll:true});
+      };
+      container.append(toggle);
+    }
   });
   data.relations.forEach((edge,i)=>{
     const path=document.createElementNS('http://www.w3.org/2000/svg','path');
@@ -1418,21 +1438,25 @@ function renderRehearsal(view={},selected){
     const toPosition=({x,y})=>[50+x/W*100,48+y/H*100];
     const valid=p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite);
     if(valid(view.root))wRootPos=view.root;
-    const rootSize=q('#wRoot');const root={...toPoint(wRootPos),w:rootSize.offsetWidth,h:rootSize.offsetHeight};
+    wPanX=Number.isFinite(view.x)?view.x:0;wPanY=Number.isFinite(view.y)?view.y:0;
+    wz=Number.isFinite(view.zoom)?Math.min(3,Math.max(.35,view.zoom)):1;
+    wApplyTransform();
+    const bounds={left:(-W/2-wPanX+6)/wz,right:(W/2-wPanX-6)/wz,
+      top:.02*H+(-H/2-wPanY+6)/wz,bottom:.02*H+(H/2-wPanY-6)/wz};
+    const rootSize=q('#wRoot');const root={...toPoint(wRootPos),w:rootSize.offsetWidth/wz,h:rootSize.offsetHeight/wz};
     const occupied=new Map([['root',root]]);
     const buttons=qa('.wnode');
     for(const [i,node] of data.nodes.entries()){
-      const size={w:buttons[i].offsetWidth,h:buttons[i].offsetHeight};
+      const size={w:buttons[i].offsetWidth/wz,h:buttons[i].offsetHeight/wz};
       const old=view.positions?.[node.id]??rehearsal.state(wi).canvas.positions?.[node.id];
       const parents=data.relations.filter(e=>e.to===node.id).map(e=>occupied.get(e.from)).filter(Boolean);
       const segments=data.relations.filter(e=>occupied.has(e.from)&&occupied.has(e.to))
         .map(e=>rehearsalUI.edgePoints(occupied.get(e.from),occupied.get(e.to)));
       const pos=valid(old)?old:!node.parents.length?wPositions[i]:
-        toPosition(rehearsalUI.nextPosition(size,parents.length?parents:[root],[...occupied.values()],segments,-1,0,node.kind==='extension'));
+        toPosition(rehearsalUI.nextPosition(size,parents.length?parents:[root],[...occupied.values()],segments,-1,0,node.kind==='extension',bounds));
       wPositions[i]=pos;occupied.set(node.id,{...size,...toPoint(pos)});
     }
-    wPanX=Number.isFinite(view.x)?view.x:0;wPanY=Number.isFinite(view.y)?view.y:0;
-    wz=Number.isFinite(view.zoom)?Math.min(3,Math.max(.35,view.zoom)):1;
+
     wApplyTransform();
     const target=selected||view.node;
     wSelect(data.byNode.has(target)?target:data.entry);
