@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>候选知识画布 · Case Lab</title>
+<link rel="stylesheet" href="./cases/candidate/preview.css">
+<script type="module" src="./cases/candidate/preview.js"></script>
+</head>
+<body>
+<header><a href="./case-lab.html">Case Lab</a><span>候选知识画布</span><nav aria-label="候选案例"><a href="?case=cervical">颈椎</a><a href="?case=photography">摄影</a><a href="?case=sleep">睡眠</a></nav></header>
+<main>
+<aside aria-label="原始资料"><h2>来源与核验</h2><div id="sources"></div><a id="baseline">查看正式基线</a></aside>
+<section class="workspace" aria-label="候选知识画布">
+<div class="intro"><p id="entryKind"></p><h1 id="question"></h1></div>
+<div class="toolbar"><label>视图 <select id="view"><option value="original">原回答</option><option value="personal">个人探索</option></select></label><div><button id="showExtension" hidden>加载演示追问节点</button><button id="minus" aria-label="缩小">−</button><button id="reset">重置视角</button><button id="fit">适应全部</button><button id="locate">定位选中</button><button id="plus" aria-label="放大">＋</button></div></div>
+<div id="stage" tabindex="0" aria-label="拖动或滚动查看画布"><div id="world"><svg id="edges" aria-hidden="true"></svg><div id="nodes"></div></div></div>
+<form id="ask"><input required maxlength="2000" placeholder="记录一个待查证的追问" aria-label="追问"><button>记录</button></form>
+<p id="status" role="status">候选预审 · 待核验。拖动空白平移 · 拖动节点调整位置 · 滚轮缩放</p><ul id="pending"></ul>
+</section>
+<aside aria-label="节点详情"><h2 id="detail-title">选择节点</h2><div id="detail"></div></aside>
+</main>
+</body></html>

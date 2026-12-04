@@ -1,0 +1,143 @@
+{
+  "version": 1,
+  "id": "sleep",
+  "title": "为什么明明很累，晚上却睡不着？",
+  "topic": "睡眠与身体状态",
+  "sources": [
+    {
+      "id": "main",
+      "type": "answer",
+      "title": "为什么明明很累，晚上却睡不着？",
+      "status": "pending",
+      "authorCandidate": "Dr.苏瑾"
+    },
+    {
+      "id": "caffeine-candidate",
+      "type": "answer",
+      "title": "人睡觉为什么会醒？",
+      "authorCandidate": "赵泠",
+      "status": "pending"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "tired",
+      "title": "为什么很累不一定能睡？",
+      "kind": "question",
+      "intent": "explicit",
+      "coverage": "partial",
+      "parents": [],
+      "text": "文稿概括了可见片段，覆盖程度暂定。"
+    },
+    {
+      "id": "stress",
+      "title": "压力和担忧有影响吗？",
+      "kind": "question",
+      "intent": "derived",
+      "coverage": "partial",
+      "parents": [],
+      "text": "可见片段涉及压力与担忧。"
+    },
+    {
+      "id": "factors",
+      "title": "哪些因素影响睡眠质量？",
+      "kind": "question",
+      "intent": "derived",
+      "coverage": "partial",
+      "parents": [],
+      "text": "片段涉及若干因素，范围仍待核验。"
+    },
+    {
+      "id": "help",
+      "title": "可以怎样改善？",
+      "kind": "question",
+      "intent": "derived",
+      "coverage": "unverified",
+      "parents": [],
+      "text": "应对思路是文稿暂定分支。"
+    },
+    {
+      "id": "pressure",
+      "title": "睡眠驱动力与睡眠压力",
+      "parents": [
+        "tired"
+      ],
+      "kind": "explanation",
+      "text": "据文稿整理的候选概念。",
+      "sourceRefs": [
+        "main"
+      ],
+      "component": "pressure"
+    },
+    {
+      "id": "arousal",
+      "title": "维持觉醒的过程",
+      "parents": [
+        "tired",
+        "stress"
+      ],
+      "kind": "explanation",
+      "text": "理解背景。与压力分支的关联为梳理建议，待确认。",
+      "sourceRefs": [
+        "main"
+      ]
+    },
+    {
+      "id": "worry",
+      "title": "压力、持续思虑与担忧循环",
+      "parents": [
+        "stress",
+        "factors"
+      ],
+      "kind": "explanation",
+      "text": "原文表述与适用条件待核验。",
+      "sourceRefs": [
+        "main"
+      ]
+    },
+    {
+      "id": "rhythm",
+      "title": "作息节律变化",
+      "parents": [
+        "factors"
+      ],
+      "kind": "explanation",
+      "text": "据文稿整理的候选因素。",
+      "sourceRefs": [
+        "main"
+      ],
+      "component": "rhythm"
+    },
+    {
+      "id": "directions",
+      "title": "不同原因与应对方向",
+      "parents": [
+        "help"
+      ],
+      "kind": "explanation",
+      "text": "保留文稿中的暂定入口，待确认主答是否提供具体建议。",
+      "sourceRefs": [
+        "main"
+      ]
+    },
+    {
+      "id": "extension-caffeine",
+      "title": "咖啡因与清醒感",
+      "parents": [
+        "factors"
+      ],
+      "kind": "extension",
+      "text": "个人视图组件演示。相关候选依据待核验。",
+      "component": "caffeine",
+      "origin": "other-candidate",
+      "sourceRefs": [
+        "caffeine-candidate"
+      ]
+    }
+  ],
+  "missing": [
+    "飞书「答主内容归档」表格",
+    "问题及主回答 URL、候选片段位置",
+    "医学审核与展示许可"
+  ]
+}
