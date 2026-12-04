@@ -549,6 +549,7 @@ html[data-theme="dark"] .explore-shell .explore-ask{background:#1e1e41}
 .node-arrive{animation:arrive .45s ease-out}@keyframes arrive{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
 @media(prefers-reduced-motion:reduce){.node-arrive{animation:none}}
 </style><link rel="stylesheet" href="./assets/photo-aperture.css">
+<style>#rehearsalTools{font-size:12px;color:var(--muted)} #rehearsalTools select{font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:4px}</style>
 </head>
 <body>
 <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><defs>
@@ -568,7 +569,7 @@ html[data-theme="dark"] .explore-shell .explore-ask{background:#1e1e41}
 <section class="workbench" id="workbench" hidden><header class="wtop"><div class="brand"><div class="planet"><div class="planet-ring"></div><div class="planet-ball"></div></div><span class="brand-name">知识回响</span><span class="brand-line"></span><span class="brand-tagline">基于知乎长回答的 AI 互动阅读工具</span></div><div class="wtabs"><button type="button" class="wb" id="wHome"><svg class="svg" viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>首页</button><button type="button" class="wb" id="wExamples"><svg class="svg"><use href="#i-cube"/></svg>案例合集</button><span class="wtop-separator"></span><button type="button" class="wb" id="wSave">☆ 收藏</button><button type="button" class="wb" id="wTheme"><svg class="svg"><use href="#i-sun"/></svg>切换主题</button><button type="button" class="wb wtop-profile" id="wProfile" aria-label="个人中心与我的收藏" title="个人中心 · 我的收藏"><span class="wavatar"><svg class="svg"><use href="#i-user"/></svg></span><span>我的</span><svg class="svg wchevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></button></div></header>
 <div class="wbody" id="wBody"><aside class="wnav" aria-label="当前回答信息"><div class="wside-label"><span class="wzh" id="wSideOrigin"><i>知</i><span>来自知乎回答</span></span><span class="wside-demo" title="示例答主、字数及互动数据为产品演示，原文尚未核实。">示例</span></div><h3 class="wside-title" id="wSideTitle"></h3><div class="wside-visual" id="wSideVisual"></div><div class="wside-section"><h4>回答信息</h4><div class="wside-author"><span class="wavatar"><svg class="svg"><use href="#i-user"/></svg></span><div><strong id="wAuthor"></strong><small id="wAuthorBio"></small></div></div><p class="wside-stats" id="wStats"></p></div><div class="wside-section"><h4>回答摘要</h4><p id="wSummary"></p></div><button type="button" class="wb wside-source" id="wRead"><svg class="svg"><use href="#i-book"/></svg><span>原文入口</span><svg class="svg wexternal" viewBox="0 0 24 24"><path d="M13 5h6v6m0-6-9 9M19 13v6H5V5h6"/></svg></button><section class="wside-section discussion-section"><div class="discussion-heading"><h4><svg class="svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-8 8 9 9 0 0 1-3.5-.7L4 20l1.2-4a8 8 0 1 1 14.8-4.5Z"/><path d="M9 11.5h.01m3 0h.01m3 0h.01" stroke-width="2.8"/></svg>相关评论</h4><span class="discussion-demo" title="问题和赞同数为演示数据" id="wCommentStatus">示例 · 高赞</span></div><div id="wComments" class="discussion-list" aria-label="示例高赞评论"></div></section></aside>
 <div class="wcenter"><div class="wquestion"><div class="wzh" id="wQuestionOrigin"><i>知</i><span>知乎问题</span></div><h2 id="wQuestion"></h2><div class="wmeta"><svg class="svg"><use href="#i-user"/></svg><span id="wMetaAuthor"></span><span class="wmeta-sep">│</span><span id="wWords"></span><span class="wmeta-sep">│</span><span id="wDate"></span><span class="mock-pill" title="原文尚未核实，当前为演示">演示数据</span></div></div>
-<div id="sessionTools" hidden><label>视图 <select id="viewMode"><option value="personal">我的探索</option><option value="original">原回答</option></select></label><button class="wb" id="resetSession">重置探索</button></div>
+<div id="rehearsalTools" hidden><label>候选视图 <select id="rehearsalView"><option value="personal">我的探索</option><option value="original">原回答</option></select></label> <button type="button" class="wb" id="rehearsalLocate">定位选中</button> <button type="button" class="wb" id="rehearsalAsk" hidden>Mock 追问：咖啡因</button></div><div id="sessionTools" hidden><label>视图 <select id="viewMode"><option value="personal">我的探索</option><option value="original">原回答</option></select></label><button class="wb" id="resetSession">重置探索</button></div>
 <div class="wstage" id="wStage"><div class="wstage-head"><h3><svg class="svg"><use href="#i-spark"/></svg><span id="wCanvasTitle"></span></h3><p id="wCanvasSub"></p></div><div class="wgraph" id="wGraph" aria-label="可拖动的知识导图"><svg class="wlinks" id="wLinks" viewBox="0 0 100 100" preserveAspectRatio="none"><ellipse cx="50" cy="48" rx="29" ry="36" fill="none" stroke="var(--primary)" opacity=".10" stroke-dasharray="1 1" stroke-width=".25"/></svg><div class="wroot" id="wRoot"></div><div id="wNodes"></div></div><div class="wlegend"><span><i></i>当前选中</span><span><i></i>相关知识点</span><span><i></i>知识关联</span></div><div class="wgesture-hint">拖动空白平移 · 滚轮缩放</div><div class="wzoom"><button type="button" class="wb " id="wReset" title="重置视图" aria-label="重置视图">⛶</button><button type="button" class="wb " id="wMinus" title="缩小画布" aria-label="缩小画布">−</button><output id="wPercent">100%</output><button type="button" class="wb " id="wPlus" title="放大画布" aria-label="放大画布">+</button></div></div></div>
 <aside class="wdetail" id="wDetail"><div class="wdetail-fixed"><div class="whead wnode-head"><div class="wnode-heading"><h3 id="wNodeTitle"></h3><span class="wdetail-head-label">知识节点</span></div><button type="button" class="wb " id="wCloseDetail" aria-label="关闭节点详情"><svg class="svg"><use href="#i-close"/></svg></button></div><div class="wdtabs"><button class="wb on" data-wtab="explain">知识讲解</button><button class="wb" data-wtab="source">原文依据</button><button class="wb" data-wtab="related">相关内容</button></div></div><div class="wdetail-scroll" id="wDetailScroll" tabindex="0" aria-label="知识详情正文"><div id="wDetailContent"></div></div></aside>
 <form class="wask" id="wAsk"><svg class="svg"><use href="#i-spark"/></svg><input id="wInput" required aria-label="继续提问" placeholder="继续提问…"/><button class="wsend" type="submit" aria-label="发送"><svg class="svg"><use href="#i-arrow"/></svg></button></form></div>
@@ -649,7 +650,9 @@ const builtInCards=new Map(['cervical','photography','sleep'].map((id,i)=>[id,ca
 const presets=new Map([...builtInCards].map(([id,card])=>[id+'_cover',card.querySelector('.visual')]));
 homeIds=[...builtInCards.keys()];
 const activeIndex=()=>Math.max(0,homeIds.indexOf(activeId));
-const getCase=id=>id==='sleep'&&SleepExploration.session.view==='personal'&&SleepExploration.graph?SleepExploration.graph:cases.get(id);
+let rehearsal,rehearsalUI;
+const inRehearsal=id=>!!rehearsal&&['cervical','photography','sleep'].includes(id);
+const getCase=id=>inRehearsal(id)?rehearsal.view(id,cases.get(id)):id==='sleep'&&SleepExploration.session.view==='personal'&&SleepExploration.graph?SleepExploration.graph:cases.get(id);
 const seeds=[...builtInCards].map(([id,card])=>({
   id,title:card.querySelector('.article-title').textContent,
   answer:{title:card.querySelector('.article-title').textContent,
@@ -814,6 +817,10 @@ function wArticleRender() {
   q('#wQuestionOrigin i').textContent=a.internal?'例':'知';
   q('#wSideOrigin span').textContent=a.internal?'内部教学案例':'来自知乎回答';
   q('#wQuestionOrigin span').textContent=a.internal?'虚构学习问题':'知乎问题';
+  if(inRehearsal(wi)){
+    q('#wSideOrigin span').textContent='候选内容 · 待核验';
+    q('#wQuestionOrigin span').textContent=a.topicKind==='article'?'候选文章主题':'候选知乎问题';
+  }
   q('#wCommentStatus').textContent=a.internal?'模拟评论':a.demo?'示例 · 高赞':'';
   q('#wRead span').textContent=a.internal?'来源说明':'原文入口';
   q('#wSideTitle').textContent=a.question;
@@ -1114,7 +1121,9 @@ function sleepRenderComments(){renderDiscussion(q('#sleepComments'),getCase(wi).
 function sleepSyncPlan(){qa('[data-sleep-plan]').forEach(b=>{b.classList.toggle('on',b.dataset.sleepPlan===sleepPlan);b.setAttribute('aria-pressed',String(b.dataset.sleepPlan===sleepPlan))})}
 function sleepOpenSource(){openAnswer(getCase(wi),'#sleepSourceDialog')}
 const playerHost=q('#caffeineViewport');
+let closeRehearsalPlayer;
 function closeCaffeine(){
+  closeRehearsalPlayer?.();closeRehearsalPlayer=undefined;
   playerHost.replaceChildren();
   q('#caffeineCenter').hidden=true;
   q('#sleepPage').classList.remove('is-caffeine');
@@ -1128,6 +1137,19 @@ function openCaffeine(){
   q('#sleepExplanation').textContent='观察紫色腺苷与黄色咖啡因如何结合受体。';
   q('#sleepPoints').replaceChildren(...['咖啡因可结合空出的受体。','未结合的腺苷仍然存在。','咖啡因不能代替睡眠。'].map(t=>{const li=document.createElement('li');li.textContent=t;return li;}));
   q('#sleepInput').placeholder='继续提问：例如「咖啡因会消除腺苷吗？」';
+  if(inRehearsal(wi)){
+    closeRehearsalPlayer=rehearsalUI.mountCaffeinePlayer(playerHost,{
+      onState(state){
+        q('#sleepPhase').textContent=state.type==='ready'?'动画已就绪':'正在加载动画';
+        if(state.type==='fallback'){
+          sleepClose();
+          wNotice('动画载入失败，已返回带来源的图文讲解。');
+        }
+      },
+      onStep(step){q('#sleepPhase').textContent='第 '+(step.index+1)+' 幕 / 共 4 幕';q('#sleepPhaseTitle').textContent=step.title;q('#sleepExplanation').textContent=step.text;}
+    });
+    return;
+  }
   const frame=document.createElement('iframe');
   frame.title='腺苷与咖啡因的四幕动画播放器';
   frame.src='./assets/motion-lab.html?view=player';
@@ -1172,6 +1194,17 @@ function wRenderDetail() {
         area.append(make('h4',question),make('p',(exploration.sources[patch.source]||'定位已有节点')+' · Mock · '+patch.text));
         if(patch.type==='supplement'){const b=make('button','补充观点原文 · 尚未接入','wb');b.onclick=wOpenSource;area.append(b);}
       }
+    }
+  }
+  if(inRehearsal(wi)){
+    area.append(make('p',node.kind==='extension'?'AI 补充 · 受控 Mock':'候选内容 · 来源待核验'));
+    const children=[...data.allByNode.values()].filter(item=>item.parents?.includes(wn));
+    if(children.length&&wt==='explain'){
+      const open=rehearsal.state(wi).expanded.includes(wn);
+      const b=make('button',open?'折叠下级':'展开下级','waction');
+      b.type='button';b.setAttribute('aria-expanded',String(open));
+      b.onclick=()=>{const view=snapshot();rehearsal.toggle(wi,wn);renderRehearsal(view,wn);};
+      area.append(b);
     }
   }
   if(wt==='source'){
@@ -1239,14 +1272,14 @@ function wGraph(){
   const container=q('#wNodes'),links=q('#wLinks');container.replaceChildren();
   links.querySelectorAll('line,path').forEach(e=>e.remove());
   const nodes=data.nodes;
-  const initialCount=cases.get(wi).nodes.length;
+  const initialCount=inRehearsal(wi)?nodes.filter(n=>!n.parents.length).length:cases.get(wi).nodes.length;
   wPositions=initialCount===4?[[22,19],[78,19],[22,77],[78,77]]:
     initialCount===5?[[22,17],[78,17],[18,49],[82,49],[50,83]]:
     nodes.map((_,i)=>[50+34*Math.cos(2*Math.PI*i/nodes.length-Math.PI/2),48+36*Math.sin(2*Math.PI*i/nodes.length-Math.PI/2)]);
   wRootPos=[50,48];
   const iconIds=['i-user','i-cube','i-book','i-spark','i-link'];
   nodes.forEach((node,i)=>{
-    const edge=document.createElementNS('http://www.w3.org/2000/svg','path');edge.dataset.edge=node.id;if(!node.source)links.append(edge);
+    const edge=document.createElementNS('http://www.w3.org/2000/svg','path');edge.dataset.edge=node.id;if(!node.source&&(!inRehearsal(wi)||!node.parents.length))links.append(edge);
     const b=document.createElement('button');b.type='button';b.className='wnode';b.dataset.nodeId=node.id;b.dataset.source=node.source||'initial';b.dataset.windex=i;
     b.innerHTML='<span class="wnode-icon">'+wIcon(iconIds[i%iconIds.length])+'</span><span><strong></strong><small></small></span>';
     b.querySelector('strong').textContent=node.title;b.querySelector('small').textContent=node.label;b.onclick=()=>wSelect(node.id);container.append(b);
@@ -1279,16 +1312,18 @@ function closeDrawer(){
 }
 const exploration=SleepExploration;
 let drawingSession=false,saveTimer;
-const isSleep=()=>wi==='sleep'&&!!exploration.graph;
+const isSleep=()=>wi==='sleep'&&!!exploration.graph&&!inRehearsal(wi);
 function snapshot(){
   return {node:wn,tab:wt,x:wPanX,y:wPanY,zoom:wz,root:wRootPos,positions:Object.fromEntries(getCase(wi).nodes.map((n,i)=>[n.id,wPositions[i]]))};
 }
 function persist(){
-  if(!isSleep()||drawingSession)return;
+  if(drawingSession||q('#workbench').hidden)return;
+  if(inRehearsal(wi)){const state=rehearsal.state(wi),current=snapshot();state.canvas={...current,positions:{...state.canvas.positions,...current.positions}};rehearsal.persist();return;}
+  if(!isSleep())return;
   exploration.session.canvas[exploration.session.view]=snapshot();
   if(!exploration.save())wNotice('浏览器存储不可用，本次探索仅在当前页面保留。');
 }
-function later(){if(!drawingSession&&isSleep()){clearTimeout(saveTimer);saveTimer=setTimeout(persist,120);}}
+function later(){if(!drawingSession&&(isSleep()||inRehearsal(wi))){clearTimeout(saveTimer);saveTimer=setTimeout(persist,120);}}
 window.addEventListener('pagehide',persist);
 function freePosition(used,target){
   const W=Math.max(240,wGraphEl.clientWidth),H=Math.max(240,wGraphEl.clientHeight);
@@ -1344,6 +1379,56 @@ function askSleep(question){
 }
 
 
+function renderRehearsal(view={},selected){
+  drawingSession=true;
+  try{
+    wGraph();
+    const data=getCase(wi);
+    const W=Math.max(240,wGraphEl.clientWidth),H=Math.max(240,wGraphEl.clientHeight);
+    const toPoint=([x,y])=>({x:(x-50)*W/100,y:(y-48)*H/100});
+    const toPosition=({x,y})=>[50+x/W*100,48+y/H*100];
+    const valid=p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite);
+    if(valid(view.root))wRootPos=view.root;
+    const rootSize=q('#wRoot');const root={...toPoint(wRootPos),w:rootSize.offsetWidth,h:rootSize.offsetHeight};
+    const occupied=new Map([['root',root]]);
+    const buttons=qa('.wnode');
+    for(const [i,node] of data.nodes.entries()){
+      const size={w:buttons[i].offsetWidth,h:buttons[i].offsetHeight};
+      const old=view.positions?.[node.id]??rehearsal.state(wi).canvas.positions?.[node.id];
+      const parents=data.relations.filter(e=>e.to===node.id).map(e=>occupied.get(e.from)).filter(Boolean);
+      const segments=data.relations.filter(e=>occupied.has(e.from)&&occupied.has(e.to))
+        .map(e=>rehearsalUI.edgePoints(occupied.get(e.from),occupied.get(e.to)));
+      const pos=valid(old)?old:!node.parents.length?wPositions[i]:
+        toPosition(rehearsalUI.nextPosition(size,parents.length?parents:[root],[...occupied.values()],segments,-1,0,node.kind==='extension'));
+      wPositions[i]=pos;occupied.set(node.id,{...size,...toPoint(pos)});
+    }
+    wPanX=Number.isFinite(view.x)?view.x:0;wPanY=Number.isFinite(view.y)?view.y:0;
+    wz=Number.isFinite(view.zoom)?Math.min(3,Math.max(.35,view.zoom)):1;
+    wApplyTransform();
+    const target=selected||view.node;
+    wSelect(data.byNode.has(target)?target:data.entry);
+    q('#rehearsalView').value=rehearsal.state(wi).view;
+  }finally{drawingSession=false;}
+  persist();
+}
+q('#rehearsalView').onchange=e=>{
+  const current=snapshot();rehearsal.state(wi).view=e.target.value;renderRehearsal(current);
+};
+q('#rehearsalLocate').onclick=()=>{
+  const i=getCase(wi).nodes.findIndex(node=>node.id===wn);
+  if(i<0)return;
+  const [x,y]=wPositions[i];wPanX=(50-x)*wGraphEl.clientWidth*wz/100;wPanY=(50-y)*wGraphEl.clientHeight*wz/100;
+  wApplyTransform();persist();
+};
+q('#rehearsalAsk').onclick=async()=>{
+  const id=wi,view=snapshot();
+  const result=await rehearsal.ask(id,cases.get(id),'caffeine-demo');
+  if(wi!==id||q('#workbench').hidden)return;
+  if(!result||result.type==='reject'){wNotice('Mock 补丁未通过校验。');return;}
+  renderRehearsal(view,result.node?.id||result.target);
+  wNotice(result.type==='locate'?'Mock · 已定位已有节点':'Mock · 已新增咖啡因知识节点');
+};
+
 function wOpen(id){
   const data=getCase(id);if(!data)return;
   if(id!=='cervical')xReleaseParked();
@@ -1351,6 +1436,13 @@ function wOpen(id){
   wi=id;document.body.classList.add('workspace');q('#workbench').hidden=false;
   if(id==='cervical')xPrefetch();
   q('#wDrawer').hidden=true;drawerTrigger=null;q('#sessionTools').hidden=!isSleep();
+  q('#rehearsalTools').hidden=!inRehearsal(id);
+  if(inRehearsal(id)){
+    q('#rehearsalAsk').hidden=id!=='sleep';
+    renderRehearsal(rehearsal.state(id).canvas);
+    q('#wInput').placeholder='联调预演 · 输入保留草稿，Mock 请使用明确的演示按钮';
+    window.scrollTo(0,0);return;
+  }
   if(isSleep()){q('#wInput').value=canvasVisits.get(id)?.draft||'';showSession(exploration.session.canvas[exploration.session.view]);window.scrollTo(0,0);return;}wGraph();
   const visit=canvasVisits.get(id);
   q('#wInput').value=visit?.draft||'';
@@ -1387,10 +1479,18 @@ for(const button of [q('#wProfile'),q('#wExamples'),...qa('[data-product-profile
   button.onclick=()=>{drawerTrigger=button;wDrawer(button.id!=='wExamples');q('#wDrawerClose').focus();};
 }
 for(const panel of qa('.explore-source,.explore-detail'))panel.tabIndex=0;
-q('#wRead').onclick=wOpenSource;q('#wSourceClose').onclick=()=>q('#wSourceDialog').close();q('#wSourceOk').onclick=()=>q('#wSourceDialog').close();q('#wTheme').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');q('#wCloseDetail').onclick=()=>{q('#wDetail').hidden=true;q('#wBody').classList.add('nodetail')};qa('[data-wtab]').forEach(b=>b.onclick=()=>wTab(b.dataset.wtab));q('#wPlus').onclick=()=>wZoom(wz+.15);q('#wMinus').onclick=()=>wZoom(wz-.15);q('#wReset').onclick=wResetView;q('#wSave').onclick=()=>{if(saved.includes(wi))saved=saved.filter(i=>i!==wi);else saved.push(wi);KnowledgeCases.save(saved);wSaveLabel();if(!q('#wDrawer').hidden&&q('#wDrawerTitle').textContent==='个人中心 · 我的收藏')wDrawer(true)};q('#wAsk').onsubmit=e=>{e.preventDefault();if(isSleep()&&q('#wInput').value.trim()){askSleep(q('#wInput').value.trim());return;}if(q('#wInput').value.trim())wNotice('已输入问题。本轮为界面原型，尚未接入 AI 问答。')};
+q('#wRead').onclick=wOpenSource;q('#wSourceClose').onclick=()=>q('#wSourceDialog').close();q('#wSourceOk').onclick=()=>q('#wSourceDialog').close();q('#wTheme').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');q('#wCloseDetail').onclick=()=>{q('#wDetail').hidden=true;q('#wBody').classList.add('nodetail')};qa('[data-wtab]').forEach(b=>b.onclick=()=>wTab(b.dataset.wtab));q('#wPlus').onclick=()=>wZoom(wz+.15);q('#wMinus').onclick=()=>wZoom(wz-.15);q('#wReset').onclick=wResetView;q('#wSave').onclick=()=>{if(saved.includes(wi))saved=saved.filter(i=>i!==wi);else saved.push(wi);KnowledgeCases.save(saved);wSaveLabel();if(!q('#wDrawer').hidden&&q('#wDrawerTitle').textContent==='个人中心 · 我的收藏')wDrawer(true)};q('#wAsk').onsubmit=e=>{e.preventDefault();if(inRehearsal(wi)){wNotice('已保留输入。预演只执行明确标记的 Mock 操作。');return;}if(isSleep()&&q('#wInput').value.trim()){askSleep(q('#wInput').value.trim());return;}if(q('#wInput').value.trim())wNotice('已输入问题。本轮为界面原型，尚未接入 AI 问答。')};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!q('#wDrawer').hidden){closeDrawer();return}if(document.body.classList.contains('sleep-active')){if(e.key==='Escape'&&!q('#sleepSourceDialog').open)sleepClose();return}if(document.body.classList.contains('spatial')){if(e.key==='Escape'&&!q('#wSourceDialog').open&&!q('#structure-dialog')?.open)xClose();return}if(document.body.classList.contains('workspace')){if(e.key==='Escape'&&!q('#wSourceDialog').open)q('#wDrawer').hidden=true;return}if(e.target.closest('input,textarea,[contenteditable]'))return;if(e.key==='ArrowLeft'){e.preventDefault();go(activeIndex()-1)}if(e.key==='ArrowRight'){e.preventDefault();go(activeIndex()+1)}});window.addEventListener('resize',()=>layout(false));window.addEventListener('load',()=>layout(false));requestAnimationFrame(()=>layout(false));
 // Load the public rail and allow an explicit preview of available or internal cases.
-const ready=KnowledgeCases.load(seeds).then(records=>{
+const ready=KnowledgeCases.load(seeds).then(async records=>{
+  if(new URLSearchParams(location.search).get('preview')==='integration'){
+    try{
+      rehearsalUI=await import('./cases/integration-rehearsal.mjs');
+      rehearsal=await rehearsalUI.createRehearsal();
+      q('.brand-tagline').textContent='候选案例 · 前端集成预演';
+      document.title='知识回响 · 本地前端集成预演';
+    }catch(error){console.error(error);wNotice('无法加载预演配置，当前显示正式基线。');}
+  }
   cases=new Map(records.map(data=>[data.id,data]));if(cases.has('sleep'))exploration.init(cases.get('sleep'));
   homeIds=records.filter(data=>!data.internal).map(data=>data.id);
   if(!homeIds.includes(activeId))activeId=homeIds[0];
