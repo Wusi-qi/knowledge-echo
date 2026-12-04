@@ -1,0 +1,9 @@
+.aperture-views{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:8px;margin:10px 0}
+.aperture-views figure{min-width:0;margin:0;border:1px solid var(--line);border-radius:11px;overflow:hidden;display:grid;grid-template-rows:1fr auto;justify-items:center;align-items:center}
+.aperture-lens{background:radial-gradient(ellipse,#efe4ff,#d6c6ed)}
+.aperture-photo{background:#211a30}
+.aperture-views figcaption{box-sizing:border-box;width:100%;padding:4px 2px;text-align:center;background:#302445;color:#f7f0ff;font-size:10px}
+.aperture-experiment .aperture-views svg{margin:0}
+.aperture-experiment .aperture-lens svg{max-width:156px}
+.aperture-photo svg{aspect-ratio:268/166}
+.aperture-experiment output{font-variant-numeric:tabular-nums}
