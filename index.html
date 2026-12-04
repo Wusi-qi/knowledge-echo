@@ -550,6 +550,20 @@ html[data-theme="dark"] .explore-shell .explore-ask{background:#1e1e41}
 @media(prefers-reduced-motion:reduce){.node-arrive{animation:none}}
 </style><link rel="stylesheet" href="./assets/photo-aperture.css">
 <style>#rehearsalTools{font-size:12px;color:var(--muted)} #rehearsalTools select{font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:4px}</style>
+<style>
+#wStage[data-rehearsal]{display:grid;grid-template-rows:auto minmax(0,1fr);padding-bottom:46px}
+#wStage[data-rehearsal] .wstage-head{position:relative;inset:auto;padding:15px 18px 11px;background:var(--surface);border-bottom:1px solid var(--line)}
+#wStage[data-rehearsal] .wstage-head p{margin-bottom:0}
+#wStage[data-rehearsal] .wgraph{position:relative;inset:auto;min-height:0;overflow:clip}
+#wStage[data-rehearsal] .wnode[data-context=far]:not(:hover,:focus-visible,.on){background:color-mix(in srgb,var(--surface) 88%,var(--primary) 12%);border-color:var(--line);box-shadow:none}
+#wStage[data-rehearsal] .wnode[data-context=far]:not(:hover,:focus-visible,.on) strong{color:color-mix(in srgb,var(--text) 72%,var(--muted) 28%)}
+#wStage[data-rehearsal] .wnode[data-context=far]:not(:hover,:focus-visible,.on) .wnode-icon{opacity:.63}
+#wStage[data-rehearsal] .wnode:hover{z-index:2}
+#wStage[data-rehearsal] .wnode.on{z-index:3}
+#wStage[data-rehearsal] .wnode:focus-visible{z-index:4}
+#wStage[data-rehearsal] .wlinks path[data-context=far]{opacity:.25}
+@media(min-width:1101px){#wStage[data-rehearsal] .wstage-head{padding-right:160px}}
+</style>
 </head>
 <body>
 <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><defs>
@@ -848,6 +862,20 @@ const wStage=q('#wStage'),wGraphEl=q('#wGraph');
 function wApplyTransform(){wGraphEl.style.setProperty('--z',String(wz));q('#wPercent').textContent=Math.round(wz*100)+'%';wDrawLinks()}
 function wZoom(n,clientX,clientY){const next=Math.max(.35,Math.min(3,n));if(next===wz)return;const rect=wGraphEl.getBoundingClientRect();const x=Number.isFinite(clientX)?clientX:rect.left+rect.width/2,y=Number.isFinite(clientY)?clientY:rect.top+rect.height/2;const ratio=next/wz;wPanX+=(x-(rect.left+rect.width/2)-wPanX)*(1-ratio);wPanY+=(y-(rect.top+rect.height/2)-wPanY)*(1-ratio);wz=next;wApplyTransform()}
 function wResetView(){wPanX=0;wPanY=0;wz=1;wApplyTransform()}
+function setRehearsalFocus(data,id){
+  const near=new Set([id]);
+  for(const {from,to} of data.relations){
+    if(from===id)near.add(to);
+    if(to===id)near.add(from);
+  }
+  for(const card of qa('.wnode'))card.dataset.context=near.has(card.dataset.nodeId)?'near':'far';
+  for(const path of qa('#wLinks [data-edge]'))path.dataset.context=near.has(path.dataset.edge)?'near':'far';
+  for(const path of qa('#wLinks [data-relation]')){
+    const {from,to}=data.relations[Number(path.dataset.relation)];
+    path.dataset.context=near.has(from)&&near.has(to)?'near':'far';
+    path.classList.toggle('on',from===id||to===id);
+  }
+}
 function wDrawLinks(){later();const svg=q('#wLinks'),root=q('#wRoot'),W=wGraphEl.clientWidth,H=wGraphEl.clientHeight;if(!W||!H||!wPositions.length)return;svg.setAttribute('viewBox','0 0 '+W+' '+H);
 const screen=p=>[Math.round(W/2+(p[0]/100*W-W/2)*wz+wPanX),Math.round(H/2+(p[1]/100*H-H/2)*wz+wPanY)];
 const place=(el,p)=>{const [x,y]=screen(p);el.style.left=Math.round(x-el.offsetWidth/2)+'px';el.style.top=Math.round(y-el.offsetHeight/2)+'px';return [x,y]};
@@ -863,7 +891,7 @@ for(const path of svg.querySelectorAll('[data-relation]')){
 if(window.ResizeObserver)new ResizeObserver(()=>wDrawLinks()).observe(wGraphEl);
 if(document.fonts)document.fonts.ready.then(()=>wDrawLinks());
 wStage.addEventListener('wheel',e=>{if(e.target.closest('.wzoom'))return;e.preventDefault();const delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?window.innerHeight:1);wZoom(wz*Math.exp(-Math.max(-350,Math.min(350,delta))*.0017),e.clientX,e.clientY)},{passive:false});
-wStage.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button!==0||e.target.closest('.wzoom,.wlegend'))return;const node=e.target.closest('.wnode'),root=e.target.closest('.wroot');const index=node?Number(node.dataset.windex):-1;const pos=root?wRootPos:node?wPositions[index]:null;wGesture={id:e.pointerId,x:e.clientX,y:e.clientY,px:wPanX,py:wPanY,index,root:!!root,pos:pos?pos.slice():null,moved:false};wStage.setPointerCapture(e.pointerId);e.preventDefault()});
+wStage.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button!==0||e.target.closest('.wzoom,.wlegend')||inRehearsal(wi)&&!wGraphEl.contains(e.target))return;const node=e.target.closest('.wnode'),root=e.target.closest('.wroot');const index=node?Number(node.dataset.windex):-1;const pos=root?wRootPos:node?wPositions[index]:null;wGesture={id:e.pointerId,x:e.clientX,y:e.clientY,px:wPanX,py:wPanY,index,root:!!root,pos:pos?pos.slice():null,moved:false};wStage.setPointerCapture(e.pointerId);e.preventDefault()});
 wStage.addEventListener('pointermove',e=>{const g=wGesture;if(!g||g.id!==e.pointerId)return;const dx=e.clientX-g.x,dy=e.clientY-g.y;if(!g.moved&&Math.hypot(dx,dy)<5)return;g.moved=true;wStage.classList.add('panning');if(g.pos){const next=[g.pos[0]+dx/(Math.max(1,wGraphEl.clientWidth)*wz)*100,g.pos[1]+dy/(Math.max(1,wGraphEl.clientHeight)*wz)*100];if(g.root)wRootPos=next;else wPositions[g.index]=next;wDrawLinks()}else{wPanX=g.px+dx;wPanY=g.py+dy;wApplyTransform()}});
 function wEndGesture(e,cancel=false){const g=wGesture;if(!g||g.id!==e.pointerId)return;wGesture=null;wStage.classList.remove('panning');if(wStage.hasPointerCapture(e.pointerId))wStage.releasePointerCapture(e.pointerId);if(!cancel&&!g.moved&&g.index>=0)wSelect(getCase(wi).nodes[g.index]?.id);if(g.moved||g.index>=0){wSkipClick=true;clearTimeout(wClickTimer);wClickTimer=setTimeout(()=>wSkipClick=false,120)}}
 wStage.addEventListener('pointerup',e=>wEndGesture(e));wStage.addEventListener('pointercancel',e=>wEndGesture(e,true));wStage.addEventListener('lostpointercapture',e=>wEndGesture(e,true));wStage.addEventListener('click',e=>{if(wSkipClick){e.preventDefault();e.stopImmediatePropagation();wSkipClick=false}},true);
@@ -874,6 +902,7 @@ function wSelect(id,commentIndex=-1){
   const data=getCase(wi);if(!data.byNode.has(id)) return;
   wn=id;wActiveComment=commentIndex;wRenderComments();
   for(const b of qa('.wnode')){const on=b.dataset.nodeId===id;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));}
+  if(inRehearsal(wi))setRehearsalFocus(data,id);
   const question=data.questions.find(item=>item.nodeId===id)||data.questions[0];
   q('#wInput').placeholder=question?'继续提问：例如「'+question.text+'」':'继续提问';
   wShowDetail();wDrawLinks();wTab('explain');
@@ -1437,6 +1466,7 @@ function wOpen(id){
   if(id==='cervical')xPrefetch();
   q('#wDrawer').hidden=true;drawerTrigger=null;q('#sessionTools').hidden=!isSleep();
   q('#rehearsalTools').hidden=!inRehearsal(id);
+  wStage.toggleAttribute('data-rehearsal',inRehearsal(id));
   if(inRehearsal(id)){
     q('#rehearsalAsk').hidden=id!=='sleep';
     renderRehearsal(rehearsal.state(id).canvas);
