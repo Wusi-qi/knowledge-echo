@@ -18,7 +18,36 @@
         "正式画布侧栏",
         "可选封面或插图"
       ],
-      "boundary": "正式画布目前读取固定文案。通用图片块与逐段引文仍需适配。"
+      "boundary": "标题、段落、来源引用可跨案例复用；当前图片只解析内置 preset。",
+      "capabilityAudit": {
+        "expression": [
+          "explanation",
+          "evidence",
+          "static_visual"
+        ],
+        "eligible": "定义、条件、例子与原文片段",
+        "excluded": "需要实际操作或验证量化关系",
+        "scope": "cross_case",
+        "presentation": {
+          "type": "article"
+        },
+        "requiredCatalogAssetIds": [],
+        "embeddedAssets": [
+          "可选内置 preset：cervical_cover、photography_cover、sleep_cover"
+        ],
+        "actions": [
+          "阅读标题与段落",
+          "查看依据及关联节点"
+        ],
+        "dynamicNode": {
+          "current": "plain_text",
+          "eligibleForPilot": true
+        },
+        "fallback": {
+          "current": "跳过不可识别图片；缺少段落时用描述。动态节点现只渲染 text",
+          "proposed": "retain_article"
+        }
+      }
     },
     {
       "id": "object-interaction",
@@ -35,7 +64,45 @@
         "Motion Lab 的 SVG 角色、受体、膜与特效"
       ],
       "boundary": "正式播放器复用固定四幕动画。角色外形是教学隐喻。",
-      "schemaComponent": "receptor_competition_v1"
+      "schemaComponent": "receptor_competition_v1",
+      "capabilityAudit": {
+        "expression": [
+          "qualitative_process",
+          "binding_sequence"
+        ],
+        "eligible": "咖啡因与腺苷受体的固定四幕",
+        "excluded": "其他受体、剂量拟合、任意机制脚本",
+        "scope": "fixed_topic_sleep",
+        "presentation": {
+          "type": "interactive_2d",
+          "component": "receptor_competition_v1",
+          "allowedModes": [
+            "caffeine"
+          ]
+        },
+        "requiredCatalogAssetIds": [],
+        "embeddedAssets": [
+          "assets/motion-lab.html?view=player",
+          "assets/motion-lab/visual-assets.js",
+          "assets/motion-lab/scene-animation.js"
+        ],
+        "actions": [
+          "播放",
+          "暂停",
+          "跳转",
+          "章节",
+          "倍速",
+          "重播"
+        ],
+        "dynamicNode": {
+          "current": "article_only",
+          "eligibleForPilot": true
+        },
+        "fallback": {
+          "current": "类型或模式错误留图文；播放器故障尚无显式就绪超时回退",
+          "proposed": "retain_article"
+        }
+      }
     },
     {
       "id": "causal-mechanism",
@@ -68,7 +135,44 @@
       "assets": [
         "睡眠页 SVG、固定曲线与阶段"
       ],
-      "boundary": "仅支持睡眠预设，时间或曲线公式不由数据任意配置。"
+      "boundary": "仅支持睡眠预设，时间或曲线公式不由数据任意配置。",
+      "capabilityAudit": {
+        "expression": [
+          "qualitative_time_series",
+          "regime_comparison"
+        ],
+        "eligible": "睡眠压力、昼夜节律、双曲线和午睡对照",
+        "excluded": "临床预测、任意时间序列或公式",
+        "scope": "fixed_topic_sleep",
+        "presentation": {
+          "type": "interactive_2d",
+          "component": "sleep_timeline_v1",
+          "allowedModes": [
+            "pressure",
+            "rhythm",
+            "both"
+          ]
+        },
+        "requiredCatalogAssetIds": [],
+        "embeddedAssets": [
+          "index.html 内联睡眠 SVG、阶段及曲线"
+        ],
+        "actions": [
+          "拖动时间轴",
+          "播放和暂停",
+          "跳段",
+          "切换预设",
+          "午睡对照"
+        ],
+        "dynamicNode": {
+          "current": "article_only",
+          "eligibleForPilot": false
+        },
+        "fallback": {
+          "current": "非法 mode 留图文；独立 SVG，无外部 GLB",
+          "proposed": "retain_article"
+        }
+      }
     },
     {
       "id": "branching-dialogue",
@@ -117,7 +221,40 @@
       "assets": [
         "内联 SVG 和预制参数档位"
       ],
-      "boundary": "参数互相独立；暂无曝光联动模拟。"
+      "boundary": "参数互相独立；暂无曝光联动模拟。",
+      "capabilityAudit": {
+        "expression": [
+          "single_parameter_cause_effect"
+        ],
+        "eligible": "景深、同速运动的拖影、ISO 噪点趋势",
+        "excluded": "实际光圈孔径、联动曝光、绝对画质评分",
+        "scope": "fixed_topic_photography",
+        "presentation": {
+          "type": "interactive_2d",
+          "component": "photo_mini_v1",
+          "allowedModes": [
+            "aperture",
+            "shutter",
+            "iso"
+          ]
+        },
+        "requiredCatalogAssetIds": [],
+        "embeddedAssets": [
+          "index.html 内联 SVG 和固定档位"
+        ],
+        "actions": [
+          "拖单个参数滑块",
+          "读档位与定性解释"
+        ],
+        "dynamicNode": {
+          "current": "article_only",
+          "eligibleForPilot": false
+        },
+        "fallback": {
+          "current": "非法 mode 留图文；图表内联",
+          "proposed": "retain_article"
+        }
+      }
     },
     {
       "id": "spatial-route",
@@ -152,7 +289,58 @@
         "cervical_segment_demo",
         "cervical_exploded_demo"
       ],
-      "boundary": "组件的展品子模式，仅开放颈椎预设及已验证拆解网格。"
+      "boundary": "组件的展品子模式，仅开放颈椎预设及已验证拆解网格。",
+      "capabilityAudit": {
+        "expression": [
+          "spatial_anatomy"
+        ],
+        "eligible": "颈椎局部与拆解",
+        "excluded": "诊断、肌群或上肢路径",
+        "scope": "fixed_case_cervical",
+        "presentation": {
+          "type": "scene_3d",
+          "component": "cervical_discussion_v1",
+          "allowedModes": [],
+          "requiredConfigKeys": [
+            "defaultSpeaker",
+            "speakers",
+            "topics",
+            "exhibit"
+          ],
+          "subview": "exhibit"
+        },
+        "requiredCatalogAssetIds": [
+          "author_tripo",
+          "commenter_a_tripo",
+          "commenter_b_tripo",
+          "discussion_table_tripo",
+          "chair_tripo",
+          "commenter_stool_tripo",
+          "plant_tripo",
+          "cervical_spine_demo",
+          "cervical_segment_demo",
+          "cervical_exploded_demo"
+        ],
+        "embeddedAssets": [
+          "assets/scene-lab/default-config.json",
+          "assets/scene-lab/cervical-discussion.json",
+          "程序化书本、房间和展板"
+        ],
+        "actions": [
+          "局部和拆解",
+          "旋转缩放",
+          "显隐高亮",
+          "复位"
+        ],
+        "dynamicNode": {
+          "current": "article_only",
+          "eligibleForPilot": false
+        },
+        "fallback": {
+          "current": "正式入口限颈椎；加载失败保留提示或场景占位，结构面板提示失败，节点仍有图文",
+          "proposed": "retain_article"
+        }
+      }
     },
     {
       "id": "scenario-3d",
@@ -171,7 +359,56 @@
         "8 个主场景 GLB",
         "Scene Lab 共用场景与板面模块"
       ],
-      "boundary": "房间、舞台、GLB 槽位与动画固定，正式页已接通颈椎预设。"
+      "boundary": "房间、舞台、GLB 槽位与动画固定，正式页已接通颈椎预设。",
+      "capabilityAudit": {
+        "expression": [
+          "preset_scene_discussion"
+        ],
+        "eligible": "颈椎预设情境、展品入口",
+        "excluded": "通用角色编排、自由剧本或非颈椎案例",
+        "scope": "fixed_case_cervical",
+        "presentation": {
+          "type": "scene_3d",
+          "component": "cervical_discussion_v1",
+          "allowedModes": [],
+          "requiredConfigKeys": [
+            "defaultSpeaker",
+            "speakers",
+            "topics",
+            "exhibit"
+          ],
+          "subview": "scene"
+        },
+        "requiredCatalogAssetIds": [
+          "author_tripo",
+          "commenter_a_tripo",
+          "commenter_b_tripo",
+          "discussion_table_tripo",
+          "chair_tripo",
+          "commenter_stool_tripo",
+          "plant_tripo",
+          "cervical_spine_demo"
+        ],
+        "embeddedAssets": [
+          "assets/scene-lab/default-config.json",
+          "assets/scene-lab/cervical-discussion.json",
+          "程序化书本、房间和展板"
+        ],
+        "actions": [
+          "开书",
+          "切换人物与话题",
+          "旋转缩放",
+          "打开结构观察"
+        ],
+        "dynamicNode": {
+          "current": "article_only",
+          "eligibleForPilot": false
+        },
+        "fallback": {
+          "current": "正式入口限颈椎；加载失败保留提示或场景占位，结构面板提示失败，节点仍有图文",
+          "proposed": "retain_article"
+        }
+      }
     }
   ]
 }
