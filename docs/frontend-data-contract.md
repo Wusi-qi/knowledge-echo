@@ -1,6 +1,6 @@
 # 知识回响前端数据契约
 
-审计基线为 [PR #3 的 `8282f5c`](https://github.com/Wusi-qi/knowledge-echo/commit/8282f5c)。「现状」对应这份代码，「v1」是联调提案。正式页面当前仍使用内置案例和场景 JSON。下列文件可用于后端生成和校验，接入页面需要新增适配器。
+审计基线为 [PR #3 的 `8282f5c`](https://github.com/Wusi-qi/knowledge-echo/commit/8282f5c)。本文保留从静态页面迁移到 v1 契约的审计记录；其中「现状」描述的是该历史基线，不是最新 `main`。当前正式页面的数据读取方式见 [正式案例的数据流](case-driven-rendering.md)。
 
 | 联调文件 | 覆盖范围 |
 | --- | --- |

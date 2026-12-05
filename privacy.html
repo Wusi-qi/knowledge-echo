@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>隐私说明 · 知识回响</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./portal.css">
+</head>
+<body>
+  <header class="portal-header">
+    <a class="portal-brand" href="./">知识回响</a>
+    <nav class="portal-nav" aria-label="法律信息导航">
+      <a href="./account.html">账户</a>
+      <a href="./terms.html">使用条款</a>
+    </nav>
+  </header>
+  <main class="portal-main">
+    <article class="legal">
+      <p class="eyebrow">Privacy</p>
+      <h1>隐私说明</h1>
+      <p>更新日期：2026-12-02</p>
+      <h2>我们处理的数据</h2>
+      <ul>
+        <li>账户数据：邮箱、显示名称、密码哈希、邮箱验证与登录会话。</li>
+        <li>产品数据：收藏的稳定案例 ID、知识画布位置、追问记录和节点修改。</li>
+        <li>AI 数据：你提交的问题、案例与节点上下文、模型输出、调用时间、状态和延迟。</li>
+        <li>运行数据：请求 ID、IP 地址、浏览器安全头和使用频率，用于防滥用和故障排查。</li>
+      </ul>
+      <h2>密码与 Cookie</h2>
+      <p>密码使用 scrypt 加盐哈希保存。登录使用 HttpOnly、SameSite=Lax 的会话 Cookie；HTTPS 环境下启用 Secure 属性。服务端只保存会话令牌的 SHA-256 摘要。</p>
+      <h2>AI 服务</h2>
+      <p>启用 AI 追问时，问题与必要的案例上下文会发送给部署方配置的 AI 服务提供方。请勿提交密码、身份证号、病历、联系方式或其他敏感个人信息。</p>
+      <h2>保存期限</h2>
+      <p>账户与同步数据保留至你删除账户。AI 运行记录用于限额、审计与故障排查；生产部署方应在自身合规周期内配置清理任务。</p>
+      <h2>你的选择</h2>
+      <p>你可以退出登录、删除账户，或要求部署方提供数据导出与更正渠道。删除账户会同时删除保存的收藏、探索记录和会话。</p>
+      <h2>上线前配置</h2>
+      <p>本页面提供产品级隐私说明模板，不替代部署主体的法律审查。正式运营方需补充公司主体、联系邮箱、数据处理者清单、跨境传输情况和投诉渠道。</p>
+    </article>
+  </main>
+</body>
+</html>

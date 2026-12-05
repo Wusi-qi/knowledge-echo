@@ -18,7 +18,7 @@
         "正式画布侧栏",
         "可选封面或插图"
       ],
-      "boundary": "标题、段落、来源引用可跨案例复用；当前图片只解析内置 preset。",
+      "boundary": "正式画布已读取 v1 标题、段落及已登记的来源引用。图片目前只解析内置 preset，未核验来源保留降级说明。",
       "capabilityAudit": {
         "expression": [
           "explanation",

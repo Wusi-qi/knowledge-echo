@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>案例库 · 知识回响</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./cases/lab.css">
   <script type="module" src="./cases/lab.js"></script>
 </head>
@@ -25,10 +26,10 @@
     </section>
     <p id="load-status" role="status">正在加载案例库…</p>
     <section id="workspace" class="workspace" aria-label="案例登记表" hidden>
-      <aside class="catalog">
-        <h2>案例登记表</h2>
+      <section class="catalog">
+        <h2 id="catalog-title">案例登记表</h2>
         <nav id="case-list" aria-label="知识案例"></nav>
-      </aside>
+      </section>
       <section id="case-detail" class="detail" aria-label="案例详情" aria-live="polite"></section>
     </section>
     <section id="templates" class="templates" aria-labelledby="template-title" hidden>
