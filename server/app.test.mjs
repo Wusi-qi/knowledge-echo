@@ -77,6 +77,14 @@ before(async () => {
           text: "已有相同概念。",
           sourceRefs: []
         };
+      } else if (question.includes("补充观点")) {
+        result = {
+          type: "supplement",
+          target: currentNode.id,
+          title: "",
+          text: "补充一个仍以当前节点为中心的观点。",
+          sourceRefs: ["teaching-example"]
+        };
       } else if (currentNode.kind === "personal") {
         result = {
           type: "answer",
@@ -345,6 +353,45 @@ test("AI continues across personal nodes and enforces account ownership", async 
   assert.equal(third.payload.patch.type, "answer");
   assert.ok(aiRequests.at(-1).system.includes("继续解释这个新节点"));
 
+  const thirdTurn = {
+    question: "第三轮继续追问",
+    patch: third.payload.patch
+  };
+  await accountA("/api/me/state", {
+    method: "PUT",
+    body: {
+      accountId: accountAId,
+      savedIds: ["sleep"],
+      exploration: {version: 1, caseId: "sleep", view: "personal", turns: [firstTurn, secondTurn, thirdTurn], canvas: {}}
+    }
+  });
+  const fourth = await accountA("/api/ai/explore", {
+    method: "POST",
+    body: {
+      caseId: "sleep",
+      nodeId: personalId,
+      question: "第四轮继续追问",
+      accountId: accountAId
+    }
+  });
+  assert.equal(fourth.response.status, 200);
+  assert.equal(fourth.payload.patch.target, personalId);
+  assert.ok(aiRequests.at(-1).system.includes("第三轮继续追问"));
+
+  const supplement = await accountA("/api/ai/explore", {
+    method: "POST",
+    body: {
+      caseId: "sleep",
+      nodeId: personalId,
+      question: "补充观点",
+      accountId: accountAId
+    }
+  });
+  assert.equal(supplement.response.status, 200);
+  assert.equal(supplement.payload.patch.type, "supplement");
+  assert.equal(supplement.payload.patch.target, personalId);
+  assert.deepEqual(supplement.payload.patch.sourceRefs, ["teaching-example"]);
+
   const duplicate = await accountA("/api/ai/explore", {
     method: "POST",
     body: {
@@ -392,7 +439,7 @@ test("AI continues across personal nodes and enforces account ownership", async 
   assert.equal(mismatchedWrite.payload.error.code, "ACCOUNT_MISMATCH");
   const accountAState = await accountA("/api/me/state");
   assert.deepEqual(accountAState.payload.savedIds, ["sleep"]);
-  assert.equal(accountAState.payload.exploration.turns.length, 2);
+  assert.equal(accountAState.payload.exploration.turns.length, 3);
 });
 
 test("app pages stay frame locked while the same-origin player can be embedded", async () => {
