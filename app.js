@@ -8,6 +8,15 @@
     queueResolve: null
   };
   const mutation = method => !["GET", "HEAD"].includes(String(method || "GET").toUpperCase());
+  const accountScope = user => user?.id ? `user-${user.id}` : "guest";
+
+  function storageScope() {
+    return accountScope(state.user);
+  }
+
+  function storageKey(name) {
+    return `knowledgeEcho.${storageScope()}.${name}.v1`;
+  }
 
   async function request(path, options = {}) {
     const headers = new Headers(options.headers || {});
@@ -45,6 +54,13 @@
   async function refreshSession() {
     try {
       const payload = await request("/api/auth/session");
+      if (state.user?.id !== payload.user?.id) {
+        state.queued = null;
+        clearTimeout(state.queueTimer);
+        state.queueTimer = 0;
+        state.queueResolve?.();
+        state.queueResolve = null;
+      }
       state.user = payload.user;
       window.dispatchEvent(new CustomEvent("knowledge-echo:auth", {detail: {user: state.user}}));
       return state.user;
@@ -68,12 +84,12 @@
   }
 
   async function flushState() {
-    if (!state.user || !state.queued) return null;
+    if (!state.user || !state.queued || state.queued.accountId !== state.user.id) return null;
     clearTimeout(state.queueTimer);
     state.queueTimer = 0;
-    const payload = state.queued;
+    const {accountId, payload} = state.queued;
     state.queued = null;
-    const promise = saveState(payload);
+    const promise = saveState(payload, accountId);
     state.queuePromise = promise;
     try {
       return await promise;
@@ -87,7 +103,7 @@
 
   function queueState(payload) {
     if (!state.user) return Promise.resolve(null);
-    state.queued = payload;
+    state.queued = {accountId: state.user.id, payload};
     clearTimeout(state.queueTimer);
     state.queueResolve?.();
     state.queueResolve = null;
@@ -99,8 +115,12 @@
     });
   }
 
-  async function saveState(payload) {
-    return request("/api/me/state", {method: "PUT", body: payload});
+  async function saveState(payload, expectedUserId = state.user?.id) {
+    if (!expectedUserId || expectedUserId !== state.user?.id) return null;
+    return request("/api/me/state", {
+      method: "PUT",
+      body: {...payload, accountId: expectedUserId}
+    });
   }
 
   async function login(credentials) {
@@ -156,7 +176,12 @@
     logout,
     verifyEmail,
     resetPassword,
-    explore: data => request("/api/ai/explore", {method: "POST", body: data}),
+    explore: data => request("/api/ai/explore", {
+      method: "POST",
+      body: {...data, accountId: state.user?.id || null}
+    }),
+    storageKey,
+    storageScope,
     get user() { return state.user; },
     get config() { return state.config; },
     get authenticated() { return Boolean(state.user); }

@@ -12,6 +12,7 @@ let fakeAiServer;
 let db;
 let baseUrl;
 let tempDir;
+const aiRequests = [];
 
 function client() {
   let cookie = "";
@@ -45,7 +46,54 @@ before(async () => {
       body += chunk;
     });
     request.on("end", () => {
-      const locate = body.includes("定位");
+      const payload = JSON.parse(body);
+      const system = payload.input?.[0]?.content?.[0]?.text || "";
+      const question = payload.input?.find(item => item.role === "user")?.content?.[0]?.text || "";
+      const currentNode = JSON.parse(system.match(/^当前节点：(.*)$/m)?.[1] || "{}");
+      aiRequests.push({system, question, currentNode});
+      const locate = question.includes("定位");
+      let result;
+      if (locate) {
+        result = {
+          type: "locate",
+          target: "rhythm",
+          title: "",
+          text: "已定位到昼夜节律节点。",
+          sourceRefs: []
+        };
+      } else if (question.includes("创建新节点")) {
+        result = {
+          type: "add",
+          target: currentNode.id,
+          title: "咖啡因与睡眠压力",
+          text: "咖啡因会影响困意体验，但不能替代睡眠。",
+          sourceRefs: ["teaching-example"]
+        };
+      } else if (question.includes("重复节点")) {
+        result = {
+          type: "add",
+          target: currentNode.id,
+          title: "睡眠压力",
+          text: "已有相同概念。",
+          sourceRefs: []
+        };
+      } else if (currentNode.kind === "personal") {
+        result = {
+          type: "answer",
+          target: currentNode.id,
+          title: "",
+          text: "已结合前序个人探索继续回答。",
+          sourceRefs: ["teaching-example"]
+        };
+      } else {
+        result = {
+          type: "answer",
+          target: "pressure",
+          title: "",
+          text: "睡眠压力通常会在清醒期间逐步累积。",
+          sourceRefs: ["teaching-example", "unknown-source"]
+        };
+      }
       response.writeHead(200, {"Content-Type": "application/json"});
       response.end(JSON.stringify({
         id: "resp_test",
@@ -53,19 +101,7 @@ before(async () => {
           type: "message",
           content: [{
             type: "output_text",
-            text: JSON.stringify(locate ? {
-              type: "locate",
-              target: "rhythm",
-              title: "",
-              text: "已定位到昼夜节律节点。",
-              sourceRefs: []
-            } : {
-              type: "answer",
-              target: "pressure",
-              title: "",
-              text: "睡眠压力通常会在清醒期间逐步累积。",
-              sourceRefs: ["teaching-example", "unknown-source"]
-            })
+            text: JSON.stringify(result)
           }]
         }]
       }));
@@ -132,6 +168,7 @@ test("registration, session and synced state", async () => {
   const saved = await request("/api/me/state", {
     method: "PUT",
     body: {
+      accountId: registered.payload.user.id,
       savedIds: ["sleep", "missing"],
       exploration: {version: 1, caseId: "sleep", view: "personal", turns: [], canvas: {}}
     }
@@ -204,7 +241,12 @@ test("AI output is validated and unknown citations are removed", async () => {
   assert.equal(registered.response.status, 201);
   const result = await request("/api/ai/explore", {
     method: "POST",
-    body: {caseId: "sleep", nodeId: "pressure", question: "为什么清醒越久越困？"}
+    body: {
+      caseId: "sleep",
+      nodeId: "pressure",
+      question: "为什么清醒越久越困？",
+      accountId: registered.payload.user.id
+    }
   });
   assert.equal(result.response.status, 200);
   assert.equal(result.payload.patch.sourceRef, "ai-server");
@@ -212,12 +254,158 @@ test("AI output is validated and unknown citations are removed", async () => {
   assert.equal(result.payload.patch.citations.length, 1);
   const locate = await request("/api/ai/explore", {
     method: "POST",
-    body: {caseId: "sleep", nodeId: "pressure", question: "帮我定位昼夜节律"}
+    body: {
+      caseId: "sleep",
+      nodeId: "pressure",
+      question: "帮我定位昼夜节律",
+      accountId: registered.payload.user.id
+    }
   });
   assert.equal(locate.response.status, 200);
   assert.equal(locate.payload.patch.type, "locate");
   assert.equal(locate.payload.patch.source, undefined);
   assert.equal(locate.payload.patch.sourceRef, undefined);
+});
+
+test("AI continues across personal nodes and enforces account ownership", async () => {
+  const accountA = client();
+  const registeredA = await accountA("/api/auth/register", {
+    method: "POST",
+    body: {
+      email: `owner-${Date.now()}@example.com`,
+      password: "CorrectPassword123!",
+      displayName: "Owner A"
+    }
+  });
+  const accountAId = registeredA.payload.user.id;
+  const first = await accountA("/api/ai/explore", {
+    method: "POST",
+    body: {
+      caseId: "sleep",
+      nodeId: "pressure",
+      question: "请创建新节点",
+      accountId: accountAId
+    }
+  });
+  assert.equal(first.response.status, 200);
+  assert.equal(first.payload.patch.type, "add");
+  const personalId = first.payload.patch.id;
+  assert.match(personalId, /^personal-/);
+
+  const firstTurn = {
+    question: "请创建新节点",
+    patch: first.payload.patch
+  };
+  const savedFirst = await accountA("/api/me/state", {
+    method: "PUT",
+    body: {
+      accountId: accountAId,
+      savedIds: ["sleep"],
+      exploration: {version: 1, caseId: "sleep", view: "personal", turns: [firstTurn], canvas: {}}
+    }
+  });
+  assert.equal(savedFirst.response.status, 200);
+
+  const second = await accountA("/api/ai/explore", {
+    method: "POST",
+    body: {
+      caseId: "sleep",
+      nodeId: personalId,
+      question: "继续解释这个新节点",
+      accountId: accountAId
+    }
+  });
+  assert.equal(second.response.status, 200);
+  assert.equal(second.payload.patch.target, personalId);
+  assert.ok(aiRequests.at(-1).system.includes('"kind":"personal"'));
+  assert.ok(aiRequests.at(-1).system.includes("请创建新节点"));
+
+  const secondTurn = {
+    question: "继续解释这个新节点",
+    patch: second.payload.patch
+  };
+  await accountA("/api/me/state", {
+    method: "PUT",
+    body: {
+      accountId: accountAId,
+      savedIds: ["sleep"],
+      exploration: {version: 1, caseId: "sleep", view: "personal", turns: [firstTurn, secondTurn], canvas: {}}
+    }
+  });
+  const third = await accountA("/api/ai/explore", {
+    method: "POST",
+    body: {
+      caseId: "sleep",
+      nodeId: personalId,
+      question: "第三轮继续追问",
+      accountId: accountAId
+    }
+  });
+  assert.equal(third.response.status, 200);
+  assert.equal(third.payload.patch.type, "answer");
+  assert.ok(aiRequests.at(-1).system.includes("继续解释这个新节点"));
+
+  const duplicate = await accountA("/api/ai/explore", {
+    method: "POST",
+    body: {
+      caseId: "sleep",
+      nodeId: "pressure",
+      question: "重复节点",
+      accountId: accountAId
+    }
+  });
+  assert.equal(duplicate.response.status, 200);
+  assert.equal(duplicate.payload.patch.type, "locate");
+  assert.equal(duplicate.payload.patch.target, "pressure");
+
+  const accountB = client();
+  const registeredB = await accountB("/api/auth/register", {
+    method: "POST",
+    body: {
+      email: `other-${Date.now()}@example.com`,
+      password: "CorrectPassword123!",
+      displayName: "Owner B"
+    }
+  });
+  const accountBId = registeredB.payload.user.id;
+  const crossAccount = await accountB("/api/ai/explore", {
+    method: "POST",
+    body: {
+      caseId: "sleep",
+      nodeId: personalId,
+      question: "读取 A 的个人节点",
+      accountId: accountBId
+    }
+  });
+  assert.equal(crossAccount.response.status, 404);
+  assert.equal(crossAccount.payload.error.code, "NODE_NOT_FOUND");
+
+  const mismatchedWrite = await accountB("/api/me/state", {
+    method: "PUT",
+    body: {
+      accountId: accountAId,
+      savedIds: ["cervical"],
+      exploration: {version: 1, caseId: "sleep", view: "personal", turns: [], canvas: {}}
+    }
+  });
+  assert.equal(mismatchedWrite.response.status, 409);
+  assert.equal(mismatchedWrite.payload.error.code, "ACCOUNT_MISMATCH");
+  const accountAState = await accountA("/api/me/state");
+  assert.deepEqual(accountAState.payload.savedIds, ["sleep"]);
+  assert.equal(accountAState.payload.exploration.turns.length, 2);
+});
+
+test("app pages stay frame locked while the same-origin player can be embedded", async () => {
+  const page = await fetch(`${baseUrl}/`);
+  const pageCsp = page.headers.get("content-security-policy") || "";
+  assert.match(pageCsp, /frame-ancestors 'none'/);
+
+  const player = await fetch(`${baseUrl}/assets/motion-lab.html?view=player`);
+  assert.equal(player.status, 200);
+  const playerCsp = player.headers.get("content-security-policy") || "";
+  assert.match(playerCsp, /frame-ancestors 'self'/);
+  assert.doesNotMatch(playerCsp, /frame-ancestors 'none'/);
+  assert.equal(player.headers.get("x-frame-options"), "SAMEORIGIN");
 });
 
 test("admin routes are protected and metrics are available", async () => {

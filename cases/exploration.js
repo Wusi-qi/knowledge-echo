@@ -1,10 +1,17 @@
 /* Versioned local overlay. Public v1 payloads stay immutable. */
 const SleepExploration=(()=>{
-  const key='knowledgeEcho.exploration.v1.sleep';
+  const legacyKey='knowledgeEcho.exploration.v1.sleep';
   const fresh=()=>({version:1,caseId:'sleep',view:'personal',turns:[],canvas:{}});
   const sources={initial:'初始回答',other:'其他回答',ai:'AI 补充'};
   const validText=s=>typeof s==='string'&&s.trim().length>0&&s.length<=2000;
   const validId=s=>typeof s==='string'&&/^[a-z][a-z0-9-]{0,63}$/.test(s);
+  const currentScope=()=>window.KnowledgeEchoAPI?.storageScope?.()||'guest';
+  const keyFor=scope=>scope==='guest'?'knowledgeEcho.guest.exploration.sleep.v1':'knowledgeEcho.'+scope+'.exploration.sleep.v1';
+  const normalizedTitle=title=>String(title||'').replace(/[\s，。！？,.!?：:；;、（）()【】\[\]]/g,'').toLowerCase();
+  const hasConcept=(nodes,title)=>nodes.find(node=>{
+    const a=normalizedTitle(node.title),b=normalizedTitle(title);
+    return b&&(a===b||(b.length>=6&&a.includes(b))||(a.length>=6&&b.includes(a)));
+  });
   function mock(question,current,graph){
     const other=/其他|别的|观点|答主/.test(question);
     const nap=/午睡|小睡/.test(question);
@@ -33,20 +40,32 @@ const SleepExploration=(()=>{
     graph.nodes.push(n);graph.byNode.set(n.id,n);graph.relations.push({from:p.target,to:n.id,type:'related'});return true;
   }
   const clone=base=>({...base,nodes:[...base.nodes],byNode:new Map(base.byNode),relations:[...base.relations]});
-  let session=fresh(),graph;
+  let session=fresh(),graph,activeScope=currentScope();
   function rebuild(base){
     graph=clone(base);
     session.turns=session.turns.filter(t=>validText(t?.question)&&apply(graph,t.patch));
   }
-  function init(base){
-    try{const s=JSON.parse(localStorage.getItem(key));
+  function init(base,scope=currentScope()){
+    activeScope=scope;
+    session=fresh();
+    try{
+      const key=keyFor(scope);
+      let raw=localStorage.getItem(key);
+      if(!raw&&scope==='guest')raw=localStorage.getItem(legacyKey);
+      const s=JSON.parse(raw);
       if(s?.version===1&&s.caseId==='sleep'&&Array.isArray(s.turns))session={...fresh(),view:s.view==='original'?'original':'personal',turns:s.turns.slice(0,200),canvas:s.canvas&&typeof s.canvas==='object'?s.canvas:{}};
+      if(!localStorage.getItem(key)&&raw===localStorage.getItem(legacyKey))save();
     }catch{}
     rebuild(base);
   }
-  function save(){try{localStorage.setItem(key,JSON.stringify(session));return true;}catch{return false;}}
+  function save(){
+    if(activeScope!==currentScope())return false;
+    try{localStorage.setItem(keyFor(activeScope),JSON.stringify(session));return true;}catch{return false;}
+  }
   async function ask(question,current){
     if(!validText(question)||session.turns.length>=200)return null;
+    if(!graph?.byNode.has(current))return null;
+    const scope=currentScope(),sessionRef=session;
     let patch=null;
     if(window.KnowledgeEchoAPI?.config?.aiEnabled){
       try{
@@ -56,8 +75,13 @@ const SleepExploration=(()=>{
         if(!['AUTH_REQUIRED','AI_NOT_CONFIGURED'].includes(error.code))throw error;
       }
     }
+    if(scope!==currentScope()||session!==sessionRef)return null;
     if(!patch)patch=mock(question,current,graph);
     if(patch.source&&patch.sourceRef!=='ai-server')patch.sourceRef='mock-sleep-'+patch.source;
+    if(patch.type==='add'){
+      const duplicate=hasConcept(graph.nodes,patch.title);
+      if(duplicate)patch={type:'locate',target:duplicate.id,title:'',text:patch.text||'已定位到已有知识节点。',sourceRefs:[]};
+    }
     if(!apply(graph,patch))return null;
     session.turns.push({question,patch});return patch;
   }
@@ -68,12 +92,14 @@ const SleepExploration=(()=>{
     sources,
     get session(){return session;},
     get graph(){return graph;},
-    hydrate(next,base){
+    get scope(){return activeScope;},
+    hydrate(next,base,scope=currentScope()){
+      activeScope=scope;
       if(next?.version===1&&next.caseId==='sleep'&&Array.isArray(next.turns)){
         session={...fresh(),view:next.view==='original'?'original':'personal',turns:next.turns.slice(0,200),canvas:next.canvas&&typeof next.canvas==='object'?next.canvas:{}};
-      }
+      }else session=fresh();
       rebuild(base);save();
     },
-    reset(base){session=fresh();rebuild(base);save();}
+    reset(base){if(activeScope!==currentScope())activeScope=currentScope();session=fresh();rebuild(base);save();}
   };
 })();

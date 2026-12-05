@@ -123,18 +123,28 @@ const KnowledgeCases=(()=>{
     }));
   }
   function readSaved() {
+    const storageKey = () => window.KnowledgeEchoAPI?.storageKey?.('savedIds') || 'knowledgeEcho.guest.savedIds.v1';
     function read(key) {
       try {return JSON.parse(localStorage.getItem(key)||'null');} catch {return null;}
     }
-    const stable=read('knowledgeEchoSavedIds');
+    const key=storageKey();
+    const stable=read(key);
     if(Array.isArray(stable)) return [...new Set(stable.filter(id))];
-    const previous=read('knowledgeEchoSaved');
-    const result=Array.isArray(previous)?[...new Set(previous.map(value=>Number.isInteger(value)?legacyIds[value]:null).filter(Boolean))]:defaults();
+    const guest=window.KnowledgeEchoAPI?.storageScope?.()==='guest';
+    const legacyStable=guest?read('knowledgeEchoSavedIds'):null;
+    if(Array.isArray(legacyStable)){
+      const result=[...new Set(legacyStable.filter(id))];
+      save(result);
+      return result;
+    }
+    const previous=guest?read('knowledgeEchoSaved'):null;
+    const result=guest&&Array.isArray(previous)?[...new Set(previous.map(value=>Number.isInteger(value)?legacyIds[value]:null).filter(Boolean))]:defaults();
     save(result);
     return result;
   }
   function save(ids) {
-    try {localStorage.setItem('knowledgeEchoSavedIds',JSON.stringify(ids));} catch {}
+    const key=window.KnowledgeEchoAPI?.storageKey?.('savedIds') || 'knowledgeEcho.guest.savedIds.v1';
+    try {localStorage.setItem(key,JSON.stringify(ids));} catch {}
   }
   return {load,readSaved,save};
 })();

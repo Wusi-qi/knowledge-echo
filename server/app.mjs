@@ -368,11 +368,15 @@ export async function createApplication({config, databasePath} = {}) {
 
   app.put("/api/me/state", requireAuth, writeLimiter.middleware(), (request, response) => {
     const stateSchema = z.object({
+      accountId: z.string().uuid(),
       savedIds: z.array(idSchema).max(100).default([]),
       exploration: z.any().nullable().optional()
     });
     const state = parse(stateSchema, request.body || {});
     if (state.error) return apiError(response, request, 400, "INVALID_STATE", "保存状态无效。", state.error);
+    if (state.value.accountId !== request.user.id) {
+      return apiError(response, request, 409, "ACCOUNT_MISMATCH", "账户状态与当前登录账户不一致。");
+    }
     const validIds = [...new Set(state.value.savedIds)].filter(id =>
       db.prepare("SELECT 1 FROM cases WHERE id = ? AND public = 1").get(id)
     );
@@ -412,17 +416,35 @@ export async function createApplication({config, databasePath} = {}) {
     const body = parse(z.object({
       caseId: idSchema,
       nodeId: idSchema,
-      question: questionSchema
+      question: questionSchema,
+      accountId: z.string().uuid().nullable().optional()
     }), request.body);
     if (body.error) return apiError(response, request, 400, "INVALID_INPUT", "问题或节点无效。", body.error);
+    if (request.user && body.value.accountId !== request.user.id) {
+      return apiError(response, request, 409, "ACCOUNT_MISMATCH", "探索请求与当前登录账户不一致。");
+    }
     const currentCase = content.getCase(body.value.caseId, false);
     if (!currentCase) return apiError(response, request, 404, "CASE_NOT_FOUND", "案例不存在或尚未发布。");
+    let explorationState = null;
+    if (request.user) {
+      const stateRow = db.prepare(
+        "SELECT state_json FROM exploration_states WHERE user_id = ? AND case_id = ?"
+      ).get(request.user.id, body.value.caseId);
+      if (stateRow) {
+        try {
+          explorationState = JSON.parse(stateRow.state_json);
+        } catch {
+          return apiError(response, request, 409, "INVALID_EXPLORATION_STATE", "个人探索记录损坏，请重置后重试。");
+        }
+      }
+    }
     try {
       const result = await ai.explore({
         userId: request.user?.id || null,
         caseData: currentCase.data,
         nodeId: body.value.nodeId,
-        question: body.value.question
+        question: body.value.question,
+        explorationState
       });
       response.json(result);
     } catch (error) {
@@ -528,6 +550,24 @@ export async function createApplication({config, databasePath} = {}) {
   }
   app.get("/favicon.svg", (_request, response) => response.sendFile(resolve(config.root, "favicon.svg")));
   app.get("/robots.txt", (_request, response) => response.sendFile(resolve(config.root, "robots.txt")));
+  app.get("/assets/motion-lab.html", (_request, response) => {
+    response.setHeader("Content-Security-Policy", [
+      "default-src 'self'",
+      "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net",
+      "style-src 'self' 'unsafe-inline'",
+      "img-src 'self' data: blob:",
+      "font-src 'self' data:",
+      "connect-src 'self' blob: https://cdn.jsdelivr.net",
+      "worker-src 'self' blob:",
+      "frame-src 'self'",
+      "object-src 'none'",
+      "base-uri 'none'",
+      "frame-ancestors 'self'",
+      "form-action 'self'"
+    ].join("; "));
+    response.setHeader("X-Frame-Options", "SAMEORIGIN");
+    response.sendFile(resolve(config.root, "assets", "motion-lab.html"));
+  });
   app.use("/assets", express.static(resolve(config.root, "assets"), {
     dotfiles: "deny",
     etag: true,

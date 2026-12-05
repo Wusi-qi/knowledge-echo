@@ -39,17 +39,30 @@
 | `DELETE` | `/api/account` | 删除账户 |
 | `POST` | `/api/ai/explore` | 带来源的 AI 追问 |
 
+同步状态写入必须携带当前会话的用户 ID：
+
+```json
+{
+  "accountId": "当前会话用户 ID",
+  "savedIds": ["sleep"],
+  "exploration": {}
+}
+```
+
+`accountId` 与会话不一致时返回 `409 ACCOUNT_MISMATCH`，防止延迟写入跨账户污染。
+
 AI 请求：
 
 ```json
 {
   "caseId": "sleep",
   "nodeId": "pressure",
-  "question": "午睡如何影响睡眠压力？"
+  "question": "午睡如何影响睡眠压力？",
+  "accountId": "当前会话用户 ID"
 }
 ```
 
-返回的 `patch` 已通过类型、节点、长度和来源白名单校验；未知 `sourceRef` 会被过滤。
+服务端从当前账户持久化的探索记录重建公共节点和 `personal-` 个人节点、关系及追问历史。返回的 `patch` 已通过类型、节点、长度和来源白名单校验；未知 `sourceRef` 会被过滤。相同概念的新增节点会转为定位既有节点。
 
 ## 管理员
 

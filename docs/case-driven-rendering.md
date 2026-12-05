@@ -8,7 +8,7 @@
 2. 读取 [案例登记表](../cases/registry.json)、[模板登记表](../cases/templates.json) 和对应的 v1 JSON。经检查和适配的数据按 `caseId`、`nodeId` 存取。画布既可以画中心连线，也可以画 v1 `relations` 中连接两个外围节点的虚线。点击关联页签可沿关系跳转。
 3. 右栏从 `blocks` 显示讲解。来源页签读取关联的 `sourceFragments`。演示说明与已核验引文分开显示，纯文本渲染。已核验原文的跳转仅接受与问题、回答 ID 一致的 HTTPS 知乎链接。相关评论按 `nodeId` 定位，推荐追问优先匹配当前节点。
 4. 注册且受支持的 `presentation.type` 和 `presentation.component` 选择现有组件。摄影和睡眠沿用模式白名单。颈椎入口继续调用现有立体书本，引导到已有结构观察，人物、板面和拆解互动仍由现有 Scene Lab 组件和讨论配置负责。选中评论与角色通过案例 JSON 的 `speakers[].commentId`、`assetId` 对应。未知组件或模式显示文字和降级提示。
-5. 收藏改存 `knowledgeEchoSavedIds`。第一次读取时，将 `knowledgeEchoSaved` 的旧索引 `0/1/2` 映射为 `cervical/photography/sleep`。保留空收藏列表，并保留旧键以便回退。拖动时使用的临时布局索引只负责定位，节点选中使用稳定 ID。
+5. 收藏按账户作用域存储：访客使用 `knowledgeEcho.guest.savedIds.v1`，登录用户使用 `knowledgeEcho.user-<userId>.savedIds.v1`。第一次读取访客数据时，将 `knowledgeEchoSaved` 的旧索引 `0/1/2` 映射为 `cervical/photography/sleep`。账户之间不合并或迁移收藏。拖动时使用的临时布局索引只负责定位，节点选中使用稳定 ID。
 
 运行时适配只检查页面实际使用的字段。发布端仍需使用 [v1 Schema](schemas/knowledge-case.schema.json) 和语义检查做完整校验。坏文件、超时或版本不符时，已有首页卡片保留静态预设，图文面板显示可读的备用内容。合法 JSON 中缺少单个字段时，保留可用内容，丢弃无效引用和图块。封面当前可引用 `cervical_cover`、`photography_cover`、`sleep_cover` 三个本地预设，缺失时显示通用封面。数据正文渲染为纯文本。
 

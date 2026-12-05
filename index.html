@@ -780,7 +780,7 @@ viewport.addEventListener('wheel',e=>{
 },{passive:false});
 const themeBtn=q('#themeBtn');function setTheme(v){document.documentElement.dataset.theme=v;const frame=q("#caffeineViewport iframe");if(frame?.contentDocument)frame.contentDocument.documentElement.dataset.theme=v;try{localStorage.setItem('knowledgeEchoTheme',v)}catch{}for(const button of qa('#wTheme,#xTheme,#sleepTheme')){button.setAttribute('aria-pressed',String(v==='dark'));button.querySelector('use')?.setAttribute('href',v==='dark'?'#i-moon':'#i-sun');}q('#themeLabel').textContent=v==='dark'?'夜间模式':'日间模式';q('#themeIcon use').setAttribute('href',v==='dark'?'#i-moon':'#i-sun');themeBtn.setAttribute('aria-pressed',String(v==='dark'));themeBtn.setAttribute('aria-label','主题：'+(v==='dark'?'夜间模式':'日间模式')+'（点击切换）')}try{setTheme(localStorage.getItem('knowledgeEchoTheme')||'light')}catch{setTheme('light')}themeBtn.addEventListener('click',()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
 
-let wi=null,wn=null,wt='explain',wz=1,wTimer;let saved=KnowledgeCases.readSaved();
+let wi=null,wn=null,wt='explain',wz=1,wTimer;let saved=[];
 let wActiveComment=-1;
 const canvasVisits=new Map();
 let drawerTrigger=null;
@@ -1424,6 +1424,7 @@ async function askSleep(question){
     showSession(old,patch.type==='add'?patch.id:patch.target);
     if(patch.type==='add')q('.wnode[aria-pressed=true]').classList.add('node-arrive');
     q('#wInput').value='';
+    if(window.KnowledgeEchoAPI?.authenticated)await window.KnowledgeEchoAPI.flushState();
   }catch(error){
     wNotice(error.code==='AUTH_REQUIRED'?'请登录后使用 AI 探索，当前示例问题仍可使用本地演示。':error.message);
   }finally{
@@ -1436,17 +1437,10 @@ async function hydrateAccountState(){
   if(!backend?.authenticated)return;
   try{
     const remote=await backend.loadState();
-    const marker='knowledgeEcho.accountMigrated.'+backend.user.id;
-    const migrated=localStorage.getItem(marker)==='1';
     const remoteSaved=Array.isArray(remote.savedIds)?remote.savedIds:[];
-    const merged=migrated?remoteSaved:[...new Set([...saved,...remoteSaved])];
-    saved=merged.filter(id=>cases.has(id));
+    saved=[...new Set(remoteSaved)].filter(id=>cases.has(id));
     KnowledgeCases.save(saved);
-    if(cases.has('sleep')&&remote.exploration)exploration.hydrate(remote.exploration,cases.get('sleep'));
-    if(!migrated||!remote.savedIds?.length||!remote.exploration){
-      backend.queueState({savedIds:saved,exploration:exploration.session}).catch(()=>{});
-    }
-    try{localStorage.setItem(marker,'1');}catch{}
+    if(cases.has('sleep'))exploration.hydrate(remote.exploration,cases.get('sleep'),backend.storageScope());
   }catch(error){
     wNotice('账户同步暂时不可用，当前继续使用本地数据。');
   }
@@ -1521,16 +1515,19 @@ q('#wRead').onclick=wOpenSource;q('#wSourceClose').onclick=()=>q('#wSourceDialog
 q('#aiDialogClose').onclick=()=>q('#aiDialog').close();q('#aiDialogOk').onclick=()=>q('#aiDialog').close();
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!q('#wDrawer').hidden){closeDrawer();return}if(q('#aiDialog').open)return;if(document.body.classList.contains('sleep-active')){if(e.key==='Escape'&&!q('#sleepSourceDialog').open)sleepClose();return}if(document.body.classList.contains('spatial')){if(e.key==='Escape'&&!q('#wSourceDialog').open&&!q('#structure-dialog')?.open)xClose();return}if(document.body.classList.contains('workspace')){if(e.key==='Escape'&&!q('#wSourceDialog').open)wClose();return}if(e.target.closest('input,textarea,[contenteditable]'))return;if(e.key==='ArrowLeft'){e.preventDefault();go(activeIndex()-1)}if(e.key==='ArrowRight'){e.preventDefault();go(activeIndex()+1)}});window.addEventListener('resize',()=>layout(false));window.addEventListener('load',()=>layout(false));requestAnimationFrame(()=>layout(false));
 // Load the public rail and allow an explicit preview of available or internal cases.
-const ready=KnowledgeCases.load(seeds).then(async records=>{
-  cases=new Map(records.map(data=>[data.id,data]));if(cases.has('sleep'))exploration.init(cases.get('sleep'));
+const ready=(async()=>{
+  const records=await KnowledgeCases.load(seeds);
+  cases=new Map(records.map(data=>[data.id,data]));
+  await window.KnowledgeEchoAPI?.ready.catch(()=>{});
+  saved=KnowledgeCases.readSaved();
+  if(cases.has('sleep'))exploration.init(cases.get('sleep'));
   homeIds=records.filter(data=>!data.internal).map(data=>data.id);
   if(!homeIds.includes(activeId))activeId=homeIds[0];
-  await window.KnowledgeEchoAPI?.ready.catch(()=>{});
   await hydrateAccountState();
   refreshHome();
   const preview=new URLSearchParams(location.search).get('casePreview');
   if(cases.has(preview))wOpen(preview);
-});
+})();
 })();
 </script>
 </body></html>

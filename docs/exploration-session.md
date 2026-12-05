@@ -1,10 +1,12 @@
 # 睡眠个人探索协议 v1
 
-入口为睡眠知识画布底部的 Mock 追问。先从选定回答的 v1 节点构建初始图，中心展示问题。原回答与个人视图共用公共案例；个人视图克隆节点表并依次应用补丁。视图、布局和记录保存在当前浏览器同源 localStorage 的 knowledgeEcho.exploration.v1.sleep 键。不同浏览器、设备或账户之间尚无同步。同一浏览器的多个标签页采用最后保存的快照。
+入口为睡眠知识画布底部的追问。先从选定回答的 v1 节点构建初始图，中心展示问题。原回答与个人视图共用公共案例；个人视图克隆节点表并依次应用补丁。视图、布局和记录按账户作用域缓存在同源 localStorage，并覆盖同步到服务端。
+
+未登录数据使用 `knowledgeEcho.guest.exploration.sleep.v1`，账户数据使用 `knowledgeEcho.user-<userId>.exploration.sleep.v1`。收藏采用相同作用域规则。登录不会把访客缓存或上一个账户的缓存迁移到当前账户；服务端记录是登录账户的权威状态。旧版全局键只作为访客数据的一次性兼容来源。
 
 ## 联调
 
-在 cases/exploration.js 的 ask 边界替换本地 mock(question,current,graph)。真实请求应携带 caseId、选定回答 ID、当前节点 ID、问题及已知节点 ID。当前不传输用户输入。服务端返回单个 graph patch，经 apply 验证后再写入探索会话。现有公共案例 v1 Schema 继续独立使用。
+`cases/exploration.js` 在 AI 可用时请求服务端，在 AI 未配置时使用明确标注的本地演示补丁。服务端从当前账户已保存的探索状态重建公共节点、`personal-` 个人节点、节点关系和追问历史，再生成单个 graph patch。客户端重新验证补丁后写入探索会话，并在恢复输入前立即同步新状态，因此新增节点可以直接继续追问。
 
 | type | 必填内容 | 应用语义 |
 | --- | --- | --- |
@@ -25,7 +27,9 @@ source 允许 ai 或 other，与 mock-sleep-ai、mock-sleep-other 一一对应�
 
 ## 会话
 
-version 为 1，caseId 为 sleep，view 为 personal 或 original。turns 按顺序保存 {question,patch}，最多 200 条，每次提问最长 2000 字。canvas 为两种视图分别保存当前节点 node、页签 tab、平移 x/y、zoom、中心位置 root 和按稳定节点 ID 索引的 positions。坐标以画布百分比表示，平移使用 CSS 像素。刷新恢复记录，重置清空当前案例的个人内容并恢复初始布局。
+version 为 1，caseId 为 sleep，view 为 personal 或 original。turns 按顺序保存 {question,patch}，最多 200 条，每次提问最长 2000 字。canvas 为两种视图分别保存当前节点 node、页签 tab、平移 x/y、zoom、中心位置 root 和按稳定节点 ID 索引的 positions。坐标以画布百分比表示，平移使用 CSS 像素。刷新恢复记录，重置只清空当前账户当前案例的个人内容并恢复初始布局。
+
+`PUT /api/me/state` 必须携带当前会话的 `accountId`。账户 ID 与会话不一致时返回 `409 ACCOUNT_MISMATCH`，避免退出、切换账户或延迟同步时把旧账户数据写入新账户。个人节点只能从当前账户服务端状态中解析，因此其他账户无法通过节点 ID 访问。
 
 ## 验收输入
 
