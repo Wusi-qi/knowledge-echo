@@ -1,0 +1,12 @@
+.git
+.gitignore
+.env
+.env.*
+data
+node_modules
+test-results
+coverage
+.playwright-cli
+output
+work
+*.zip

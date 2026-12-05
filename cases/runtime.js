@@ -1,7 +1,7 @@
 /* Case payloads use the v1 contract. This adapter guards the fields used by the current UI. */
 const KnowledgeCases=(()=>{
   const legacyIds=['cervical','photography','sleep'];
-  const defaults=()=>legacyIds.slice(0,2);
+  const defaults=()=>[];
   const id=value=>typeof value==='string'&&/^[a-z0-9][a-z0-9_-]{0,63}$/.test(value);
   const text=(value,fallback='')=>typeof value==='string'&&value.trim()?value:fallback;
   const list=value=>Array.isArray(value)?value:[];
@@ -92,6 +92,15 @@ const KnowledgeCases=(()=>{
       degraded:!!entry.degraded};
   }
   async function load(seeds) {
+    try {
+      const remote=await window.KnowledgeEchoAPI?.request('/api/catalog');
+      const remoteCases=list(remote?.cases).filter(item=>id(item?.entry?.id)&&id(item?.data?.id));
+      if(remoteCases.length){
+        const registryModes=new Set(list(remote.templates).filter(t=>t?.status==='available').map(t=>t.schemaComponent));
+        return remoteCases.map(item=>adapt(item.data,item.entry,registryModes))
+          .filter(item=>item.nodes.length);
+      }
+    } catch {}
     const [registry,templates]=await Promise.allSettled([json('registry.json'),json('templates.json')]);
     const registered=list(templates.value?.templates).filter(t=>t?.status==='available');
     const registryModes=new Set(registered.map(t=>t.schemaComponent));
@@ -114,18 +123,28 @@ const KnowledgeCases=(()=>{
     }));
   }
   function readSaved() {
+    const storageKey = () => window.KnowledgeEchoAPI?.storageKey?.('savedIds') || 'knowledgeEcho.guest.savedIds.v1';
     function read(key) {
       try {return JSON.parse(localStorage.getItem(key)||'null');} catch {return null;}
     }
-    const stable=read('knowledgeEchoSavedIds');
+    const key=storageKey();
+    const stable=read(key);
     if(Array.isArray(stable)) return [...new Set(stable.filter(id))];
-    const previous=read('knowledgeEchoSaved');
-    const result=Array.isArray(previous)?[...new Set(previous.map(value=>Number.isInteger(value)?legacyIds[value]:null).filter(Boolean))]:defaults();
+    const guest=window.KnowledgeEchoAPI?.storageScope?.()==='guest';
+    const legacyStable=guest?read('knowledgeEchoSavedIds'):null;
+    if(Array.isArray(legacyStable)){
+      const result=[...new Set(legacyStable.filter(id))];
+      save(result);
+      return result;
+    }
+    const previous=guest?read('knowledgeEchoSaved'):null;
+    const result=guest&&Array.isArray(previous)?[...new Set(previous.map(value=>Number.isInteger(value)?legacyIds[value]:null).filter(Boolean))]:defaults();
     save(result);
     return result;
   }
   function save(ids) {
-    try {localStorage.setItem('knowledgeEchoSavedIds',JSON.stringify(ids));} catch {}
+    const key=window.KnowledgeEchoAPI?.storageKey?.('savedIds') || 'knowledgeEcho.guest.savedIds.v1';
+    try {localStorage.setItem(key,JSON.stringify(ids));} catch {}
   }
   return {load,readSaved,save};
 })();
