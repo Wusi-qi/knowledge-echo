@@ -45,6 +45,21 @@ export function nextPosition(size,parents,occupied,edges,index,count,extension,b
       if(cost<score){score=cost;best=point;}
     }
   }
+  const outOfBounds=(x,y)=>!!bounds&&(x-size.w/2<bounds.left||x+size.w/2>bounds.right||y-size.h/2<bounds.top||y+size.h/2>bounds.bottom);
+  if(best&&!outOfBounds(best.x,best.y))return best;
+  if(bounds){
+    const stepX=Math.max(12,Math.round(size.w/8)),stepY=Math.max(10,Math.round(size.h/5));
+    let gridBest,gridScore=Infinity;
+    for(let y=bounds.top+size.h/2;y+size.h/2<=bounds.bottom+.5;y+=stepY){
+      for(let x=bounds.left+size.w/2;x+size.w/2<=bounds.right+.5;x+=stepX){
+        const candidate={...size,x,y};
+        if(occupied.some(item=>overlaps(candidate,item)))continue;
+        const score=distance(origin,{x,y})+(1-Math.cos(Math.atan2(y-origin.y,x-origin.x)-bearing))*(extension?10:32);
+        if(score<gridScore){gridScore=score;gridBest={x,y};}
+      }
+    }
+    if(gridBest)return gridBest;
+  }
   if(best)return best;
   const right=Math.max(...occupied.map(c=>c.x+c.w/2));
   return {x:right+size.w/2+gap,y:origin.y};

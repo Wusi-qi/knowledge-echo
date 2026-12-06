@@ -11,6 +11,7 @@ let appServer;
 let fakeAiServer;
 let db;
 let baseUrl;
+let config;
 let tempDir;
 const aiRequests = [];
 
@@ -37,7 +38,8 @@ function client() {
 before(async () => {
   tempDir = mkdtempSync(join(tmpdir(), "knowledge-echo-test-"));
   fakeAiServer = createServer((request, response) => {
-    if (request.url !== "/responses") {
+    const chat = request.url === "/chat/completions";
+    if (!chat && request.url !== "/responses") {
       response.writeHead(404).end();
       return;
     }
@@ -47,18 +49,22 @@ before(async () => {
     });
     request.on("end", () => {
       const payload = JSON.parse(body);
-      const system = payload.input?.[0]?.content?.[0]?.text || "";
-      const question = payload.input?.find(item => item.role === "user")?.content?.[0]?.text || "";
+      const system = chat
+        ? payload.messages?.[0]?.content || ""
+        : payload.input?.[0]?.content?.[0]?.text || "";
+      const question = chat
+        ? payload.messages?.find(item => item.role === "user")?.content || ""
+        : payload.input?.find(item => item.role === "user")?.content?.[0]?.text || "";
       const currentNode = JSON.parse(system.match(/^当前节点：(.*)$/m)?.[1] || "{}");
-      aiRequests.push({system, question, currentNode});
+      aiRequests.push({system, question, currentNode, chat});
       const locate = question.includes("定位");
       let result;
       if (locate) {
         result = {
           type: "locate",
-          target: "rhythm",
+          target: currentNode.id || "rhythm",
           title: "",
-          text: "已定位到昼夜节律节点。",
+          text: "已定位到相关节点。",
           sourceRefs: []
         };
       } else if (question.includes("创建新节点")) {
@@ -96,14 +102,21 @@ before(async () => {
       } else {
         result = {
           type: "answer",
-          target: "pressure",
+          target: currentNode.id || "pressure",
           title: "",
           text: "睡眠压力通常会在清醒期间逐步累积。",
           sourceRefs: ["teaching-example", "unknown-source"]
         };
       }
       response.writeHead(200, {"Content-Type": "application/json"});
-      response.end(JSON.stringify({
+      response.end(JSON.stringify(chat ? {
+        id: "chatcmpl_test",
+        choices: [{
+          index: 0,
+          message: {role: "assistant", content: JSON.stringify(result)},
+          finish_reason: "stop"
+        }]
+      } : {
         id: "resp_test",
         output: [{
           type: "message",
@@ -117,7 +130,7 @@ before(async () => {
   });
   await new Promise(resolve => fakeAiServer.listen(0, "127.0.0.1", resolve));
   const fakePort = fakeAiServer.address().port;
-  const config = loadConfig({
+  config = loadConfig({
     nodeEnv: "test",
     databasePath: join(tempDir, "test.db"),
     appOrigin: "http://127.0.0.1",
@@ -133,7 +146,8 @@ before(async () => {
       timeoutMs: 5000,
       requireAuth: true,
       dailyLimit: 30
-    }
+    },
+    zhihu: {enabled: false}
   });
   const application = await createApplication({config});
   db = application.db;
@@ -273,6 +287,109 @@ test("AI output is validated and unknown citations are removed", async () => {
   assert.equal(locate.payload.patch.type, "locate");
   assert.equal(locate.payload.patch.source, undefined);
   assert.equal(locate.payload.patch.sourceRef, undefined);
+});
+
+test("chat-completions upstreams such as DeepSeek are supported", async () => {
+  const request = client();
+  const registered = await request("/api/auth/register", {
+    method: "POST",
+    body: {
+      email: `chat-${Date.now()}@example.com`,
+      password: "CorrectPassword123!",
+      displayName: "Chat User"
+    }
+  });
+  assert.equal(registered.response.status, 201);
+  config.ai.apiStyle = "chat";
+  try {
+    const result = await request("/api/ai/explore", {
+      method: "POST",
+      body: {
+        caseId: "sleep",
+        nodeId: "pressure",
+        question: "为什么清醒越久越困？",
+        accountId: registered.payload.user.id
+      }
+    });
+    assert.equal(result.response.status, 200);
+    assert.equal(result.payload.patch.type, "answer");
+    assert.equal(result.payload.patch.text, "睡眠压力通常会在清醒期间逐步累积。");
+    assert.equal(aiRequests.at(-1).chat, true);
+    assert.match(aiRequests.at(-1).system, /输出 JSON Schema：/);
+  } finally {
+    config.ai.apiStyle = "";
+  }
+});
+
+test("rehearsal preview cases turn AI answers into branch nodes", async () => {
+  const anonymous = client();
+  const denied = await anonymous("/api/ai/rehearsal", {
+    method: "POST",
+    body: {caseId: "photography", nodeId: "aperture", question: "天空为什么会过曝？"}
+  });
+  assert.equal(denied.response.status, 401);
+  assert.equal(denied.payload.error.code, "AUTH_REQUIRED");
+
+  const request = client();
+  const registered = await request("/api/auth/register", {
+    method: "POST",
+    body: {
+      email: `rehearsal-${Date.now()}@example.com`,
+      password: "CorrectPassword123!",
+      displayName: "Rehearsal User"
+    }
+  });
+  assert.equal(registered.response.status, 201);
+  const accountId = registered.payload.user.id;
+  const answer = await request("/api/ai/rehearsal", {
+    method: "POST",
+    body: {caseId: "photography", nodeId: "aperture", question: "天空为什么会过曝？", accountId}
+  });
+  assert.equal(answer.response.status, 200);
+  assert.equal(answer.payload.patch.type, "add");
+  assert.match(answer.payload.patch.id, /^personal-[a-z0-9]+$/);
+  assert.equal(answer.payload.patch.target, "aperture");
+  assert.equal(answer.payload.patch.title, "天空为什么会过曝？");
+  assert.equal(answer.payload.patch.sourceRef, "ai-server");
+  assert.ok(aiRequests.at(-1).system.includes('"id":"aperture"'));
+  assert.ok(aiRequests.at(-1).system.includes("产品演示案例"));
+
+  const branchId = answer.payload.patch.id;
+  const follow = await request("/api/ai/rehearsal", {
+    method: "POST",
+    body: {
+      caseId: "photography",
+      nodeId: branchId,
+      question: "继续解释这个新节点",
+      history: [{question: "天空为什么会过曝？", patch: answer.payload.patch}],
+      accountId
+    }
+  });
+  assert.equal(follow.response.status, 200);
+  assert.match(follow.payload.patch.id, /^personal-/);
+  assert.equal(follow.payload.patch.target, branchId);
+  assert.ok(aiRequests.at(-1).system.includes("天空为什么会过曝？"));
+
+  const locate = await request("/api/ai/rehearsal", {
+    method: "POST",
+    body: {caseId: "photography", nodeId: "aperture", question: "帮我定位", accountId}
+  });
+  assert.equal(locate.response.status, 200);
+  assert.equal(locate.payload.patch.type, "locate");
+  assert.equal(locate.payload.patch.target, "aperture");
+
+  config.ai.requireAuth = false;
+  try {
+    const open = await anonymous("/api/ai/rehearsal", {
+      method: "POST",
+      body: {caseId: "cervical", nodeId: "structure", question: "椎间盘在哪里？"}
+    });
+    assert.equal(open.response.status, 200);
+    assert.equal(open.payload.patch.type, "add");
+    assert.equal(open.payload.patch.target, "structure");
+  } finally {
+    config.ai.requireAuth = true;
+  }
 });
 
 test("AI continues across personal nodes and enforces account ownership", async () => {

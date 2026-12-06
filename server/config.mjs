@@ -45,9 +45,14 @@ export function loadConfig(overrides = {}) {
       apiKey: process.env.AI_API_KEY || process.env.OPENAI_API_KEY || "",
       baseUrl: (process.env.AI_BASE_URL || "https://api.openai.com/v1").replace(/\/+$/, ""),
       model: process.env.AI_MODEL || "",
+      apiStyle: (process.env.AI_API_STYLE || "").trim().toLowerCase(),
       timeoutMs: number(process.env.AI_TIMEOUT_MS, 30000),
       requireAuth: boolean(process.env.AI_REQUIRE_AUTH, true),
       dailyLimit: number(process.env.AI_DAILY_LIMIT, 30)
+    },
+    zhihu: {
+      accessSecret: (process.env.ZHIHU_ACCESS_SECRET || "").trim(),
+      timeoutMs: number(process.env.ZHIHU_TIMEOUT_MS, 5000)
     }
   };
   const config = {...base, ...overrides};

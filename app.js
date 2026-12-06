@@ -180,6 +180,10 @@
       method: "POST",
       body: {...data, accountId: state.user?.id || null}
     }),
+    rehearsalExplore: data => request("/api/ai/rehearsal", {
+      method: "POST",
+      body: {...data, accountId: state.user?.id || null}
+    }),
     storageKey,
     storageScope,
     get user() { return state.user; },

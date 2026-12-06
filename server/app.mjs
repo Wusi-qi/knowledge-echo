@@ -1,4 +1,4 @@
-import { randomUUID } from "node:crypto";
+import { randomBytes, randomUUID } from "node:crypto";
 import { resolve } from "node:path";
 import express from "express";
 import helmet from "helmet";
@@ -23,6 +23,8 @@ import { createContentService } from "./content.mjs";
 import { openDatabase, migrateDatabase } from "./db.mjs";
 import { createMailer } from "./mailer.mjs";
 import { logger } from "./logger.mjs";
+import { createRehearsalCases } from "./rehearsal.mjs";
+import { createZhihuSearch } from "./zhihu.mjs";
 import { hashPassword, MemoryRateLimiter, randomToken, sha256 } from "./security.mjs";
 
 const emailSchema = z.string().trim().email().max(254).transform(value => value.toLowerCase());
@@ -61,6 +63,8 @@ export async function createApplication({config, databasePath} = {}) {
     throw new Error("Email verification is required but SMTP is not configured");
   }
   const ai = createAiService(db, config);
+  const rehearsalCases = createRehearsalCases(config.root);
+  const zhihuSearch = createZhihuSearch(config.zhihu);
   const app = express();
   app.disable("x-powered-by");
   app.set("trust proxy", config.trustProxy);
@@ -449,6 +453,88 @@ export async function createApplication({config, databasePath} = {}) {
       response.json(result);
     } catch (error) {
       logger.warn("ai.explore_failed", {
+        requestId: request.id,
+        code: error.code || "AI_ERROR",
+        userId: request.user?.id || null
+      });
+      apiError(
+        response,
+        request,
+        error.status || 500,
+        error.code || "AI_ERROR",
+        error.message || "AI 服务暂时不可用。"
+      );
+    }
+  });
+
+  app.post("/api/ai/rehearsal", aiLimiter.middleware(request =>
+    request.user ? `user:${request.user.id}` : `ip:${request.ip}`
+  ), async (request, response) => {
+    if (config.ai.requireAuth && !request.user) {
+      return apiError(response, request, 401, "AUTH_REQUIRED", "登录后可以使用 AI 探索。");
+    }
+    const body = parse(z.object({
+      caseId: idSchema,
+      nodeId: idSchema,
+      question: questionSchema,
+      history: z.array(z.unknown()).max(30).optional(),
+      accountId: z.string().uuid().nullable().optional()
+    }), request.body);
+    if (body.error) return apiError(response, request, 400, "INVALID_INPUT", "问题或节点无效。", body.error);
+    if (request.user && body.value.accountId !== request.user.id) {
+      return apiError(response, request, 409, "ACCOUNT_MISMATCH", "探索请求与当前登录账户不一致。");
+    }
+    const caseData = rehearsalCases.get(body.value.caseId);
+    if (!caseData) return apiError(response, request, 404, "CASE_NOT_FOUND", "演示案例不存在。");
+    let searchFragments = [];
+    try {
+      searchFragments = await zhihuSearch.search(body.value.question, 6);
+    } catch (error) {
+      logger.warn("zhihu.search_failed", {requestId: request.id, code: error.code || "ZHIHU_ERROR"});
+    }
+    const knownUrls = new Set((caseData.sourceFragments || []).map(fragment => fragment.url).filter(Boolean));
+    const extraFragments = searchFragments.filter(fragment => !knownUrls.has(fragment.url)).slice(0, 4);
+    const exploreData = extraFragments.length
+      ? {...caseData, sourceFragments: [...(caseData.sourceFragments || []), ...extraFragments]}
+      : caseData;
+    const baseInstructions = "当前为产品演示案例，节点讲解文字为教学示意。回答可以结合通用知识解释问题，但不得虚构知乎作者、原文引文、统计或医学结论；sourceRefs 仍只能使用提供的来源片段，最多选择 2 条最相关的片段。add 的标题要概括问题主题，避免与已有节点重复；text 控制在 300 字以内，面向普通读者。";
+    const extraInstructions = extraFragments.length
+      ? `${baseInstructions} 可用来源中 id 以 zhihu- 开头的是知乎搜索结果摘要（来自公开回答，并非完整原文），仅在确实相关时引用，优先引用能直接支撑结论的 1-2 条。`
+      : baseInstructions;
+    try {
+      const exploreOnce = () => ai.explore({
+        userId: request.user?.id || null,
+        caseData: exploreData,
+        nodeId: body.value.nodeId,
+        question: body.value.question,
+        explorationState: {turns: body.value.history || []},
+        extraInstructions
+      });
+      let result;
+      try {
+        result = await exploreOnce();
+      } catch (error) {
+        if (error.code !== "AI_INVALID_RESPONSE") throw error;
+        result = await exploreOnce();
+      }
+      let patch = result.patch;
+      if (patch.type === "answer" || patch.type === "supplement") {
+        patch = {
+          ...patch,
+          type: "add",
+          id: `personal-${randomBytes(5).toString("hex")}`,
+          target: body.value.nodeId,
+          title: body.value.question.replace(/\s+/g, " ").trim().slice(0, 60) || "AI 追问",
+          presentation: {type: "article"}
+        };
+        return response.json({...result, patch, answer: patch.text});
+      }
+      if (patch.type === "add") {
+        patch = {...patch, target: body.value.nodeId};
+      }
+      response.json({...result, patch, answer: patch.text});
+    } catch (error) {
+      logger.warn("ai.rehearsal_failed", {
         requestId: request.id,
         code: error.code || "AI_ERROR",
         userId: request.user?.id || null
